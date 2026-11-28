@@ -12,9 +12,9 @@ const ONCE_CLIPS = new Set(['Death', 'TakeOff', 'Land']);
 const CLIP_ORDER = ['Idle', 'Walk', 'Carry', 'Work', 'Chop', 'Dig', 'Death', 'Sleep', 'TakeOff', 'Fly', 'Land'];
 /** Matériaux sans contour (feuilles fines : le contour de la face arrière traverserait la face avant). */
 const NO_OUTLINE = new Set(['TownToonDragonWing']);
-/** Villager growth, as in the game (TownWalker, ADR 0133): 1/4 of the adult size at birth, adult at 4 years. */
+/** Villager growth, as in the game (TownWalker, ADR 0133): 1/4 of the adult size at birth, adult at 1 year (TownWalker.ADULT_YEARS). */
 const BIRTH_SIZE = 0.25;
-const ADULT_YEARS = 4;
+const ADULT_YEARS = 1;
 /** A child takes quicker steps (1 / growth), capped like the game's MAX_STEP_SPEED. */
 const MAX_STEP_SPEED = 2.5;
 const STEP_CLIPS = new Set(['Walk', 'Carry']);

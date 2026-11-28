@@ -1,6 +1,6 @@
 ---
 title: Habitants
-description: Les besoins des habitants de Picness Valley et leur façon de choisir quoi faire.
+description: Les besoins des habitants de Picness Valley, leur journée, leurs couples et leurs enfants, et leur façon de choisir quoi faire.
 sidebar:
   order: 1
 ---
@@ -11,7 +11,7 @@ Chaque habitant a un nom, une taille et un caractère qui lui sont propres. Il v
 
 Un habitant sur deux est une femme : elle porte la même tenue, avec une poitrine. Chacun a aussi sa coiffure (cheveux courts, rasés, mi-longs ou queue de cheval pour un homme ; cheveux longs, tresses, carré ou chignon pour une femme), sa couleur de cheveux (noirs, bruns, blonds ou bleus) et d'yeux (noirs, marron, bleus ou verts), tirées au hasard quel que soit son courant. Choisissez le courant, le sexe, la coiffure et les couleurs dans le lecteur.
 
-Les habitants du départ ont entre 18 et 30 ans. Un habitant né dans une maison commence à 0 an, au quart de la taille d'un adulte, et grandit jusqu'à 4 ans en trottinant à petits pas pressés. Un enfant ne travaille pas : sa fiche affiche « Enfant » à la place du métier. Le curseur d'âge du lecteur le montre à tout âge.
+Les **4 habitants du départ**, deux femmes et deux hommes, ont entre 18 et 30 ans. Un bébé naît au quart de la taille d'un adulte et grandit jusqu'à **1 an**, en trottinant à petits pas pressés. Un enfant ne travaille pas : sa fiche affiche « Enfant » à la place du métier. Le curseur d'âge du lecteur le montre à tout âge.
 
 <Model3D
 	title="Un habitant"
@@ -37,26 +37,55 @@ Les habitants du départ ont entre 18 et 30 ans. Un habitant né dans une maison
 | | Jauge | Ce qu'il faut savoir |
 |---|---|---|
 | <img class="pv-icon" src="/icons/needs/health.webp" alt="" /> | **Points de vie** | 100 par habitant. Arriver à 0 est la seule cause de mort. |
-| <img class="pv-icon" src="/icons/needs/food.webp" alt="" /> | **Faim** | Baisse en continu. L'habitant mange 1 nourriture en rentrant chez lui. Sous 30 %, il perd des points de vie. |
-| <img class="pv-icon" src="/icons/needs/cold.webp" alt="" /> | **Chaleur** | Baisse d'autant plus vite que la saison est froide. Il se réchauffe chez lui s'il y a du bois de chauffe. Sous 30 %, il perd des points de vie. |
-| <img class="pv-icon" src="/icons/needs/energy.webp" alt="" /> | **Énergie** | Le travail fatigue. Il se repose pour la regagner. |
+| <img class="pv-icon" src="/icons/needs/food.webp" alt="" /> | **Faim** | Baisse moins vite en dormant, plus vite au travail. Sous 50 %, il va manger ; sous 30 %, il perd des points de vie. |
+| <img class="pv-icon" src="/icons/needs/cold.webp" alt="" /> | **Chaleur** | Suit la température qu'il ressent. Sous 30 %, il va se réchauffer et perd des points de vie. |
+| <img class="pv-icon" src="/icons/needs/energy.webp" alt="" /> | **Énergie** | Le travail fatigue. Sous 10 %, il s'arrête pour se reposer ; seul le sommeil la remplit. |
 
 :::caution[Les habitants peuvent mourir]
 Affamé **ou** gelé (jauge sous 30 %), un habitant perd 0,5 point de vie par seconde ; affamé **et** gelé, trois fois plus vite. Il les regagne quand sa faim et sa chaleur sont toutes les deux au moins à 50 %. Le détail est sur la page [Mécaniques de jeu](/wiki/mecaniques/).
 :::
 
+## Une journée d'habitant
+- Le jour, il travaille, mange quand il a faim et rentre se réchauffer quand il a froid.
+- Fatigué, il se repose chez lui ou sur un **banc**.
+- Le soir, entre 22 h 30 et 23 h 30, il **va se coucher** et dort 7 heures ; les enfants dorment de 21 h à 7 h. Sans maison, il dort par terre.
+- Sous la pluie, il se **mouille** et a plus froid jusqu'à ce qu'il sèche.
+
+Des **bulles** au-dessus de sa tête montrent ce qui se passe : faim, froid, fatigue, repos, sommeil, mouillé, amour, ordre reçu, ou ce qui manque (nourriture, chauffage, maison).
+
 ## Comment un habitant choisit quoi faire
 Dans l'ordre :
-1. **Votre ordre**, sauf s'il a très faim, très froid ou plus d'énergie.
+1. **Votre ordre**, sauf s'il a très faim, très froid ou s'il est fatigué.
 2. S'il porte des objets, il les **dépose** dans un stockage.
-3. Très faim (moins de 40 %) : il **rentre manger**.
-4. Très froid (moins de 40 %) : il **rentre se chauffer**, et va chercher du bois si la maison n'en a plus.
-5. Plus d'énergie : il **se repose**.
-6. Moins de 5 bois de chauffe à la maison : il **va en chercher**.
-7. Il **travaille** : la tâche la plus proche de son métier, sinon une tâche sans métier (ramasser, construire).
+3. Faim sous 50 % : il **va manger**, chez lui, dans un stockage, sinon la nourriture laissée au sol.
+4. Chaleur sous 30 % : il **va se réchauffer** chez lui ou près d'un feu de camp, et va chercher du bois si la maison n'en a plus.
+5. Fatigué : il **se repose** ; la nuit, il **va dormir**.
+6. Moins de 5 bois de chauffe à la maison : il **va en chercher**. Un feu de camp proche pas plein : il l'alimente.
+7. Il **travaille** : la tâche la plus proche de son métier, sinon une tâche sans métier (ramasser, construire), les démolitions en dernier.
 8. Un peu faim ou froid (moins de 60 %) : il rentre.
-9. Énergie pas pleine : il se repose.
-10. Rien à faire : il se promène près de chez lui.
+9. Rien à faire : il se promène près de chez lui.
+
+## Couples et familles
+- **Se mettre en couple** : un homme et une femme adultes et libres, à 5 cases ou moins l'un de l'autre, peuvent s'arrêter et **s'embrasser**. Ils sont alors en couple. Le couple s'installe dans la même maison, quitte à échanger sa place avec un célibataire.
+- **Grossesse** : quand la femme dort dans la même maison que son conjoint, elle a une chance sur trois par nuit de tomber enceinte. La grossesse dure **3 jours**, pendant lesquels elle se fatigue plus vite.
+- **Naissance** : le bébé naît près de sa mère et habite chez elle s'il reste de la place. **Une fois sur trois, ce sont des jumeaux.** Le sexe des bébés tend à équilibrer filles et garçons du village.
+- Une femme a au plus **7 enfants**, et se repose quelques jours après chaque accouchement (3 jours, puis un de plus à chaque fois).
+- Des messages annoncent chaque couple, grossesse, naissance et mort ; un clic dessus montre l'habitant.
 
 ## La fiche d'un habitant
-Un clic sur un habitant ouvre sa fiche : nom, âge, métier, activité en cours, ses quatre jauges (points de vie, énergie, faim, chaleur), l'objet qu'il porte et un bouton vers sa maison. La fiche se ferme s'il meurt.
+Un clic sur un habitant ouvre sa fiche, avec une **photo** de sa tête filmée en direct, son nom, son métier, son activité, sa maison et quatre onglets :
+
+| Onglet | Ce qu'il montre |
+|---|---|
+| **Personnage** | Ses jauges (points de vie, énergie, faim, chaleur), avec des flèches qui montrent si elles montent ou baissent, et la température qu'il ressent. |
+| **Inventaire** | L'objet qu'il porte. |
+| **Statistiques** | Ses traits tirés à la naissance : taille, corpulence, réserves, récupération, appétit, sensibilité au froid… |
+| **Social** | Son conjoint, son père, sa mère et ses enfants. |
+
+La **plume** après son nom permet de changer son prénom et son nom. La fiche se ferme s'il meurt.
+
+## La fenêtre de la population
+La barre à droite de la frise des saisons compte les habitants vivants et ouvre une fenêtre à trois onglets :
+- **Villageois** (F1) : la liste de tous les habitants ; un clic sur un nom le montre.
+- **Métiers** (F2) : le nombre d'habitants par métier, avec des flèches pour en ajouter ou en retirer et un cadenas pour bloquer un métier (voir [Métiers](/wiki/metiers/)).
+- **Statistiques** (F3) : temps de jeu, nombre de morts, répartition par courant de pensée, adultes et enfants.

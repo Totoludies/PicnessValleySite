@@ -1,11 +1,11 @@
 ---
 title: Mécaniques de jeu
-description: Santé, faim, froid, fatigue, stockage, récolte, routes et difficulté dans Picness Valley, avec les chiffres du jeu.
+description: Santé, faim, froid, fatigue, sommeil, chauffage, stockage, récolte, routes et difficulté dans Picness Valley, avec les chiffres du jeu.
 sidebar:
   order: 0
 ---
 
-Cette page réunit les règles qui font vivre (ou mourir) votre village. Les durées sont données à la vitesse ×1 : une **année dure 4 minutes** (voir [Saisons](/wiki/saisons/)).
+Cette page réunit les règles qui font vivre (ou mourir) votre village. Les durées sont données à la vitesse ×1 : une **journée dure 3 minutes** et une **année 36 minutes** (voir [Saisons](/wiki/saisons/)).
 
 ## Santé et mort
 Chaque habitant a **100 points de vie**. Tomber à 0 est la **seule cause de mort**.
@@ -17,70 +17,101 @@ Chaque habitant a **100 points de vie**. Tomber à 0 est la **seule cause de mor
 | Faim et chaleur **au moins à 50 %** | +0,25 PV par seconde | santé pleine en moins de 7 min |
 | Entre les deux | rien ne change | |
 
-À la mort, une notification dit pourquoi : « … est mort de faim ! », « … de froid ! » ou « … de faim et de froid ! ». L'habitant lâche ce qu'il portait, s'effondre et son corps reste au sol **un quart d'année** (une minute) avant de s'effacer.
+À la mort, un message avec un crâne dit pourquoi : « … est mort de faim ! », « … de froid ! » ou « … de faim et de froid ! », et une bulle crâne reste quelques secondes au-dessus du corps. L'habitant lâche ce qu'il portait, s'effondre et son corps reste au sol un quart d'année avant de s'effacer.
 
 ## Les besoins
-| | Jauge | Baisse | Remède |
+| | Jauge | Baisse | Ce que fait l'habitant |
 |---|---|---|---|
-| <img class="pv-icon" src="/icons/needs/food.webp" alt="" /> | **Faim** | en continu | L'habitant mange **1 nourriture** en rentrant chez lui. |
-| <img class="pv-icon" src="/icons/needs/cold.webp" alt="" /> | **Chaleur** | selon le froid de la saison | Il se réchauffe chez lui si la maison a du bois de chauffe. |
-| <img class="pv-icon" src="/icons/needs/energy.webp" alt="" /> | **Énergie** | en travaillant | Il se repose pour la regagner. |
+| <img class="pv-icon" src="/icons/needs/food.webp" alt="" /> | **Faim** | ×0,5 endormi, ×1 éveillé, ×1,5 au travail | Sous **50 %**, il laisse son travail pour aller manger, jusqu'à 60 %. |
+| <img class="pv-icon" src="/icons/needs/cold.webp" alt="" /> | **Chaleur** | selon la température | Sous **30 %**, il abandonne sa tâche pour aller se réchauffer. |
+| <img class="pv-icon" src="/icons/needs/energy.webp" alt="" /> | **Énergie** | sans rien faire, et plus vite au travail | Sous **10 %**, il est fatigué : il s'arrête et va se reposer jusqu'à 60 %. |
 
-Un habitant **rentre de lui-même** sous 40 % de faim ou de chaleur, même s'il avait reçu un ordre, et dès 60 % s'il n'a rien de plus urgent. S'il n'a plus d'énergie, il s'arrête pour se reposer. Le détail de ses priorités est sur la page [Habitants](/wiki/habitants/).
+Une **bulle** au-dessus de sa tête annonce chaque besoin : poulet rôti pour la faim, flocon pour le froid, fatigue, transat pour le repos, Zzz pour le sommeil. D'autres bulles signalent un manque : **pas de nourriture**, **pas de chauffage**, **pas de maison**. Le détail de ses priorités est sur la page [Habitants](/wiki/habitants/).
+
+### Manger
+- Il mange chez lui, ou dans un stockage atteignable, un aliment après l'autre jusqu'à 60 % de sa jauge. Chaque aliment rend ses calories : **baies 50, champignons 40, pommes de terre 30**, 100 = jauge pleine.
+- S'il n'y a rien dans les réserves, il va manger la **nourriture laissée au sol** à 30 cases ou moins. C'est la seule façon de manger pour un habitant sans maison.
+
+### Se réchauffer
+La chaleur suit la **température** que ressent l'habitant :
+
+| Température ressentie | Jauge de chaleur |
+|---|---|
+| Plus de 30 °C | remonte ×3 |
+| 20 à 30 °C | remonte ×2 |
+| 10 à 20 °C | remonte |
+| 5 à 10 °C | ne bouge pas |
+| −5 à 5 °C | baisse |
+| −10 à −5 °C | baisse ×2 |
+| Moins de −10 °C | baisse ×3 |
+
+- Dans sa maison, il ressent la température de la maison : celle du dehors, plus 10 °C quand le feu brûle.
+- Près d'un **feu de camp** allumé (8 cases), il gagne aussi 10 °C ; un habitant qui a froid vient s'y réchauffer, mains tendues.
+- **Mouillé** par la pluie, il ressent jusqu'à 4 °C de moins et perd sa chaleur plus vite. Il sèche à la maison, plus vite si le feu brûle, ou dehors par temps sec.
+
+### Se reposer et dormir
+| Situation | Énergie |
+|---|---|
+| Sans rien faire, en marchant | −1 |
+| Au travail | −2 |
+| Au travail à 28 °C ou plus, ou à −6 °C ou moins | −3 |
+| Au repos | +1 (deux fois plus vite sur un banc) |
+| En dormant | remonte jusqu'au plein |
+
+- Fatigué (sous 10 %), il arrête de travailler et **ignore vos ordres** jusqu'à 60 %. Il se repose chez lui ou sur un [banc](/wiki/batiments/#bâtiments-généraux) à 30 cases ou moins, sinon par terre.
+- Le repos ne dépasse pas **60 %** ; seul le **sommeil** remplit la jauge.
+- Chaque soir, les adultes vont **se coucher** entre 22 h 30 et 23 h 30 et dorment 7 heures ; les enfants dorment de 21 h à 7 h. Sans maison atteignable, ils dorment par terre, là où ils sont.
 
 ## Se chauffer
-Le froid dépend de la saison : **printemps 1, été 0, automne 1, hiver 2**. Plus il fait froid, plus les habitants perdent vite leur chaleur et plus les maisons brûlent de bois.
-
-1. Les **bûcherons** abattent les arbres : chaque arbre adulte donne **5 bûches**.
+1. Les **bûcherons** et les **gardes forestiers** abattent les arbres : chaque arbre adulte donne **5 bûches**.
 2. Le **fendeur** de l'atelier de coupe de bois fend chaque bûche en **2 bois de chauffe**.
-3. Les habitants rapportent du bois chez eux dès qu'il en reste moins de 5 à la maison ; les **logisticiens** du centre logistique en livrent aussi aux maisons reliées par un chemin.
-4. Le feu brûle tant que la maison a du bois et que la saison est froide : la cheminée fume. En été, aucun feu.
+3. Les habitants rapportent du bois chez eux dès qu'il en reste moins de 5 à la maison, et remplissent les feux de camp ; les **logisticiens** livrent aussi les maisons à moitié vides.
+4. Sous **9 °C** dehors (réglable maison par maison), une maison allume un bois de chauffe : il brûle **12 heures** et la réchauffe de **10 °C**. La cheminée fume et les fenêtres s'allument la nuit.
 
 :::caution[La limite de bois de chauffe]
 Le village arrête de fendre une fois atteinte la **limite globale de bois de chauffe** (40 par défaut). Montez-la depuis la fiche de l'atelier de coupe de bois avant l'hiver si vous avez beaucoup de maisons.
 :::
 
-## Se nourrir
-Les baies (buissons, au début de chaque été) et les pommes de terre (champs, récoltées en automne) comptent toutes les deux comme **nourriture**.
-
-| Où est rangée la nourriture | Combien |
-|---|---|
-| Maison simple | 5 nourritures (avec 5 bois de chauffe) |
-| Cabane de baies | 60 baies |
-| Petit cellier | 100 nourritures |
-
 ## Stocker
-**Rien n'est récolté tant qu'aucun stockage ni chantier n'a de place** pour ce qui serait produit. C'est la première chose à vérifier quand vos habitants restent les bras croisés.
+Sans stockage ni chantier qui ait de la place, ce qui est récolté reste **au sol**, jusqu'à **20** du même objet par terre ; au-delà, la récolte s'arrête. C'est la première chose à vérifier quand vos habitants restent les bras croisés.
 
 | Stockage | Ce qu'il garde |
 |---|---|
 | Petite aire de stockage | Pierre, bûches, bois de chauffe : 9 piles de 4 |
 | Petit cellier | 100 nourritures |
-| Cabane de baies | 60 baies et 20 souches |
+| Cabane du maraîcher | 12 baies et 20 souches |
 | Atelier de coupe de bois | 20 bûches et 40 bois de chauffe |
 | Maison simple | 5 bois de chauffe et 5 nourritures |
+| Feu de camp | 5 bois de chauffe (pour lui seul) |
+
+Une étiquette sur parchemin, au-dessus des bâtiments, montre la quantité de chaque objet.
 
 ## Récolter
 Toutes les ressources de la carte se récoltent sans les marquer : un **clic droit** avec des habitants sélectionnés leur donne le métier qui va avec, puis ils continuent seuls sur toute la carte.
 
-- **Arbres** : abattus, ils laissent **5 bûches** au sol, alignées dans le sens de la chute. Le bûcheron range la plus proche ; ramasser les bûches au sol est la première mission des bûcherons. Un jeune arbre met **un an** à devenir coupable.
+- **Arbres** : abattus, ils laissent **5 bûches** au sol, alignées dans le sens de la chute. Ramasser les bûches au sol est la première mission des bûcherons. Un jeune arbre met **un an** à devenir coupable.
 - **Rochers** : 10, 5 ou 1 pierre selon leur taille, 1 par coup. Le rocher rapetisse, puis disparaît.
-- **Buissons à baies** : 5 baies, 1 par cueillette. Ils se remplissent au début de l'été.
-- **Souches** : un buisson marqué « Extraire la souche » est déraciné à la pelle par un cueilleur, qui rapporte la souche à la cabane de baies ; elle sert à replanter un buisson.
+- **Buissons à baies** : 5 baies, 1 par cueillette. +4 au printemps, +2 en hiver.
+- **Champignons** : 1 par touffe, en automne seulement.
+- **Champs** : 2 pommes de terre par case, 6 jours après le labour, en toute saison.
+- **Souches** : un buisson marqué « Extraire la souche » est déraciné par un cueilleur, qui rapporte la souche à la cabane du maraîcher.
 
 Après une récolte, l'habitant porte lui-même ce qu'il a récolté au stockage le plus proche qui l'accepte, puis reprend son travail.
 
 ## Construire
-Un bâtiment posé devient un chantier : **défrichage** (20 % de l'avancement), **livraison** des matériaux (30 %), **construction** (50 %). Les coûts de chaque bâtiment sont sur la page [Bâtiments](/wiki/batiments/). Rien n'est rendu quand on détruit un bâtiment.
+Un bâtiment posé devient un chantier : **défrichage** (20 % de l'avancement), **livraison** des matériaux (30 %), **construction** par un bâtisseur (50 %). Les coûts de chaque bâtiment sont sur la page [Bâtiments](/wiki/batiments/). Rien n'est rendu quand on détruit un bâtiment.
 
 ## Se déplacer
 | Sol | Vitesse de marche |
 |---|---|
 | Herbe, terre | normale |
-| Route de terre | +10 % |
-| Route pavée (1 pierre par case) | +20 % |
+| Route de terre, pont de bois | +10 % |
+| Route pavée, pont de pierre | +20 % |
 
-Les habitants font un détour par les routes dès que le trajet y gagne un peu de temps.
+Les habitants font un détour par les routes dès que le trajet y gagne un peu de temps, marchent au milieu, contournent les bâtiments et ne traversent pas les champs. Ils entrent dans les bâtiments par la porte.
+
+## Couples et naissances
+Les habitants se mettent en couple, partagent une maison et ont des enfants : le détail est sur la page [Habitants](/wiki/habitants/#couples-et-familles).
 
 ## Difficulté
 Choisie à l'écran **Nouvelle partie**, elle règle trois sensibilités. 100 % correspond à la vitesse d'origine du jeu.
@@ -92,7 +123,7 @@ Choisie à l'écran **Nouvelle partie**, elle règle trois sensibilités. 100 % 
 | Difficile | 100 % | 100 % | 100 % |
 | Paramétrable | à votre goût | à votre goût | à votre goût |
 
-La sensibilité au froid ralentit la perte de chaleur, celle à la faim la perte de nourriture, celle à la fatigue l'énergie dépensée en travaillant. Le repos, lui, ne change pas.
+La sensibilité au froid ralentit la perte de chaleur, celle à la faim la perte de nourriture, celle à la fatigue l'énergie dépensée. Le repos, lui, ne change pas.
 
 ## Le prix du sang
 La vallée est gardée par le dragon **[Zebor](/wiki/dragon/)**, et vos habitants appartiennent à quatre **[courants de pensée](/wiki/factions/)**. Pour l'instant, le dragon est un décor : il ne s'en prend encore à personne.

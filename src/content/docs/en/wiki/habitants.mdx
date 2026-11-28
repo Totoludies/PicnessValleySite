@@ -1,6 +1,6 @@
 ---
 title: Villagers
-description: The needs of Picness Valley's villagers and how they decide what to do.
+description: The needs of Picness Valley's villagers, their day, their couples and children, and how they decide what to do.
 sidebar:
   order: 1
 ---
@@ -11,7 +11,7 @@ Each villager has their own name, height and character. They live their life on 
 
 One villager in two is a woman: she wears the same outfit, with a bust. Each villager also has their own hairstyle (short, cropped, shoulder-length or ponytail for a man; long, braids, bob or bun for a woman), hair colour (black, brown, blond or blue) and eye colour (black, brown, blue or green), picked at random whatever their school. Pick the school, the sex, the hairstyle and the colours in the viewer.
 
-The starting villagers are 18 to 30 years old. A villager born in a house starts at 0, a quarter of an adult's height, and grows until 4, trotting along with quick little steps. A child does not work: their card shows "Child" instead of a job. The viewer's age slider shows them at any age.
+The **4 starting villagers**, two women and two men, are 18 to 30 years old. A baby is born at a quarter of an adult's height and grows until **1 year old**, trotting along with quick little steps. A child does not work: their card shows "Child" instead of a job. The viewer's age slider shows them at any age.
 
 <Model3D
 	title="A villager"
@@ -37,26 +37,55 @@ The starting villagers are 18 to 30 years old. A villager born in a house starts
 | | Gauge | What to know |
 |---|---|---|
 | <img class="pv-icon" src="/icons/needs/health.webp" alt="" /> | **Health** | 100 per villager. Reaching 0 is the only cause of death. |
-| <img class="pv-icon" src="/icons/needs/food.webp" alt="" /> | **Food** | Goes down all the time. The villager eats 1 food when coming home. Below 30 %, they lose health. |
-| <img class="pv-icon" src="/icons/needs/cold.webp" alt="" /> | **Warmth** | Goes down faster as the season gets colder. They warm up at home if there is firewood. Below 30 %, they lose health. |
-| <img class="pv-icon" src="/icons/needs/energy.webp" alt="" /> | **Energy** | Work is tiring. They rest to get it back. |
+| <img class="pv-icon" src="/icons/needs/food.webp" alt="" /> | **Food** | Goes down more slowly asleep, faster at work. Below 50 %, they go and eat; below 30 %, they lose health. |
+| <img class="pv-icon" src="/icons/needs/cold.webp" alt="" /> | **Warmth** | Follows the temperature they feel. Below 30 %, they go and warm up, and lose health. |
+| <img class="pv-icon" src="/icons/needs/energy.webp" alt="" /> | **Energy** | Work is tiring. Below 10 %, they stop to rest; only sleep fills it up. |
 
 :::caution[Villagers can die]
 Starving **or** freezing (gauge below 30 %), a villager loses 0.5 health per second; starving **and** freezing, three times faster. They get it back when food and warmth are both at 50 % or more. Details are on the [Game mechanics](/en/wiki/mecaniques/) page.
 :::
 
+## A villager's day
+- By day, they work, eat when hungry and go home to warm up when cold.
+- When tired, they rest at home or on a **bench**.
+- In the evening, between 10:30 and 11:30 pm, they **go to bed** and sleep for 7 hours; children sleep from 9 pm to 7 am. Without a house, they sleep on the ground.
+- In the rain, they get **wet** and feel colder until they dry.
+
+**Bubbles** above their head show what is going on: hunger, cold, fatigue, rest, sleep, wet, love, order received, or what is missing (food, heating, house).
+
 ## How a villager decides what to do
 In this order:
-1. **Your order**, unless they are very hungry, very cold or out of energy.
+1. **Your order**, unless they are very hungry, very cold or tired.
 2. If they carry items, they **drop them off** in a storage.
-3. Very hungry (below 40 %): they **go home to eat**.
-4. Very cold (below 40 %): they **go home to warm up**, and fetch wood if the house has none left.
-5. Out of energy: they **rest**.
-6. Fewer than 5 firewood at home: they **go and fetch some**.
-7. They **work**: the closest task for their job, otherwise a task with no job (picking up, building).
+3. Food below 50 %: they **go and eat**, at home, from a storage, otherwise food left on the ground.
+4. Warmth below 30 %: they **go and warm up** at home or near a campfire, and fetch wood if the house has none left.
+5. Tired: they **rest**; at night, they **go to sleep**.
+6. Fewer than 5 firewood at home: they **go and fetch some**. A nearby campfire not full: they feed it.
+7. They **work**: the closest task for their job, otherwise a task with no job (picking up, building), demolitions last.
 8. A little hungry or cold (below 60 %): they go home.
-9. Energy not full: they rest.
-10. Nothing to do: they stroll near their home.
+9. Nothing to do: they stroll near their home.
+
+## Couples and families
+- **Becoming a couple**: a free adult man and woman within 5 tiles of each other may stop and **kiss**. They are then a couple. The couple moves into the same house, swapping places with a single villager if needed.
+- **Pregnancy**: when the woman sleeps in the same house as her partner, she has one chance in three per night of getting pregnant. Pregnancy lasts **3 days**, during which she tires faster.
+- **Birth**: the baby is born near its mother and lives with her if there is room. **One time in three, it is twins.** Babies' sex tends to balance the village's girls and boys.
+- A woman has at most **7 children**, and rests a few days after each delivery (3 days, then one more each time).
+- Messages announce every couple, pregnancy, birth and death; clicking one shows the villager.
 
 ## A villager's card
-Clicking a villager opens their card: name, age, job, current activity, their four gauges (health, energy, food, warmth), the item they carry and a button to their house. The card closes if they die.
+Clicking a villager opens their card, with a live **portrait** of their head, their name, job, activity, house and four tabs:
+
+| Tab | What it shows |
+|---|---|
+| **Character** | Their gauges (health, energy, food, warmth), with arrows showing whether they rise or fall, and the temperature they feel. |
+| **Inventory** | The item they carry. |
+| **Statistics** | The traits rolled at birth: height, build, reserves, recovery, appetite, sensitivity to cold… |
+| **Social** | Their partner, father, mother and children. |
+
+The **quill** after their name lets you change their first and last name. The card closes if they die.
+
+## The population window
+The bar right of the season strip counts the living villagers and opens a window with three tabs:
+- **Villagers** (F1): the list of all villagers; click a name to show them.
+- **Jobs** (F2): the number of villagers per job, with arrows to add or remove some and a padlock to lock a job (see [Jobs](/en/wiki/metiers/)).
+- **Statistics** (F3): play time, number of deaths, share of each school of thought, adults and children.

@@ -27,15 +27,17 @@ const images = [
 	[`${res}/TownNeedCold.png`, 'public/icons/needs/cold.webp', 192],
 	[`${res}/TownNeedEnergy.png`, 'public/icons/needs/energy.webp', 192],
 	[`${res}/TownNeedHealth.png`, 'public/icons/needs/health.webp', 192],
-	...['Builder', 'Farmer', 'Forester', 'Gatherer', 'Miner', 'Peddler', 'Woodcutter'].map((j) => [
+	[`${res}/TownFoodCounter.png`, 'public/icons/items/food.webp', 192],
+	...['Builder', 'Child', 'Farmer', 'Forester', 'Gatherer', 'MarketGardener', 'Miner', 'Peddler', 'Ranger', 'Woodcutter'].map((j) => [
 		`${res}/Jobs/Town${j}.png`, `public/icons/jobs/${j.toLowerCase()}.webp`, 192,
 	]),
-	...['Berry', 'Log', 'Potato', 'Stone', 'Stump', 'Wood'].map((i) => [
+	...['Berry', 'Log', 'Mushroom', 'Potato', 'Stone', 'Stump', 'Wood'].map((i) => [
 		`${items}/Town${i}.png`, `public/icons/items/${i.toLowerCase()}.webp`, 192,
 	]),
 	...[
 		'SimpleHouse', 'BarnBuilding', 'SmallStorageArea', 'PotatoField', 'BerryHut',
 		'LogisticsCenter', 'WoodcuttingWorkshop', 'RangerCabin', 'DirtRoad', 'PavedRoad',
+		'Bridge', 'StoneBridge', 'Bench', 'Campfire', 'FlowerBox', 'ZeborStatue', 'LampPost',
 	].map((t) => [`${res}/Tools/Town${t}Tool.png`, `public/icons/buildings/${t}.webp`, 192]),
 ];
 

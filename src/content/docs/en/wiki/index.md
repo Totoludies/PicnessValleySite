@@ -8,26 +8,26 @@ sidebar:
 
 Welcome to the **Picness Wiki**, the guide to Picness Valley.
 
-Picness Valley is a 3D village game. Four villagers arrive in a valley with nothing: it is up to you to guide them to gather, build and get through the winter warm.
+Picness Valley is a 3D village game. Four villagers arrive in a valley with nothing: it is up to you to guide them to gather, build, start families and get through the winter warm.
 
 :::note[Game in development]
-Picness Valley changes almost every day. This wiki follows **version 0.131**. What's new is listed in the [patch notes](/en/notes/).
+Picness Valley changes almost every day. This wiki follows **version 0.296**. What's new is listed in the [patch notes](/en/notes/).
 :::
 
 ## Getting started
-- [First steps](/en/wiki/bien-demarrer/): your first minutes in the valley.
-- [Controls](/en/wiki/commandes/): mouse, keyboard, camera.
+- [First steps](/en/wiki/bien-demarrer/): your first minutes in the valley, and the tutorial.
+- [Controls](/en/wiki/commandes/): mouse, keyboard, camera and shortcuts.
 
 ## The rules
-- [Game mechanics](/en/wiki/mecaniques/): health, hunger, cold, storage, harvesting, difficulty, with the game's numbers.
+- [Game mechanics](/en/wiki/mecaniques/): health, hunger, cold, fatigue, sleep, heating, storage, harvesting, difficulty, with the game's numbers.
 
 ## The village
-- [Villagers](/en/wiki/habitants/): their needs and how they decide what to do.
+- [Villagers](/en/wiki/habitants/): their needs, their day, their couples and children.
 - [Schools of thought](/en/wiki/factions/): Deists, Liberals, Bayesians and Visionaries.
-- [Jobs](/en/wiki/metiers/): forester, gatherer, miner and the others.
-- [Buildings](/en/wiki/batiments/): everything you can build, with costs and 3D models.
-- [Resources](/en/wiki/ressources/): wood, stone, food.
+- [Jobs](/en/wiki/metiers/): lumberjack, ranger, market gardener and the others.
+- [Buildings](/en/wiki/batiments/): everything you can build, with costs, shortcuts and 3D models.
+- [Resources](/en/wiki/ressources/): wood, stone, food, mushrooms.
 
 ## The world
-- [Seasons](/en/wiki/saisons/): a year in four minutes.
+- [Seasons, day and weather](/en/wiki/saisons/): a year in 36 minutes, night, rain and snow.
 - [Zebor, the dragon](/en/wiki/dragon/): the guardian of the valley.

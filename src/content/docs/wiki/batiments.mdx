@@ -1,54 +1,65 @@
 ---
 title: Bâtiments
-description: Tous les bâtiments de Picness Valley, leur coût, leur taille et leur rôle, avec leurs modèles 3D.
+description: Tous les bâtiments de Picness Valley, leur coût, leur taille, leur raccourci et leur rôle, avec leurs modèles 3D.
 sidebar:
   order: 3
 ---
 
 import Model3D from '../../../components/Model3D.astro';
 
-Les bâtiments se posent depuis la **barre de constructions**, au milieu du bord gauche de l'écran : passez la souris sur une catégorie pour voir ses bâtiments. Les modèles 3D de cette page sont ceux du jeu : faites-les tourner à la souris.
+Les bâtiments se posent depuis la **barre de constructions**, au milieu du bord gauche de l'écran : passez la souris sur une catégorie pour voir ses bâtiments, ou appuyez sur la **touche** du bâtiment (la même touche range l'outil). Les modèles 3D de cette page sont ceux du jeu : faites-les tourner à la souris.
 
 ## Tous les coûts en un coup d'œil
 
-| | Bâtiment | Coût | Taille |
-|---|---|---|---|
-| <img class="pv-icon" src="/icons/buildings/DirtRoad.webp" alt="" /> | **Route de terre** | Gratuite | 1 case |
-| <img class="pv-icon" src="/icons/buildings/PavedRoad.webp" alt="" /> | **Route pavée** | <span class="pv-cost">1 <img class="pv-res" src="/icons/items/stone.webp" alt="pierre" /></span> par case | 1 case |
-| <img class="pv-icon" src="/icons/buildings/SimpleHouse.webp" alt="" /> | **Maison simple** | <span class="pv-cost">10 <img class="pv-res" src="/icons/items/log.webp" alt="bûches" /></span> | 5 × 5 |
-| <img class="pv-icon" src="/icons/buildings/SmallStorageArea.webp" alt="" /> | **Petite aire de stockage** | Gratuite (défrichage seulement) | 3 × 3 |
-| <img class="pv-icon" src="/icons/buildings/BarnBuilding.webp" alt="" /> | **Petit cellier** | <span class="pv-cost">5 <img class="pv-res" src="/icons/items/log.webp" alt="bûches" /></span> <span class="pv-cost">10 <img class="pv-res" src="/icons/items/stone.webp" alt="pierres" /></span> | 3 × 6 |
-| <img class="pv-icon" src="/icons/buildings/LogisticsCenter.webp" alt="" /> | **Centre logistique** | <span class="pv-cost">5 <img class="pv-res" src="/icons/items/log.webp" alt="bûches" /></span> <span class="pv-cost">5 <img class="pv-res" src="/icons/items/stone.webp" alt="pierres" /></span> | 5 × 5 |
-| <img class="pv-icon" src="/icons/buildings/PotatoField.webp" alt="" /> | **Champ de pommes de terre** | Gratuit | de 2 × 2 à 10 × 10 |
-| <img class="pv-icon" src="/icons/buildings/BerryHut.webp" alt="" /> | **Cabane de baies** | <span class="pv-cost">10 <img class="pv-res" src="/icons/items/log.webp" alt="bûches" /></span> <span class="pv-cost">5 <img class="pv-res" src="/icons/items/stone.webp" alt="pierres" /></span> | 4 × 4 |
-| <img class="pv-icon" src="/icons/buildings/RangerCabin.webp" alt="" /> | **Cabane du garde forestier** | <span class="pv-cost">20 <img class="pv-res" src="/icons/items/log.webp" alt="bûches" /></span> | 4 × 4 |
-| <img class="pv-icon" src="/icons/buildings/WoodcuttingWorkshop.webp" alt="" /> | **Atelier de coupe de bois** | <span class="pv-cost">10 <img class="pv-res" src="/icons/items/log.webp" alt="bûches" /></span> | 4 × 4 |
-
-:::tip[Le premier bâtiment]
-La **petite aire de stockage** ne demande aucun matériau : c'est le bon premier chantier, puisque rien n'est récolté tant qu'aucun stockage n'a de place.
-:::
+| | Bâtiment | Touche | Coût | Taille |
+|---|---|---|---|---|
+| <img class="pv-icon" src="/icons/buildings/DirtRoad.webp" alt="" /> | **Route de terre** | T | Gratuite | 1 case |
+| <img class="pv-icon" src="/icons/buildings/PavedRoad.webp" alt="" /> | **Route pavée** | P | <span class="pv-cost">1 <img class="pv-res" src="/icons/items/stone.webp" alt="pierre" /></span> par case | 1 case |
+| <img class="pv-icon" src="/icons/buildings/Bridge.webp" alt="" /> | **Pont** | O | <span class="pv-cost">5 <img class="pv-res" src="/icons/items/log.webp" alt="bûches" /></span> par case | jusqu'à 10 cases d'eau |
+| <img class="pv-icon" src="/icons/buildings/StoneBridge.webp" alt="" /> | **Pont de pierre** | I | <span class="pv-cost">5 <img class="pv-res" src="/icons/items/stone.webp" alt="pierres" /></span> par case | jusqu'à 10 cases d'eau |
+| <img class="pv-icon" src="/icons/buildings/SimpleHouse.webp" alt="" /> | **Maison simple** | H | <span class="pv-cost">15 <img class="pv-res" src="/icons/items/log.webp" alt="bûches" /></span> | 5 × 5 |
+| <img class="pv-icon" src="/icons/buildings/SmallStorageArea.webp" alt="" /> | **Petite aire de stockage** | K | <span class="pv-cost">5 <img class="pv-res" src="/icons/items/log.webp" alt="bûches" /></span> | 3 × 3 |
+| <img class="pv-icon" src="/icons/buildings/BarnBuilding.webp" alt="" /> | **Petit cellier** | C | <span class="pv-cost">10 <img class="pv-res" src="/icons/items/log.webp" alt="bûches" /></span> <span class="pv-cost">5 <img class="pv-res" src="/icons/items/stone.webp" alt="pierres" /></span> | 3 × 6 |
+| <img class="pv-icon" src="/icons/buildings/LogisticsCenter.webp" alt="" /> | **Centre logistique** | L | <span class="pv-cost">5 <img class="pv-res" src="/icons/items/log.webp" alt="bûches" /></span> <span class="pv-cost">5 <img class="pv-res" src="/icons/items/stone.webp" alt="pierres" /></span> | 5 × 5 |
+| <img class="pv-icon" src="/icons/buildings/Bench.webp" alt="" /> | **Banc** | N | <span class="pv-cost">2 <img class="pv-res" src="/icons/items/log.webp" alt="bûches" /></span> | 2 × 1 |
+| <img class="pv-icon" src="/icons/buildings/FlowerBox.webp" alt="" /> | **Bac à fleurs** | F | <span class="pv-cost">3 <img class="pv-res" src="/icons/items/log.webp" alt="bûches" /></span> | 1 × 1 |
+| <img class="pv-icon" src="/icons/buildings/ZeborStatue.webp" alt="" /> | **Statue de Zebor** | U | <span class="pv-cost">5 <img class="pv-res" src="/icons/items/stone.webp" alt="pierres" /></span> | 2 × 2 |
+| <img class="pv-icon" src="/icons/buildings/Campfire.webp" alt="" /> | **Feu de camp** | V | <span class="pv-cost">5 <img class="pv-res" src="/icons/items/stone.webp" alt="pierres" /></span> | 2 × 2 |
+| <img class="pv-icon" src="/icons/buildings/LampPost.webp" alt="" /> | **Lampadaire** | Y | <span class="pv-cost">1 <img class="pv-res" src="/icons/items/stone.webp" alt="pierre" /></span> <span class="pv-cost">3 <img class="pv-res" src="/icons/items/log.webp" alt="bûches" /></span> | 1 × 1 |
+| <img class="pv-icon" src="/icons/buildings/PotatoField.webp" alt="" /> | **Champ de pommes de terre** | J | Gratuit | de 2 × 2 à 10 × 10 |
+| <img class="pv-icon" src="/icons/buildings/BerryHut.webp" alt="" /> | **Cabane du maraîcher** | B | <span class="pv-cost">10 <img class="pv-res" src="/icons/items/log.webp" alt="bûches" /></span> <span class="pv-cost">5 <img class="pv-res" src="/icons/items/stone.webp" alt="pierres" /></span> | 4 × 4 |
+| <img class="pv-icon" src="/icons/buildings/RangerCabin.webp" alt="" /> | **Cabane du garde forestier** | G | <span class="pv-cost">20 <img class="pv-res" src="/icons/items/log.webp" alt="bûches" /></span> | 4 × 4 |
+| <img class="pv-icon" src="/icons/buildings/WoodcuttingWorkshop.webp" alt="" /> | **Atelier de coupe de bois** | X | <span class="pv-cost">10 <img class="pv-res" src="/icons/items/log.webp" alt="bûches" /></span> | 4 × 4 |
 
 ## Du chantier au bâtiment
-Un bâtiment posé devient un **chantier**, qui passe par trois étapes. Sa fiche affiche l'avancement (« Construction : N % ») et une jauge par matériau à apporter.
+Un bâtiment posé devient un **chantier**, qui passe par trois étapes. Sa fiche affiche l'avancement (« Construction : N % ») et une jauge par matériau à apporter. Le fantôme du bâtiment reste visible pendant tout le chantier.
 
 | Étape | Ce qui se passe | Part de l'avancement |
 |---|---|---|
-| 1. Défrichage | Les arbres, rochers et buissons de l'emprise sont retirés, puis une pelle dégage chaque case. | 20 % |
-| 2. Livraison | Les habitants apportent les matériaux (une brouette tourne au-dessus du chantier). | 30 % |
+| 1. Défrichage | Les arbres, rochers et buissons de l'emprise sont retirés, puis chaque case est dégagée. | 20 % |
+| 2. Livraison | Les habitants apportent les matériaux. | 30 % |
 | 3. Construction | Les bâtisseurs montent le bâtiment, qui sort du sol. | 50 % |
 
+- Les habitants sans métier se chargent du défrichage et de la livraison ; il faut un **bâtisseur** pour la construction : faites un clic droit sur le chantier avec des habitants sélectionnés.
 - Pendant la pose, la **touche R** tourne le bâtiment ; il commence avec sa porte tournée vers la caméra. Gardez **Maj** enfoncée en relâchant le clic pour enchaîner plusieurs poses.
-- Une **flèche verte** au sol montre chaque entrée pendant la pose et tant que la fiche est ouverte.
+- La zone de pose est **verte** là où le bâtiment peut aller ; dès qu'une case est **rouge**, les autres passent en **jaune**. Une **flèche** au sol montre chaque entrée : bleue, ou **verte** quand une route passe devant.
 - Rien ne peut être posé sur une route commandée qui n'est pas encore tracée.
-- Chaque bâtiment peut être **suspendu** (ses tâches s'arrêtent, ses habitants perdent leur logement) ou **détruit** depuis sa fiche. **Rien n'est rendu** à la destruction : ni matériaux, ni contenu.
+- La fiche d'un chantier a un bouton **« Annuler la construction »** : le chantier disparaît aussitôt. Même bouton pour une route commandée, qui annule toute la portion reliée.
+- Chaque bâtiment peut être **suspendu** (ses tâches s'arrêtent, ses habitants perdent leur logement) ou **détruit** depuis sa fiche, ou en zone avec le **bouton Détruire** en bas à gauche de l'écran. Un **bâtisseur** vient le démolir. **Rien n'est rendu** : ni matériaux, ni contenu.
+
+À la fin d'un chantier, un message « Construction terminée » montre l'icône du bâtiment ; un clic dessus y emmène la caméra.
 
 ## Voiries
 | | Route | Coût | Effet |
 |---|---|---|---|
 | <img class="pv-icon" src="/icons/buildings/DirtRoad.webp" alt="" /> | **Route de terre** | Gratuite | Les habitants y marchent **10 % plus vite**. |
 | <img class="pv-icon" src="/icons/buildings/PavedRoad.webp" alt="" /> | **Route pavée** | 1 pierre par case | Les habitants y marchent **20 % plus vite**. |
+| <img class="pv-icon" src="/icons/buildings/Bridge.webp" alt="" /> | **Pont** | 5 bûches par case | Traverse une rivière ou un lac ; on y marche 10 % plus vite. |
+| <img class="pv-icon" src="/icons/buildings/StoneBridge.webp" alt="" /> | **Pont de pierre** | 5 pierres par case | Traverse une rivière ou un lac ; on y marche 20 % plus vite. |
 
-Les habitants font un détour par les routes quand le trajet y gagne du temps. Une route qui arrive devant une porte se prolonge jusqu'à elle. Chaque case de route se détruit depuis sa propre fiche.
+Les habitants suivent les routes quand le trajet y gagne du temps. Une route qui arrive devant une porte se prolonge jusqu'à elle. Chaque case de route se détruit depuis sa propre fiche.
+
+**Les ponts** se tracent d'un bord de terre à l'autre, en glissant la souris, dans les **8 directions**, au-dessus de **10 cases d'eau** au plus. Chaque pont a deux entrées, une à chaque bout, et les routes s'évasent pour le rejoindre. Un clic droit sur un pont ou une route en construction y envoie les habitants sélectionnés comme bâtisseurs.
 
 ## Habitation
 
@@ -62,28 +73,28 @@ Les habitants font un détour par les routes quand le trajet y gagne du temps. U
 	caption="Trois variantes de chaumière, choisies au hasard à la pose."
 />
 
-**Maison simple** · <span class="pv-cost">10 <img class="pv-res" src="/icons/items/log.webp" alt="bûches" /></span> · 5 × 5 cases
+**Maison simple** · <span class="pv-cost">15 <img class="pv-res" src="/icons/items/log.webp" alt="bûches" /></span> · 5 × 5 cases
 
-- Loge les habitants et en fait **naître de nouveaux**.
-- Garde **5 bois de chauffe et 5 nourritures** en tout. Les habitants y mangent et s'y réchauffent.
-- Le feu brûle tant qu'il y a du bois et que la saison est froide : la cheminée fume, et le bois part d'autant plus vite que la saison est froide.
+- Loge jusqu'à **5 habitants**. C'est là qu'ils mangent, se réchauffent, se reposent et dorment, et que naissent les bébés.
+- Garde **5 bois de chauffe et 5 nourritures** en tout.
+- **Chauffage** : quand il fait moins de **9 °C** dehors, la maison allume un bois de chauffe, qui brûle **12 heures** et la réchauffe de **10 °C**. La cheminée fume et les fenêtres s'allument la nuit. La température d'allumage se règle dans la fiche, de −30 à 40 °C.
+- Chaque maison a un **nom** (« Maison simple #1 »…), à changer d'un clic sur la plume. Sa fiche liste ses habitants, avec une croix pour en **expulser** un.
 - En hiver, la neige couvre le chaume par plaques, avec des glaçons au bord du toit.
 
 ## Stockages
 
 <Model3D title="Petite aire de stockage" src="small-storage" />
 
-**Petite aire de stockage** · gratuite · 3 × 3 cases
+**Petite aire de stockage** · <span class="pv-cost">5 <img class="pv-res" src="/icons/items/log.webp" alt="bûches" /></span> · 3 × 3 cases
 
 - Garde **pierre, bûches et bois de chauffe** : une pile de 4 objets par case, 9 piles en tout, visibles sur leur case.
-- **Aucun matériau** à apporter : seulement le défrichage. Les habitants peuvent marcher dedans.
-- Une ouverture au milieu du côté avant ; une route qui arrive devant se prolonge jusqu'à elle.
+- Pas de construction : une fois le terrain défriché et les bûches apportées, elle est prête. Les habitants peuvent marcher dedans.
 
 <Model3D title="Petit cellier" src="small-cellar" />
 
-**Petit cellier** · <span class="pv-cost">5 <img class="pv-res" src="/icons/items/log.webp" alt="bûches" /></span> <span class="pv-cost">10 <img class="pv-res" src="/icons/items/stone.webp" alt="pierres" /></span> · 3 × 6 cases
+**Petit cellier** · <span class="pv-cost">10 <img class="pv-res" src="/icons/items/log.webp" alt="bûches" /></span> <span class="pv-cost">5 <img class="pv-res" src="/icons/items/stone.webp" alt="pierres" /></span> · 3 × 6 cases
 
-- Garde **100 nourritures** en tout, baies et pommes de terre confondues.
+- Garde **100 nourritures** en tout, baies, champignons et pommes de terre confondus.
 - Un cellier de pierres sous une voûte de planches, avec sa porte sur un petit côté.
 
 ## Bâtiments généraux
@@ -92,23 +103,63 @@ Les habitants font un détour par les routes quand le trajet y gagne du temps. U
 
 **Centre logistique** · <span class="pv-cost">5 <img class="pv-res" src="/icons/items/log.webp" alt="bûches" /></span> <span class="pv-cost">5 <img class="pv-res" src="/icons/items/stone.webp" alt="pierres" /></span> · 5 × 5 cases
 
-- Ses **logisticiens** apportent nourriture et bois de chauffe aux maisons reliées au centre par un chemin.
+- **Ne stocke rien** : c'est le lieu des **logisticiens**. Un clic droit dessus donne ce métier aux habitants sélectionnés.
+- Les logisticiens rangent les objets laissés au sol, livrent les chantiers et les ateliers, puis remplissent de bois et de nourriture les maisons à moitié vides.
 - Une place pavée avec une entrée au milieu de chaque côté et un poteau indicateur.
+
+<Model3D title="Banc" src="bench" />
+
+**Banc** · <span class="pv-cost">2 <img class="pv-res" src="/icons/items/log.webp" alt="bûches" /></span> · 2 × 1 cases
+
+- Une **aire de repos** : deux habitants fatigués peuvent s'y asseoir et récupèrent leur énergie **deux fois plus vite** qu'ailleurs.
+- Chaque place a sa propre entrée, devant elle.
+
+<Model3D
+	title="Feu de camp"
+	src="campfire"
+	caption="Plein, ses cinq bûches de bois de chauffe forment un tipi."
+/>
+
+**Feu de camp** · <span class="pv-cost">5 <img class="pv-res" src="/icons/items/stone.webp" alt="pierres" /></span> · 2 × 2 cases
+
+- Son foyer garde **5 bois de chauffe**, apportés par les habitants à 30 cases ou moins. On voit une bûche par bois.
+- Il brûle comme une cheminée, sous la température réglée dans sa fiche (9 °C par défaut), 12 heures par bois.
+- Tant qu'il brûle, il réchauffe de **10 °C** les habitants à **8 cases** ou moins. Un habitant qui a froid vient s'y réchauffer, mains tendues vers les flammes.
+- Il a quatre entrées, une par côté, et se traverse à pied une fois fini.
+
+<Model3D title="Bac à fleurs" src="flower-box" caption="Les fleurs s'ouvrent au printemps et tombent une à une en automne." />
+
+**Bac à fleurs** · <span class="pv-cost">3 <img class="pv-res" src="/icons/items/log.webp" alt="bûches" /></span> · 1 × 1 case
+
+- **Décoratif.** Ses fleurs suivent les saisons : écloses au printemps, fanées à la fin de l'automne, couchées sous la neige en hiver.
+
+<Model3D title="Statue de Zebor" src="zebor-statue" caption="Le jeune dragon de pierre, assis sur son rocher." />
+
+**Statue de Zebor** · <span class="pv-cost">5 <img class="pv-res" src="/icons/items/stone.webp" alt="pierres" /></span> · 2 × 2 cases
+
+- **Décorative.** Une statue de [Zebor](/wiki/dragon/) jeune, souriant, ailes dressées. La neige s'y pose en hiver.
+
+<Model3D title="Lampadaire" src="lamp-post" />
+
+**Lampadaire** · <span class="pv-cost">1 <img class="pv-res" src="/icons/items/stone.webp" alt="pierre" /></span> <span class="pv-cost">3 <img class="pv-res" src="/icons/items/log.webp" alt="bûches" /></span> · 1 × 1 case
+
+- Un grand poteau de rondin avec une lanterne qui **se balance au vent** et **s'allume la nuit**, en éclairant le sol autour.
 
 ## Nourriture
 
 **Champ de pommes de terre** · gratuit · de 2 × 2 à 10 × 10 cases
 
 - Se trace comme un rectangle, à la taille voulue.
-- Les **cultivateurs** le labourent au printemps, il pousse en été, ils le récoltent en automne ; il est remis à zéro en hiver.
+- Les **cultivateurs** labourent chaque case ; les pommes de terre poussent ensuite seules en **6 jours**, en toute saison, puis chaque case récoltée donne **2 pommes de terre** et peut être labourée de nouveau.
+- Seuls les cultivateurs y entrent : les autres habitants en font le tour.
 
-<Model3D title="Cabane de baies" src="berry-hut" />
+<Model3D title="Cabane du maraîcher" src="berry-hut" />
 
-**Cabane de baies** · <span class="pv-cost">10 <img class="pv-res" src="/icons/items/log.webp" alt="bûches" /></span> <span class="pv-cost">5 <img class="pv-res" src="/icons/items/stone.webp" alt="pierres" /></span> · 4 × 4 cases
+**Cabane du maraîcher** · <span class="pv-cost">10 <img class="pv-res" src="/icons/items/log.webp" alt="bûches" /></span> <span class="pv-cost">5 <img class="pv-res" src="/icons/items/stone.webp" alt="pierres" /></span> · 4 × 4 cases
 
-- **2 cueilleurs** attachés au plus ; son cercle de travail fait **25 cases** de rayon.
-- Garde **60 baies**, visibles dans douze paniers sur sa terrasse, et à part **20 souches**. Les habitants viennent s'y nourrir.
-- Son bouton **« Planter un buisson »** pose de nouveaux buissons dans son cercle : un cueilleur y plante une souche, qui devient un buisson sans baies.
+- **2 maraîchers** attachés au plus ; son cercle de travail fait **25 cases** de rayon.
+- Garde **12 baies**, une par panier sur sa terrasse, et à part **20 souches**. Les habitants viennent s'y nourrir.
+- Son bouton **« Planter un buisson »** pose de nouveaux buissons dans son cercle. Chaque buisson posé prend tout de suite une souche du stock (le compteur suit le curseur) ; un maraîcher vient le planter, sans baies.
 
 ## Ressources
 
@@ -116,8 +167,8 @@ Les habitants font un détour par les routes quand le trajet y gagne du temps. U
 
 **Cabane du garde forestier** · <span class="pv-cost">20 <img class="pv-res" src="/icons/items/log.webp" alt="bûches" /></span> · 4 × 4 cases
 
-- **3 bûcherons** attachés au plus ; son cercle de travail fait **30 cases** de rayon. Sa fiche compte les arbres du cercle.
-- Les bûcherons attachés ramassent, coupent et **replantent** seulement dans le cercle, à un rythme qui dépend du nombre d'arbres :
+- **3 gardes forestiers** attachés au plus ; son cercle de travail fait **30 cases** de rayon. Sa fiche compte les arbres du cercle.
+- Ses gardes ramassent, coupent et **replantent** seulement dans le cercle, à un rythme qui dépend du nombre d'arbres :
 
 | Arbres dans le cercle | Plantations avant la coupe suivante |
 |---|---|

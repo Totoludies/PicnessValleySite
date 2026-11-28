@@ -38,6 +38,13 @@ run TownToonBerryBush berry-bush=TownToonBerryBush
 run TownToonRock rock=TownToonRock
 run TownToonStump stump=TownToonStump
 run TownToonTallGrass tall-grass=TownToonTallGrass
+run TownToonMushrooms mushrooms=TownToonMushrooms
+run TownToonBench bench=TownToonBench
+run TownToonCampfire campfire=TownToonCampfire,TownToonCampfireWood1,TownToonCampfireWood2,TownToonCampfireWood3,TownToonCampfireWood4,TownToonCampfireWood5
+run TownToonFlowerBox flower-box=TownToonFlowerBox
+run TownToonZeborStatue zebor-statue=TownToonZeborStatue
+# The lantern hangs from its hook (HOOK of town_toon_lamp_post.py in the game, placed by code in Unity).
+run TownToonLampPost lamp-post=TownToonLampPost,TownToonLampPostLantern@-0.22:0.05:2.938
 
 for f in "$TMP"/*.glb; do
 	name="$(basename "$f")"

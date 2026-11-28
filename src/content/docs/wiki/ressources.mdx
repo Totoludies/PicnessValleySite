@@ -1,26 +1,29 @@
 ---
 title: Ressources
-description: Bois, pierre, nourriture et souches dans Picness Valley.
+description: Bois, pierre, nourriture, champignons et souches dans Picness Valley.
 sidebar:
   order: 4
 ---
 
 import Model3D from '../../../components/Model3D.astro';
 
-Le compteur en haut à gauche de l'écran montre ce que contient le village.
+Le compteur en haut à gauche de l'écran montre ce que contient le village : pierre, bûches, bois de chauffe et une seule case **Nourriture** <img class="pv-res" src="/icons/items/food.webp" alt="" />, qui additionne les calories de tous les aliments stockés (100 calories = 1). Au survol, une petite fenêtre détaille chaque aliment.
 
 ## Les objets
 | | Ressource | D'où elle vient | À quoi elle sert |
 |---|---|---|---|
-| <img class="pv-icon" src="/icons/items/log.webp" alt="" /> | **Bûches** | Arbres abattus par les bûcherons | Construire ; se fendent en bois de chauffe |
-| <img class="pv-icon" src="/icons/items/wood.webp" alt="" /> | **Bois de chauffe** | Atelier de coupe de bois (1 bûche = 2 bois de chauffe) | Chauffer les maisons |
-| <img class="pv-icon" src="/icons/items/stone.webp" alt="" /> | **Pierre** | Rochers cassés par les mineurs | Construire, paver les routes |
-| <img class="pv-icon" src="/icons/items/berry.webp" alt="" /> | **Baies** | Buissons, cueillis par les cueilleurs | Nourriture |
-| <img class="pv-icon" src="/icons/items/potato.webp" alt="" /> | **Pommes de terre** | Champs, récoltés en automne | Nourriture |
-| <img class="pv-icon" src="/icons/items/stump.webp" alt="" /> | **Souches** | Buissons déracinés par les cueilleurs | Replanter des buissons autour d'une cabane de baies |
+| <img class="pv-icon" src="/icons/items/log.webp" alt="" /> | **Bûches** | Arbres abattus par les bûcherons et les gardes forestiers | Construire ; se fendent en bois de chauffe |
+| <img class="pv-icon" src="/icons/items/wood.webp" alt="" /> | **Bois de chauffe** | Atelier de coupe de bois (1 bûche = 2 bois de chauffe) | Chauffer les maisons, alimenter les feux de camp |
+| <img class="pv-icon" src="/icons/items/stone.webp" alt="" /> | **Pierre** | Rochers cassés par les mineurs | Construire, paver les routes, ponts de pierre |
+| <img class="pv-icon" src="/icons/items/berry.webp" alt="" /> | **Baies** | Buissons, cueillis par les cueilleurs et les maraîchers | Nourriture : **50 calories** |
+| <img class="pv-icon" src="/icons/items/mushroom.webp" alt="" /> | **Champignons** | Touffes qui poussent près des arbres en automne | Nourriture : **40 calories** |
+| <img class="pv-icon" src="/icons/items/potato.webp" alt="" /> | **Pommes de terre** | Champs, récoltés toute l'année | Nourriture : **30 calories** |
+| <img class="pv-icon" src="/icons/items/stump.webp" alt="" /> | **Souches** | Buissons déracinés par les cueilleurs | Replanter des buissons autour d'une cabane du maraîcher |
 
-:::caution[Pas de récolte sans place]
-Rien n'est récolté tant qu'aucun stockage ni chantier n'a de place pour le produit. Pensez à construire un stockage tôt.
+Une jauge de faim pleine vaut **100 calories**. Au survol de l'icône d'un aliment, dans une fiche, ses calories s'affichent.
+
+:::caution[Récolter sans stockage]
+Sans stockage ni chantier qui ait de la place, baies, pierres et bûches sont **laissées au sol** là où elles sont récoltées, tant qu'il y en a moins de **20** du même objet par terre. Au-delà, la récolte s'arrête : construisez vite un stockage.
 :::
 
 ## Sur la carte
@@ -57,13 +60,24 @@ Chaque récolte donne 1 pierre, et le rocher **rapetisse** à mesure qu'on le ca
 />
 
 - Un buisson plein porte **5 baies** ; chaque cueillette en prend 1, et on voit les baies disparaître une à une.
-- Un buisson vide se remplit au **début de l'été**. Un nouveau buisson pousse en moyenne un été sur deux.
-- Depuis sa fenêtre, un buisson peut être **déraciné** (bouton « Extraire la souche ») : un cueilleur rapporte une souche à la cabane de baies.
-- Depuis la fiche d'une cabane de baies, **« Planter un buisson »** pose de nouveaux buissons dans son cercle. Ils naissent sans baies.
+- Chaque buisson regagne **4 baies au début du printemps** et **2 au début de l'hiver**, sans dépasser 5. Un nouveau buisson, sans baies, pousse en moyenne un été sur deux.
+- Depuis sa fenêtre, un buisson peut être **déraciné** (bouton « Extraire la souche ») : un cueilleur rapporte une souche à la cabane du maraîcher.
+- Depuis la fiche d'une cabane du maraîcher, **« Planter un buisson »** pose de nouveaux buissons dans son cercle. Ils naissent sans baies.
+
+### Champignons
+<Model3D title="Champignons" src="mushrooms" caption="Une touffe de champignons, à ramasser avant l'hiver." />
+
+- **Au début de chaque automne**, une touffe pousse pour 10 arbres adultes, à 5 cases au plus d'un arbre.
+- Chaque touffe donne **1 champignon** et disparaît une fois ramassée. Les cueilleurs et les maraîchers s'en chargent, comme des baies.
+- Au début de l'hiver, les touffes qui restent **pourrissent**.
+- Les champignons se rangent dans les maisons et le petit cellier.
 
 ### Herbe haute
 <Model3D title="Herbe haute" src="tall-grass" caption="Verte au printemps et en été, jaune en automne, couchée sous la neige en hiver." />
 
 Des touffes d'herbe haute décorent la carte. Elles bougent avec le vent et suivent les saisons, sans se récolter.
 
-Un clic sur un arbre, un rocher ou un buisson ouvre sa fenêtre, avec ce qu'il lui reste.
+### Rivières et lacs
+Des rivières et des lacs traversent certaines cartes. On les franchit par des [ponts](/wiki/batiments/#voiries). En plein hiver, une rivière entièrement gelée se traverse à pied.
+
+Un clic sur un arbre, un rocher, un buisson ou des champignons ouvre sa fenêtre, avec ce qu'il lui reste. Le clic vise ce qu'on voit : un arbre par son tronc et son feuillage, et un cercle au sol montre ce qui est visé.

@@ -1,26 +1,29 @@
 ---
 title: Resources
-description: Wood, stone, food and stumps in Picness Valley.
+description: Wood, stone, food, mushrooms and stumps in Picness Valley.
 sidebar:
   order: 4
 ---
 
 import Model3D from '../../../../components/Model3D.astro';
 
-The counter at the top left of the screen shows what the village holds.
+The counter at the top left of the screen shows what the village holds: stone, logs, firewood and a single **Food** box <img class="pv-res" src="/icons/items/food.webp" alt="" />, which adds up the calories of all stored food (100 calories = 1). Hover it for a small window listing each food.
 
 ## Items
 | | Resource | Where it comes from | What it is for |
 |---|---|---|---|
-| <img class="pv-icon" src="/icons/items/log.webp" alt="" /> | **Logs** | Trees cut by foresters | Building; split into firewood |
-| <img class="pv-icon" src="/icons/items/wood.webp" alt="" /> | **Firewood** | Woodcutting Workshop (1 log = 2 firewood) | Heating houses |
-| <img class="pv-icon" src="/icons/items/stone.webp" alt="" /> | **Stone** | Rocks broken by miners | Building, paving roads |
-| <img class="pv-icon" src="/icons/items/berry.webp" alt="" /> | **Berries** | Bushes, picked by gatherers | Food |
-| <img class="pv-icon" src="/icons/items/potato.webp" alt="" /> | **Potatoes** | Fields, harvested in autumn | Food |
-| <img class="pv-icon" src="/icons/items/stump.webp" alt="" /> | **Stumps** | Bushes dug up by gatherers | Replanting bushes around a Berry Hut |
+| <img class="pv-icon" src="/icons/items/log.webp" alt="" /> | **Logs** | Trees cut down by lumberjacks and rangers | Building; split into firewood |
+| <img class="pv-icon" src="/icons/items/wood.webp" alt="" /> | **Firewood** | Woodcutting Workshop (1 log = 2 firewood) | Heating houses, feeding campfires |
+| <img class="pv-icon" src="/icons/items/stone.webp" alt="" /> | **Stone** | Rocks broken by miners | Building, paving roads, stone bridges |
+| <img class="pv-icon" src="/icons/items/berry.webp" alt="" /> | **Berries** | Bushes, picked by gatherers and market gardeners | Food: **50 calories** |
+| <img class="pv-icon" src="/icons/items/mushroom.webp" alt="" /> | **Mushrooms** | Clusters that grow near trees in autumn | Food: **40 calories** |
+| <img class="pv-icon" src="/icons/items/potato.webp" alt="" /> | **Potatoes** | Fields, harvested all year round | Food: **30 calories** |
+| <img class="pv-icon" src="/icons/items/stump.webp" alt="" /> | **Stumps** | Bushes dug up by gatherers | Replanting bushes around a Market Gardener's Hut |
 
-:::caution[No harvest without room]
-Nothing is harvested while no storage or building site has room for it. Build a storage early.
+A full hunger gauge is worth **100 calories**. Hover a food's icon on a card to see its calories.
+
+:::caution[Harvesting without storage]
+With no storage or building site that has room, berries, stones and logs are **left on the ground** where they were harvested, as long as there are fewer than **20** of the same item lying around. Beyond that, harvesting stops: build a storage area early.
 :::
 
 ## On the map
@@ -31,13 +34,13 @@ Nothing is harvested while no storage or building site has room for it. Build a 
 		{ src: 'tree', label: 'Grown tree' },
 		{ src: 'young-tree', label: 'Young tree' },
 	]}
-	caption="Through the seasons, trees blossom, turn yellow or red, shed their leaves and get covered in snow."
+	caption="Through the seasons, trees blossom, turn yellow or red, lose their leaves and get covered in snow."
 />
 
-A felled grown tree gives **5 logs**, left on the ground in the direction of its fall and then stored. Young trees grow for **one year** before they can be cut. A new young tree sprouts at the start of every summer.
+A grown tree cut down gives **5 logs**, left on the ground along its fall, then put away. Young trees grow for **one year** before they can be cut. A new young tree sprouts at the start of every summer.
 
 ### Rocks
-<Model3D title="Rock" src="rock" caption="In winter, the stone turns white and snow caps grow on top." />
+<Model3D title="Rock" src="rock" caption="In winter, the stone whitens and snow caps grow on top." />
 
 | Rock | Stones |
 |---|---|
@@ -45,7 +48,7 @@ A felled grown tree gives **5 logs**, left on the ground in the direction of its
 | Medium | 5 |
 | Small | 1 |
 
-Each harvest gives 1 stone, and the rock **shrinks** as it is broken. It disappears once empty.
+Each harvest gives 1 stone, and the rock **shrinks** as it is broken. It disappears when empty.
 
 ### Berry bushes
 <Model3D
@@ -56,14 +59,25 @@ Each harvest gives 1 stone, and the rock **shrinks** as it is broken. It disappe
 	]}
 />
 
-- A full bush holds **5 berries**; each picking takes 1, and you can see the berries disappear one by one.
-- An empty bush fills up again at the **start of summer**. A new bush grows about every other summer.
-- From its window, a bush can be **dug up** ("Dig up the stump" button): a gatherer brings a stump back to the Berry Hut.
-- From a Berry Hut's card, **"Plant a bush"** places new bushes inside its circle. They start without berries.
+- A full bush carries **5 berries**; each picking takes 1, and you can see the berries disappear one by one.
+- Each bush regains **4 berries at the start of spring** and **2 at the start of winter**, up to 5. A new bush, with no berries, grows every other summer on average.
+- From its window, a bush can be **dug up** ("Dig up the stump" button): a gatherer brings a stump back to the Market Gardener's Hut.
+- From a Market Gardener's Hut card, **"Plant a bush"** places new bushes in its circle. They start with no berries.
+
+### Mushrooms
+<Model3D title="Mushrooms" src="mushrooms" caption="A cluster of mushrooms, to pick before winter." />
+
+- **At the start of every autumn**, one cluster grows for every 10 grown trees, within 5 tiles of a tree.
+- Each cluster gives **1 mushroom** and disappears once picked. Gatherers and market gardeners pick them, like berries.
+- At the start of winter, the remaining clusters **rot**.
+- Mushrooms are stored in houses and the Small Cellar.
 
 ### Tall grass
 <Model3D title="Tall grass" src="tall-grass" caption="Green in spring and summer, yellow in autumn, flattened under the snow in winter." />
 
-Tufts of tall grass decorate the map. They sway in the wind and follow the seasons, but cannot be harvested.
+Clumps of tall grass decorate the map. They sway in the wind and follow the seasons, but cannot be harvested.
 
-Clicking a tree, a rock or a bush opens its window, showing what it has left.
+### Rivers and lakes
+Rivers and lakes cross some maps. Cross them with [bridges](/en/wiki/batiments/#roads). In deep winter, a fully frozen river can be crossed on foot.
+
+Clicking a tree, rock, bush or mushrooms opens its window, with what it has left. Clicks target what you see: a tree by its trunk and leaves, and a circle on the ground shows the target.

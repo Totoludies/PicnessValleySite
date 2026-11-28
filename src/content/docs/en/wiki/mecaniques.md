@@ -1,89 +1,120 @@
 ---
 title: Game mechanics
-description: Health, hunger, cold, fatigue, storage, harvesting, roads and difficulty in Picness Valley, with the game's numbers.
+description: Health, hunger, cold, fatigue, sleep, heating, storage, harvesting, roads and difficulty in Picness Valley, with the game's numbers.
 sidebar:
   order: 0
 ---
 
-This page gathers the rules that keep your village alive (or not). Durations are given at ×1 speed: a **year lasts 4 minutes** (see [Seasons](/en/wiki/saisons/)).
+This page gathers the rules that keep your village alive (or not). Durations are given at ×1 speed: a **day lasts 3 minutes** and a **year 36 minutes** (see [Seasons](/en/wiki/saisons/)).
 
 ## Health and death
-Each villager has **100 health points**. Dropping to 0 is the **only cause of death**.
+Each villager has **100 health points**. Reaching 0 is the **only cause of death**.
 
 | Situation | Effect on health | In practice |
 |---|---|---|
-| Food **or** warmth below 30 % | −0.5 HP per second | death in about 3 min 20 |
-| Food **and** warmth below 30 % | −1.5 HP per second (3 times faster) | death in just over a minute |
-| Food and warmth **at 50 % or more** | +0.25 HP per second | full health in under 7 min |
+| Food **or** warmth below 30 % | −0.5 HP per second | dead in about 3 min 20 |
+| Food **and** warmth below 30 % | −1.5 HP per second (3 times faster) | dead in just over a minute |
+| Food and warmth **at least 50 %** | +0.25 HP per second | full health in under 7 min |
 | In between | nothing changes | |
 
-On death, a notification says why: "… has starved to death!", "… has frozen to death!" or "… has died of hunger and cold!". The villager drops what they were carrying, collapses, and their body stays on the ground for **a quarter of a year** (one minute) before fading away.
+On death, a message with a skull says why: "… has starved to death!", "… has frozen to death!" or "… has died of hunger and cold!", and a skull bubble stays a few seconds above the body. The villager drops what they carried, collapses, and their body stays on the ground for a quarter of a year before fading away.
 
 ## Needs
-| | Gauge | Goes down | Remedy |
+| | Gauge | Goes down | What the villager does |
 |---|---|---|---|
-| <img class="pv-icon" src="/icons/needs/food.webp" alt="" /> | **Food** | all the time | The villager eats **1 food** when coming home. |
-| <img class="pv-icon" src="/icons/needs/cold.webp" alt="" /> | **Warmth** | with the season's cold | They warm up at home if the house has firewood. |
-| <img class="pv-icon" src="/icons/needs/energy.webp" alt="" /> | **Energy** | while working | They rest to get it back. |
+| <img class="pv-icon" src="/icons/needs/food.webp" alt="" /> | **Food** | ×0.5 asleep, ×1 awake, ×1.5 at work | Below **50 %**, they leave work to go and eat, up to 60 %. |
+| <img class="pv-icon" src="/icons/needs/cold.webp" alt="" /> | **Warmth** | depending on the temperature | Below **30 %**, they drop their task to go and warm up. |
+| <img class="pv-icon" src="/icons/needs/energy.webp" alt="" /> | **Energy** | when idle, faster at work | Below **10 %**, they are tired: they stop and go to rest until 60 %. |
 
-A villager **goes home on their own** below 40 % food or warmth, even if they had an order, and from 60 % when nothing is more urgent. Out of energy, they stop to rest. Their full list of priorities is on the [Villagers](/en/wiki/habitants/) page.
+A **bubble** above their head announces each need: roast chicken for hunger, snowflake for cold, fatigue, deckchair for rest, Zzz for sleep. Other bubbles flag a shortage: **no food**, **no heating**, **no house**. Their priorities are detailed on the [Villagers](/en/wiki/habitants/) page.
 
-## Keeping warm
-The cold depends on the season: **spring 1, summer 0, autumn 1, winter 2**. The colder it is, the faster villagers lose warmth and the more wood houses burn.
+### Eating
+- They eat at home, or from a reachable storage, one food after another until their gauge is back to 60 %. Each food gives its calories: **berries 50, mushrooms 40, potatoes 30**, 100 = full gauge.
+- With nothing in the stores, they go and eat **food left on the ground** within 30 tiles. It is the only way a homeless villager can eat.
 
-1. **Foresters** cut down trees: each grown tree gives **5 logs**.
+### Warming up
+Warmth follows the **temperature** the villager feels:
+
+| Felt temperature | Warmth gauge |
+|---|---|
+| Above 30 °C | rises ×3 |
+| 20 to 30 °C | rises ×2 |
+| 10 to 20 °C | rises |
+| 5 to 10 °C | stays still |
+| −5 to 5 °C | goes down |
+| −10 to −5 °C | goes down ×2 |
+| Below −10 °C | goes down ×3 |
+
+- In their house, they feel the house's temperature: the outdoor one, plus 10 °C while the fire burns.
+- Near a lit **campfire** (8 tiles), they also gain 10 °C; a cold villager comes to warm up there, hands held out.
+- **Wet** from the rain, they feel up to 4 °C colder and lose warmth faster. They dry at home, faster if the fire burns, or outdoors in dry weather.
+
+### Resting and sleeping
+| Situation | Energy |
+|---|---|
+| Idle, walking | −1 |
+| At work | −2 |
+| At work at 28 °C or more, or −6 °C or less | −3 |
+| Resting | +1 (twice as fast on a bench) |
+| Sleeping | rises to full |
+
+- Tired (below 10 %), they stop working and **ignore your orders** until 60 %. They rest at home or on a [bench](/en/wiki/batiments/#general-buildings) within 30 tiles, otherwise on the ground.
+- Resting never goes above **60 %**; only **sleep** fills the gauge.
+- Every evening, adults **go to bed** between 10:30 and 11:30 pm and sleep for 7 hours; children sleep from 9 pm to 7 am. With no reachable house, they sleep on the ground where they are.
+
+## Heating
+1. **Lumberjacks** and **rangers** cut down trees: each grown tree gives **5 logs**.
 2. The **woodcutter** at the Woodcutting Workshop splits each log into **2 firewood**.
-3. Villagers bring wood home as soon as fewer than 5 are left in the house; the Logistics Center's **logisticians** also deliver it to houses linked by a path.
-4. The fire burns while the house has wood and the season is cold: the chimney smokes. No fire in summer.
+3. Villagers bring wood home as soon as fewer than 5 are left there, and fill the campfires; **logisticians** also supply half-empty houses.
+4. Below **9 °C** outside (set house by house), a house lights one firewood: it burns for **12 hours** and warms the house by **10 °C**. The chimney smokes and the windows glow at night.
 
 :::caution[The firewood limit]
-The village stops splitting wood once the **global firewood limit** is reached (40 by default). Raise it from the Woodcutting Workshop's card before winter if you have many houses.
+The village stops splitting once the **global firewood limit** is reached (40 by default). Raise it from the Woodcutting Workshop's card before winter if you have many houses.
 :::
 
-## Feeding the village
-Berries (bushes, at the start of every summer) and potatoes (fields, harvested in autumn) both count as **food**.
-
-| Where food is kept | How much |
-|---|---|
-| Simple House | 5 food (plus 5 firewood) |
-| Berry Hut | 60 berries |
-| Small Cellar | 100 food |
-
 ## Storing
-**Nothing is harvested while no storage or building site has room** for what would be produced. It is the first thing to check when your villagers stand idle.
+With no storage or building site that has room, harvested items stay **on the ground**, up to **20** of the same item; beyond that, harvesting stops. It is the first thing to check when your villagers stand idle.
 
-| Storage | What it keeps |
+| Storage | What it holds |
 |---|---|
-| Small Storage Area | Stone, logs, firewood: 9 piles of 4 |
+| Small Storage Area | Stone, logs, firewood: 9 stacks of 4 |
 | Small Cellar | 100 food |
-| Berry Hut | 60 berries and 20 stumps |
+| Market Gardener's Hut | 12 berries and 20 stumps |
 | Woodcutting Workshop | 20 logs and 40 firewood |
 | Simple House | 5 firewood and 5 food |
+| Campfire | 5 firewood (for itself only) |
+
+A parchment label above buildings shows the quantity of each item.
 
 ## Harvesting
 Every resource on the map can be harvested without marking it: a **right-click** with villagers selected gives them the matching job, then they carry on alone across the whole map.
 
-- **Trees**: once felled, they leave **5 logs** on the ground, lined up in the direction of the fall. The forester stores the closest one; picking up logs on the ground is the foresters' first duty. A young tree takes **one year** before it can be cut.
-- **Rocks**: 10, 5 or 1 stone depending on their size, 1 per strike. The rock shrinks, then disappears.
-- **Berry bushes**: 5 berries, 1 per picking. They fill up again at the start of summer.
-- **Stumps**: a bush marked "Dig up the stump" is dug up with a shovel by a gatherer, who brings the stump back to the Berry Hut; it is used to replant a bush.
+- **Trees**: once cut, they leave **5 logs** on the ground, lined up along the fall. Picking up logs on the ground is the lumberjacks' first task. A young tree takes **one year** to become cuttable.
+- **Rocks**: 10, 5 or 1 stone depending on size, 1 per strike. The rock shrinks, then disappears.
+- **Berry bushes**: 5 berries, 1 per picking. +4 in spring, +2 in winter.
+- **Mushrooms**: 1 per cluster, in autumn only.
+- **Fields**: 2 potatoes per tile, 6 days after ploughing, in any season.
+- **Stumps**: a bush marked "Dig up the stump" is uprooted by a gatherer, who brings the stump back to the Market Gardener's Hut.
 
-After a harvest, the villager carries what they gathered to the nearest storage that accepts it, then goes back to work.
+After a harvest, the villager carries what they harvested to the closest storage that accepts it, then goes back to work.
 
 ## Building
-A placed building becomes a building site: **clearing** (20 % of the progress), **delivery** of materials (30 %), **construction** (50 %). Each building's cost is on the [Buildings](/en/wiki/batiments/) page. Nothing is refunded when a building is demolished.
+A placed building becomes a building site: **clearing** (20 % of progress), **delivery** of materials (30 %), **construction** by a carpenter (50 %). Each building's costs are on the [Buildings](/en/wiki/batiments/) page. Nothing is refunded when a building is destroyed.
 
-## Getting around
+## Moving around
 | Ground | Walking speed |
 |---|---|
-| Grass, dirt | normal |
-| Dirt Road | +10 % |
-| Paved Road (1 stone per tile) | +20 % |
+| Grass, earth | normal |
+| Dirt road, wooden bridge | +10 % |
+| Paved road, stone bridge | +20 % |
 
-Villagers take a detour along roads as soon as it saves a little time.
+Villagers take a detour along roads as soon as it saves a little time, walk down the middle, go around buildings and do not cross fields. They enter buildings through the door.
+
+## Couples and births
+Villagers become couples, share a house and have children: details are on the [Villagers](/en/wiki/habitants/#couples-and-families) page.
 
 ## Difficulty
-Chosen on the **New game** screen, it sets three sensitivities. 100 % is the game's original pace.
+Picked on the **New game** screen, it sets three sensitivities. 100 % is the game's original speed.
 
 | Level | Cold | Hunger | Fatigue |
 |---|---|---|---|
@@ -92,7 +123,7 @@ Chosen on the **New game** screen, it sets three sensitivities. 100 % is the gam
 | Hard | 100 % | 100 % | 100 % |
 | Custom | your choice | your choice | your choice |
 
-Cold sensitivity slows down warmth loss, hunger sensitivity food loss, and fatigue sensitivity the energy spent working. Resting does not change.
+Cold sensitivity slows warmth loss, hunger sensitivity food loss, fatigue sensitivity energy spent. Resting does not change.
 
 ## The blood price
-The valley is guarded by the dragon **[Zebor](/en/wiki/dragon/)**, and your villagers belong to four **[schools of thought](/en/wiki/factions/)**. For now, the dragon is scenery only: it does not attack anyone yet.
+The valley is guarded by the dragon **[Zebor](/en/wiki/dragon/)**, and your villagers belong to four **[schools of thought](/en/wiki/factions/)**. For now, the dragon is part of the scenery: it does not attack anyone yet.

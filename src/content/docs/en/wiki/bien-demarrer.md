@@ -1,14 +1,14 @@
 ---
 title: First steps
-description: Your first minutes in Picness Valley.
+description: Your first minutes in Picness Valley, with the tutorial.
 sidebar:
   order: 1
 ---
 
 ## The start
-A new game begins with **4 villagers**, placed near the map's starting flag. **No buildings, no resources.** Every building is available right away in the build bar on the left of the screen.
+A new game starts at 6 am, on the first day of spring, with **4 villagers** (two women and two men), placed near the map's starting flag. **No buildings, no resources.** All buildings are available straight away in the building bar, on the left of the screen.
 
-On the **New Game** screen, choose the map (Picness Valley) then the difficulty:
+On the **New game** screen, pick the map (**Classic**) then the difficulty:
 
 | Difficulty | Cold sensitivity | Hunger | Fatigue |
 |---|---|---|---|
@@ -17,12 +17,33 @@ On the **New Game** screen, choose the map (Picness Valley) then the difficulty:
 | Hard | 100 % | 100 % | 100 % |
 | Custom | your choice | your choice | your choice |
 
+## The tutorial
+The game opens paused on a welcome window. **"OK"** starts the tutorial, **"No need"** resumes the game.
+
+The tutorial is shown at the top left of the screen, one step at a time. The buttons to use are circled in yellow, and each goal ticks itself off when you reach it.
+
+| Step | Goals |
+|---|---|
+| 1 | Start the game at normal speed (Play button). |
+| 2 | Move the camera and zoom. |
+| 3 | Select a villager. |
+| 4 | Send your villagers to cut wood and gather 15 logs. |
+| 5 | Place the building site of a Simple House. |
+| 6 | Prepare the ground, bring the resources, have a carpenter and finish the house. |
+| 7 | Pick berries and build a Small Storage Area. |
+| 8 | Build a Woodcutting Workshop, have a woodcutter and some firewood. |
+| 9 | Open the jobs window. |
+
+Fireworks celebrate the end of the tutorial. The cross closes it at any time.
+
 ## The first minutes
-1. **Plan a storage.** Nothing is harvested while no storage or building site has room for it. Place a [Small Storage Area](/en/wiki/batiments/): it needs no materials, only clearing.
-2. **Put your villagers to work.** Select them (hold left click and drag), then right-click a tree, a berry bush or a rock: they take the matching job and carry on by themselves.
-3. **Build a house.** Without a house or a cellar, your villagers can neither eat nor warm up. A [Simple House](/en/wiki/batiments/) keeps a little food and firewood.
-4. **Get ready for winter.** Firewood comes from the [Woodcutting Workshop](/en/wiki/batiments/), which splits logs. A year lasts only 4 minutes at normal speed.
+The tutorial follows this path; here is why:
+
+1. **Cut wood.** Select your villagers (hold the left button and drag), then right-click a tree: they become lumberjacks and carry on alone. With no storage, logs wait on the ground.
+2. **Build a house.** It costs [15 logs](/en/wiki/batiments/). Without a house, your villagers can neither eat from their stores, nor warm up, nor sleep in the warm. You need a **carpenter**: right-click the building site.
+3. **Feed them.** Have the berries picked from the bushes and store them: a [Small Storage Area](/en/wiki/batiments/) then a Small Cellar.
+4. **Get ready for winter.** Firewood comes from the [Woodcutting Workshop](/en/wiki/batiments/), which splits logs. A year lasts only 36 minutes at normal speed, and winter drops below zero.
 
 :::tip
-Right-clicking a building site makes the selected villagers carpenters: they work on it until it is finished.
+The population window (**F2** for jobs) spreads your villagers across jobs in a few clicks.
 :::

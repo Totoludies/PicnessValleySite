@@ -1,31 +1,41 @@
 ---
 title: Jobs
-description: The seven jobs of Picness Valley.
+description: The nine jobs of Picness Valley, and how to give them.
 sidebar:
   order: 2
 ---
 
-A villager with no job only does everyone's tasks: picking up, carrying, building. To give them a job, **right-click** what they should do: a tree makes them a forester, a rock a miner, a building site a carpenter. They then keep that job and work on their own.
+A villager with no job only does everyone's tasks: picking up, carrying, building. To give them a job, **right-click** what they should do: a tree makes them a lumberjack, a rock a miner, a building site a carpenter. They then keep that job and work on their own. A bubble above their head shows the order they received.
 
 | | Job | What they do |
 |---|---|---|
-| <img class="pv-icon" src="/icons/jobs/forester.webp" alt="" /> | **Forester** | First picks up logs on the ground, then cuts trees. Assigned to a Ranger's Cabin, they cut and replant inside its circle. |
-| <img class="pv-icon" src="/icons/jobs/gatherer.webp" alt="" /> | **Gatherer** | Picks berries. Also digs up the stumps of marked bushes and plants the bushes placed around a Berry Hut. |
+| <img class="pv-icon" src="/icons/jobs/forester.webp" alt="" /> | **Lumberjack** | First picks up logs on the ground, then cuts trees anywhere on the map. Does not plant. |
+| <img class="pv-icon" src="/icons/jobs/ranger.webp" alt="" /> | **Ranger** | Job of the villagers of a Ranger's Cabin: picks up, cuts and **replants** only inside its circle. |
+| <img class="pv-icon" src="/icons/jobs/gatherer.webp" alt="" /> | **Gatherer** | Picks berries and, in autumn, mushrooms. Also digs up the stumps of marked bushes. |
+| <img class="pv-icon" src="/icons/jobs/marketgardener.webp" alt="" /> | **Market Gardener** | Job of the villagers of a Market Gardener's Hut: picks inside its circle first, then further away, and **plants** the bushes placed around the hut. |
 | <img class="pv-icon" src="/icons/jobs/miner.webp" alt="" /> | **Miner** | Breaks rocks into stone. |
-| <img class="pv-icon" src="/icons/jobs/builder.webp" alt="" /> | **Carpenter** | Builds buildings, from clearing to the last plank. |
+| <img class="pv-icon" src="/icons/jobs/builder.webp" alt="" /> | **Carpenter** | Builds buildings, roads and bridges, and **demolishes** what you order destroyed. |
 | <img class="pv-icon" src="/icons/jobs/woodcutter.webp" alt="" /> | **Woodcutter** | Splits logs into firewood in the Woodcutting Workshop. Does not cut trees. |
-| <img class="pv-icon" src="/icons/jobs/farmer.webp" alt="" /> | **Farmer** | Works the potato fields. |
-| <img class="pv-icon" src="/icons/jobs/peddler.webp" alt="" /> | **Logistician** | Brings food and firewood to houses connected to the Logistics Center by road. |
+| <img class="pv-icon" src="/icons/jobs/farmer.webp" alt="" /> | **Farmer** | Ploughs and harvests the potato fields. |
+| <img class="pv-icon" src="/icons/jobs/peddler.webp" alt="" /> | **Logistician** | Puts away items left on the ground, supplies building sites and workshops, then fills half-empty houses with firewood and food. |
+
+Villagers under 1 year old are a <img class="pv-res" src="/icons/jobs/child.webp" alt="" /> **Child**: they do not work.
 
 ## Assigning villagers to a building
 Right-clicking some buildings **assigns** the selected villagers to them:
 
 | Building | Places | Job given |
 |---|---|---|
-| Ranger's Cabin | 3 | Forester |
-| Berry Hut | 2 | Gatherer |
+| Ranger's Cabin | 3 | Ranger |
+| Market Gardener's Hut | 2 | Market Gardener |
 | Woodcutting Workshop | 1 | Woodcutter |
+| Logistics Center | no limit | Logistician |
 
-Assigned foresters only work inside their cabin's circle. They replant depending on how many trees the circle holds: 2 plantings after each cut below 80 trees, 1 from 80 to 99, none from 100 on.
+A Ranger's Cabin with no ranger assigned neither cuts nor plants. Its rangers replant according to the number of trees in the circle: 2 plantings after each cut below 80 trees, 1 from 80 to 99, none from 100. An order to cut or pick does not take a ranger or a market gardener away from their hut.
 
-The **Jobs** menu, top right, counts the villagers in each job.
+## The Jobs page
+The **Jobs** button on the bar right of the season strip (or **F2**) opens the jobs page of the population window, with the number of villagers in each job:
+
+- the **right arrow** gives the job to a random villager, jobless ones first;
+- the **left arrow** takes it from a random villager, who becomes jobless;
+- the **padlock** locks a job: its villagers are no longer removed by the arrows.
