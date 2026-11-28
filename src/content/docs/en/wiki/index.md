@@ -30,4 +30,5 @@ Picness Valley changes almost every day. This wiki follows **version 0.296**. Wh
 
 ## The world
 - [Seasons, day and weather](/en/wiki/saisons/): a year in 36 minutes, night, rain and snow.
+- [Sound and music](/en/wiki/sons/): seasonal music, ambient sounds and volume settings.
 - [Zebor, the dragon](/en/wiki/dragon/): the guardian of the valley.

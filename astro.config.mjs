@@ -46,7 +46,7 @@ export default defineConfig({
 				{
 					label: 'Le monde',
 					translations: { en: 'The world' },
-					items: [{ slug: 'wiki/saisons' }, { slug: 'wiki/dragon' }],
+					items: [{ slug: 'wiki/saisons' }, { slug: 'wiki/sons' }, { slug: 'wiki/dragon' }],
 				},
 			],
 		}),

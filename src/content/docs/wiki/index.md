@@ -30,4 +30,5 @@ Picness Valley change presque chaque jour. Ce wiki suit la **version 0.296**. Le
 
 ## Le monde
 - [Saisons, jour et météo](/wiki/saisons/) : une année en 36 minutes, la nuit, la pluie et la neige.
+- [Sons et musique](/wiki/sons/) : la musique des saisons, les ambiances et les réglages du volume.
 - [Zebor, le dragon](/wiki/dragon/) : le gardien de la vallée.

@@ -28,6 +28,8 @@ const images = [
 	[`${res}/TownNeedEnergy.png`, 'public/icons/needs/energy.webp', 192],
 	[`${res}/TownNeedHealth.png`, 'public/icons/needs/health.webp', 192],
 	[`${res}/TownFoodCounter.png`, 'public/icons/items/food.webp', 192],
+	// Bulles du jeu, pour la partie jour, nuit et météo de l'accueil.
+	...['Cold', 'Warm', 'Wet', 'Fireplace', 'Sleeping', 'Time'].map((b) => [`${res}/Town${b}.png`, `public/icons/bubbles/${b.toLowerCase()}.webp`, 192]),
 	...['Builder', 'Child', 'Farmer', 'Forester', 'Gatherer', 'MarketGardener', 'Miner', 'Peddler', 'Ranger', 'Woodcutter'].map((j) => [
 		`${res}/Jobs/Town${j}.png`, `public/icons/jobs/${j.toLowerCase()}.webp`, 192,
 	]),
