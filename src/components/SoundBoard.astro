@@ -91,10 +91,13 @@ const items = GROUPS[group]
 	.filter((e) => e.files.length > 0);
 const isMusic = group === 'music';
 const text = {
-	fr: { play: 'Écouter', variant: 'Variante', loop: 'boucle', soon: 'Ces sons arrivent bientôt sur le site.' },
-	en: { play: 'Listen', variant: 'Variant', loop: 'loop', soon: 'These sounds are coming to the site soon.' },
+	fr: { play: 'Écouter', variant: 'Variante', loop: 'boucle', soon: 'Ces sons arrivent bientôt sur le site.', download: 'Télécharger' },
+	en: { play: 'Listen', variant: 'Variant', loop: 'loop', soon: 'These sounds are coming to the site soon.', download: 'Download' },
 }[lang];
 const season = (id: string) => id.replace(/\d+$/, '').toLowerCase();
+// Name of a downloaded track, e.g. "Picness Valley - Printemps, morceau 1.mp3".
+const fileName = (name: string, file: string) =>
+	`Picness Valley - ${name.replace(/[\\/:*?"<>|]/g, ' ').replace(/\s+/g, ' ').trim()}${file.slice(file.lastIndexOf('.'))}`;
 ---
 
 <div class={`sound-board not-content sound-board--${group}`} data-sound-board>
@@ -124,6 +127,17 @@ const season = (id: string) => id.replace(/\d+$/, '').toLowerCase();
 								</button>
 							))}
 						</span>
+					)}
+					{isMusic && (
+						<a
+							class="sound__download"
+							href={item.files[0].file}
+							download={fileName(item[lang], item.files[0].file)}
+							title={text.download}
+							aria-label={`${text.download} : ${item[lang]}`}
+						>
+							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v9l3.5-3.5 1.4 1.4L12 16.8l-5.9-5.9 1.4-1.4L11 13V4zM5 18h14v2H5z" /></svg>
+						</a>
 					)}
 				</div>
 				{isMusic && <span class="sound__progress" aria-hidden="true"><span></span></span>}
@@ -310,6 +324,30 @@ const season = (id: string) => id.replace(/\d+$/, '').toLowerCase();
 	.sound__variant.is-playing {
 		color: #fff;
 		background: #4f8a2a;
+	}
+
+	.sound__download {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 34px;
+		height: 34px;
+		color: var(--pv-wood-dark);
+		background: var(--pv-parchment-light);
+		border: 2px solid var(--pv-ink);
+		border-radius: 8px;
+		box-shadow: 0 2px 0 var(--pv-ink);
+	}
+
+	.sound__download:hover {
+		color: #fff;
+		background: #4f8a2a;
+	}
+
+	.sound__download svg {
+		width: 18px;
+		height: 18px;
+		fill: currentColor;
 	}
 
 	.sound__progress {

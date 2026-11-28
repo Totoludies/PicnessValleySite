@@ -109,8 +109,8 @@
         document.querySelector("#unity-container").className = "unity-mobile";
         canvas.className = "unity-mobile";
       }
-      // Desktop style: the canvas fills the window above the footer (style.css), so the page
-      // never scrolls, in a browser tab as in the website's frame.
+      // Desktop style: the canvas fills the whole window (style.css), so the page
+      // never scrolls.
 
       var script = document.createElement("script");
       script.src = loaderUrl;
@@ -132,6 +132,18 @@
       };
 
       document.body.appendChild(script);
+
+      // The website opens this page in a new tab to play: the game fills the whole tab, and the
+      // first click or key press switches it to full screen (browsers refuse it without a gesture).
+      function townEnterFullscreen() {
+        removeEventListener("pointerdown", townEnterFullscreen, true);
+        removeEventListener("keydown", townEnterFullscreen, true);
+        const page = document.documentElement;
+        if (!document.fullscreenElement && page.requestFullscreen)
+          page.requestFullscreen().catch(() => {});
+      }
+      addEventListener("pointerdown", townEnterFullscreen, true);
+      addEventListener("keydown", townEnterFullscreen, true);
     </script>
   </body>
 </html>

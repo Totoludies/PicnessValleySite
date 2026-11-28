@@ -1,10 +1,10 @@
 // Réglages du site à modifier à la main.
 
 /**
- * Adresse de la version navigateur du jeu.
- * - null : la page « Jouer » annonce que la version arrive bientôt.
+ * Adresse de la version navigateur du jeu, ouverte dans un nouvel onglet par les boutons « Jouer ».
+ * - null : les boutons « Jouer » sont masqués.
  * - '/play/index.html' : build WebGL copiée dans public/play/ (voir README).
- * - une adresse complète (itch.io…) : le jeu est affiché dans un cadre.
+ * - une adresse complète (itch.io…).
  */
 export const PLAY_URL: string | null = '/play/index.html';
 

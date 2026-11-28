@@ -2,8 +2,8 @@
 export type Lang = 'fr' | 'en';
 
 export const routes = {
-	fr: { home: '/', play: '/jouer/', notes: '/notes/', wiki: '/wiki/' },
-	en: { home: '/en/', play: '/en/play/', notes: '/en/notes/', wiki: '/en/wiki/' },
+	fr: { home: '/', notes: '/notes/', wiki: '/wiki/' },
+	en: { home: '/en/', notes: '/en/notes/', wiki: '/en/wiki/' },
 } as const;
 
 const strings = {
@@ -136,11 +136,6 @@ const strings = {
 		notesAll: 'Toutes les notes de version',
 		ctaTitle: 'Prêt à poser la première maison ?',
 		footer: 'Picness Valley, un jeu de Totoludies.',
-		playTitle: 'Jouer à Picness Valley',
-		playIntro: "Le jeu se lance directement dans le navigateur, sans installation. Un ordinateur avec souris et clavier est conseillé.",
-		playSoon: 'La version navigateur arrive très bientôt.',
-		playSoonText: "En attendant, découvrez le jeu dans le Picness Wiki et suivez les nouveautés dans les notes de version.",
-		playFullscreen: 'Ouvrir en plein écran',
 		notesIntro: 'Ce qui change dans Picness Valley, mise à jour après mise à jour.',
 		notesBack: '← Toutes les notes de version',
 		versions: 'Versions',
@@ -274,11 +269,6 @@ const strings = {
 		notesAll: 'All patch notes',
 		ctaTitle: 'Ready to build the first house?',
 		footer: 'Picness Valley, a game by Totoludies.',
-		playTitle: 'Play Picness Valley',
-		playIntro: 'The game runs right in your browser, nothing to install. A computer with a mouse and keyboard is recommended.',
-		playSoon: 'The browser version is coming very soon.',
-		playSoonText: 'Meanwhile, discover the game in the Picness Wiki and follow the news in the patch notes.',
-		playFullscreen: 'Open full screen',
 		notesIntro: 'What changes in Picness Valley, update after update.',
 		notesBack: '← All patch notes',
 		versions: 'Versions',

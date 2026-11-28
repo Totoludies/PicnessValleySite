@@ -6,7 +6,7 @@ import illustration from '../assets/valley-illustration.webp';
 import logo from '../assets/logo.webp';
 import { routes, t, formatDate, type Lang } from '../i18n';
 import { getNotes, noteSlug, versionRange } from '../lib/notes';
-import { GAME_VERSION } from '../site.config';
+import { GAME_VERSION, PLAY_URL } from '../site.config';
 
 interface Props {
 	lang: Lang;
@@ -69,7 +69,7 @@ const latest = (await getNotes(lang)).slice(0, 2);
 						/>
 					</div>
 					<div class="intro__play">
-						<a class="btn btn--leaf" href={r.play}>▶ {s.heroPlay}</a>
+						{PLAY_URL && <a class="btn btn--leaf" href={PLAY_URL} target="_blank" rel="noopener">▶ {s.heroPlay}</a>}
 						<a class="btn intro__wiki" href={r.wiki}>{s.heroWiki}</a>
 						<p class="intro__meta"><span class="badge">{s.alpha}</span> {s.version} {GAME_VERSION}</p>
 					</div>
@@ -272,7 +272,7 @@ const latest = (await getNotes(lang)).slice(0, 2);
 		<div class="wrap">
 			<h2>{s.ctaTitle}</h2>
 			<div class="cta__actions">
-				<a class="btn btn--leaf" href={r.play}>▶ {s.heroPlay}</a>
+				{PLAY_URL && <a class="btn btn--leaf" href={PLAY_URL} target="_blank" rel="noopener">▶ {s.heroPlay}</a>}
 				<a class="btn" href={r.wiki}>{s.heroWiki}</a>
 			</div>
 		</div>

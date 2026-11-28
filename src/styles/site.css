@@ -1,4 +1,4 @@
-/* Styles des pages du site (accueil, jouer, notes de version). */
+/* Styles des pages du site (accueil, notes de version). */
 *,
 *::before,
 *::after {
@@ -282,7 +282,7 @@ h3 {
 	color: var(--pv-parchment-light);
 }
 
-/* ---------- Pages simples (jouer, notes) ---------- */
+/* ---------- Pages simples (notes) ---------- */
 .page-head {
 	padding-block: 48px 8px;
 	text-align: center;

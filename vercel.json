@@ -1,6 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "astro",
+  "redirects": [
+    { "source": "/jouer", "destination": "/play/index.html", "permanent": true },
+    { "source": "/en/play", "destination": "/play/index.html", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/play/Build/(.*)\\.wasm",

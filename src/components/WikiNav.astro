@@ -1,6 +1,7 @@
 ---
 // Remplace les icônes sociales de Starlight : liens vers les pages du site, dans la langue du wiki.
 import { routes, t, type Lang } from '../i18n';
+import { PLAY_URL } from '../site.config';
 
 const lang: Lang = Astro.locals.starlightRoute.locale === 'en' ? 'en' : 'fr';
 const s = t(lang);
@@ -9,7 +10,7 @@ const r = routes[lang];
 
 <nav class="wiki-nav" aria-label="Picness Valley">
 	<a href={r.home}>Picness Valley</a>
-	<a href={r.play}>{s.navPlay}</a>
+	{PLAY_URL && <a href={PLAY_URL} target="_blank" rel="noopener">{s.navPlay}</a>}
 	<a href={r.notes}>{s.navNotes}</a>
 </nav>
 

@@ -16,7 +16,7 @@ Le site s'ouvre sur http://localhost:4321. `npm run build` produit le site final
 
 | Quoi | Où |
 |---|---|
-| Textes de l'accueil, de la page Jouer et de la navigation (FR et EN) | `src/i18n.ts` |
+| Textes de l'accueil et de la navigation (FR et EN) | `src/i18n.ts` |
 | Adresse de la version navigateur, numéro de version affiché | `src/site.config.ts` |
 | Page d'accueil (mise en page) | `src/components/Home.astro` |
 | Couleurs et polices | `src/styles/tokens.css` ; site : `src/styles/site.css` ; wiki : `src/styles/wiki.css` |
@@ -40,6 +40,8 @@ Le site s'ouvre sur http://localhost:4321. `npm run build` produit le site final
 1. Dans Unity, faire une build WebGL du jeu.
 2. Copier le contenu du dossier de build dans `public/play/` (on doit avoir `public/play/index.html` et `public/play/Build/`).
 3. Dans `src/site.config.ts`, mettre `PLAY_URL = '/play/index.html'`.
+
+Il n'y a pas de page « Jouer » : les boutons « Jouer » du site et du wiki ouvrent `PLAY_URL` dans un nouvel onglet. La page du jeu remplit tout l'onglet et passe en plein écran au premier clic ou à la première touche (un navigateur refuse le plein écran sans geste du joueur). Les anciennes adresses `/jouer` et `/en/play` sont redirigées vers le jeu (`vercel.json`).
 
 `vercel.json` envoie les en-têtes demandés par les fichiers compressés de Unity (`.br` et `.gz`). Limites à connaître : GitHub refuse les fichiers de plus de 100 Mo, et une build pèse lourd dans le dépôt ; si elle grossit, l'héberger ailleurs (itch.io…) et mettre son adresse dans `PLAY_URL`.
 
