@@ -1,8 +1,8 @@
 // Réglages du site à modifier à la main.
 
 /**
- * Adresse de la version navigateur du jeu, ouverte dans un nouvel onglet par les boutons « Jouer ».
- * - null : les boutons « Jouer » sont masqués.
+ * Adresse de la version navigateur du jeu, affichée dans le cadre de la page « Jouer » (bouton plein écran).
+ * - null : la page « Jouer » annonce que la version arrive bientôt, les boutons restent.
  * - '/play/index.html' : build WebGL copiée dans public/play/ (voir README).
  * - une adresse complète (itch.io…).
  */

@@ -133,7 +133,7 @@
 
       document.body.appendChild(script);
 
-      // The website opens this page in a new tab to play: the game fills the whole tab, and the
+      // Opened on its own (new tab), the game fills the whole tab, and the
       // first click or key press switches it to full screen (browsers refuse it without a gesture).
       function townEnterFullscreen() {
         removeEventListener("pointerdown", townEnterFullscreen, true);
@@ -142,8 +142,11 @@
         if (!document.fullscreenElement && page.requestFullscreen)
           page.requestFullscreen().catch(() => {});
       }
-      addEventListener("pointerdown", townEnterFullscreen, true);
-      addEventListener("keydown", townEnterFullscreen, true);
+      // Inside the website's frame (Play page), its own button handles full screen.
+      if (window.self === window.top) {
+        addEventListener("pointerdown", townEnterFullscreen, true);
+        addEventListener("keydown", townEnterFullscreen, true);
+      }
     </script>
   </body>
 </html>

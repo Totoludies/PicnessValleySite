@@ -1,5 +1,5 @@
 ---
-// Mise en page des pages du site (accueil, notes de version). Le wiki a la sienne (Starlight).
+// Mise en page des pages du site (accueil, jouer, notes de version). Le wiki a la sienne (Starlight).
 import '@fontsource-variable/nunito';
 import '../styles/tokens.css';
 import '../styles/site.css';
@@ -51,7 +51,7 @@ const ogImage = image ? new URL(image, Astro.site ?? Astro.url).href : undefined
 				</a>
 				<ul class="topbar__links">
 					<li><a href={`${r.home}#jeu`}>{s.navGame}</a></li>
-					{PLAY_URL && <li><a href={PLAY_URL} target="_blank" rel="noopener">{s.navPlay}</a></li>}
+					{PLAY_URL && <li><a href={r.play} aria-current={current(r.play)}>{s.navPlay}</a></li>}
 					<li><a href={r.notes} aria-current={current(r.notes)}>{s.navNotes}</a></li>
 					<li><a href={r.wiki}>{s.navWiki}</a></li>
 				</ul>
@@ -65,7 +65,7 @@ const ogImage = image ? new URL(image, Astro.site ?? Astro.url).href : undefined
 			<div class="footer__inner">
 				<p>{s.footer}</p>
 				<ul>
-					{PLAY_URL && <li><a href={PLAY_URL} target="_blank" rel="noopener">{s.navPlay}</a></li>}
+					{PLAY_URL && <li><a href={r.play}>{s.navPlay}</a></li>}
 					<li><a href={r.notes}>{s.navNotes}</a></li>
 					<li><a href={r.wiki}>{s.navWiki}</a></li>
 					<li><a href={alternate}>{s.otherLang}</a></li>

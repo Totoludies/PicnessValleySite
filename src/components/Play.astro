@@ -1,0 +1,344 @@
+---
+// Page « Jouer » : le jeu dans un cadre, derrière un grand bouton qui le met en plein écran.
+// Le plein écran est demandé par le clic sur ce bouton (un navigateur le refuse sans geste du joueur).
+import { Picture } from 'astro:assets';
+import Site from '../layouts/Site.astro';
+import keyArt from '../assets/key-art.webp';
+import { routes, t, type Lang } from '../i18n';
+import { GAME_VERSION, PLAY_URL } from '../site.config';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const s = t(lang);
+const r = routes[lang];
+---
+
+<Site lang={lang} title={s.playTitle} alternate={lang === 'fr' ? routes.en.play : routes.fr.play}>
+	<section class="play">
+		<div class="wrap">
+			{PLAY_URL ? (
+				<>
+					<div class="play__stage" data-state="ready">
+						<iframe class="play__game" src={PLAY_URL} title="Picness Valley" allow="fullscreen; autoplay; gamepad" allowfullscreen loading="eager" tabindex="-1" />
+
+						<div class="play__cover">
+							<Picture class="play__art" src={keyArt} formats={['avif', 'webp']} fallbackFormat="webp" widths={[800, 1200, 2000]} sizes="(max-width: 1150px) 100vw, 1120px" alt="" loading="eager" />
+							<div class="play__veil">
+								<button class="btn btn--leaf play__go" type="button" data-fullscreen>
+									<span class="play__go-icon" aria-hidden="true">⛶</span>
+									{s.playFullscreen}
+								</button>
+								<p class="play__hint" set:html={s.playHint} />
+								<button class="play__inline" type="button" data-inline>{s.playInline}</button>
+							</div>
+						</div>
+
+						<button class="play__again" type="button" data-fullscreen title={s.playFullscreen}>
+							<span aria-hidden="true">⛶</span> {s.playAgain}
+						</button>
+					</div>
+
+					<p class="play__meta"><span class="badge">{s.alpha}</span> {s.version} {GAME_VERSION}</p>
+
+					<ul class="play__tips">
+						<li class="play__tip">
+							<span class="play__tip-icon play__tip-icon--full" aria-hidden="true">⛶</span>
+							<div>
+								<h2>{s.playTip1Title}</h2>
+								<p>{s.playTip1}</p>
+							</div>
+						</li>
+						<li class="play__tip">
+							<img class="play__tip-icon" src="/ui/tutorial-mouse.webp" alt="" width="64" height="64" />
+							<div>
+								<h2>{s.playTip2Title}</h2>
+								<p>{s.playTip2}</p>
+							</div>
+						</li>
+						<li class="play__tip">
+							<img class="play__tip-icon" src="/ui/tutorial-keys.webp" alt="" width="64" height="64" />
+							<div>
+								<h2>{s.playTip3Title}</h2>
+								<p>{s.playTip3}</p>
+							</div>
+						</li>
+					</ul>
+				</>
+			) : (
+				<div class="parchment play__soon">
+					<h2 class="parchment__title">{s.alpha}</h2>
+					<h3>{s.playSoon}</h3>
+					<p>{s.playSoonText}</p>
+					<p><a class="btn" href={r.wiki}>{s.navWiki}</a></p>
+				</div>
+			)}
+		</div>
+	</section>
+</Site>
+
+<script>
+	// The big button puts the frame (game included) in full screen, then hands the keyboard to the game.
+	// Leaving full screen keeps the game in the page, with a small button to go back.
+	const stage = document.querySelector<HTMLElement>('.play__stage');
+	const game = stage?.querySelector<HTMLIFrameElement>('.play__game');
+	if (stage && game) {
+		const focusGame = () => {
+			game.tabIndex = 0;
+			game.focus();
+			game.contentWindow?.focus();
+		};
+		const start = (fullscreen: boolean) => {
+			stage.dataset.state = 'playing';
+			if (fullscreen && stage.requestFullscreen && !document.fullscreenElement)
+				stage.requestFullscreen({ navigationUI: 'hide' }).catch(() => {}).finally(focusGame);
+			else
+				focusGame();
+		};
+		stage.querySelectorAll('[data-fullscreen]').forEach((b) => b.addEventListener('click', () => start(true)));
+		stage.querySelector('[data-inline]')?.addEventListener('click', () => start(false));
+		document.addEventListener('fullscreenchange', () => {
+			stage.classList.toggle('is-fullscreen', document.fullscreenElement === stage);
+			if (document.fullscreenElement === stage)
+				focusGame();
+		});
+	}
+</script>
+
+<style>
+	.play {
+		padding-block: 28px 80px;
+	}
+
+	/* Game frame: 16:9, as large as the window allows below the top bar */
+	.play__stage {
+		position: relative;
+		width: min(100%, calc((100svh - 170px) * 16 / 9));
+		min-width: min(100%, 560px);
+		aspect-ratio: 16 / 9;
+		margin-inline: auto;
+		border: 4px solid var(--pv-ink);
+		border-radius: 18px;
+		overflow: hidden;
+		background: #000;
+		box-shadow: var(--pv-shadow);
+	}
+
+	.play__stage.is-fullscreen,
+	.play__stage:fullscreen {
+		width: 100vw;
+		height: 100vh;
+		min-width: 0;
+		aspect-ratio: auto;
+		border: 0;
+		border-radius: 0;
+		box-shadow: none;
+	}
+
+	.play__game {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		border: 0;
+		display: block;
+	}
+
+	/* Cover: key art, logo and the call to play full screen; the game loads behind it */
+	.play__cover {
+		position: absolute;
+		inset: 0;
+		transition: opacity 0.35s ease, visibility 0.35s;
+	}
+
+	.play__stage[data-state='playing'] .play__cover {
+		opacity: 0;
+		visibility: hidden;
+	}
+
+	.play__art :global(img),
+	.play__art {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.play__veil {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: flex-end;
+		gap: 12px;
+		padding: 24px 24px 5%;
+		text-align: center;
+		/* the key art carries the logo at the top: the call to play sits on a dark band at the bottom */
+		background: linear-gradient(to bottom, transparent 45%, rgba(43, 29, 20, 0.55) 68%, rgba(43, 29, 20, 0.88));
+	}
+
+	.play__go {
+		min-height: 74px;
+		padding: 14px 40px;
+		font-size: clamp(1.4rem, 2.6vw, 2.1rem);
+		animation: play-pulse 1.8s ease-in-out infinite;
+	}
+
+	.play__go:hover {
+		animation-play-state: paused;
+	}
+
+	.play__go-icon {
+		font-family: var(--pv-font-body);
+		font-size: 1.15em;
+		line-height: 1;
+	}
+
+	@keyframes play-pulse {
+		0%, 100% { transform: scale(1); }
+		50% { transform: scale(1.05); }
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.play__go {
+			animation: none;
+		}
+	}
+
+	.play__hint {
+		margin: 0;
+		max-width: 460px;
+		color: var(--pv-parchment-light);
+		font-weight: 700;
+		text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+	}
+
+	.play__hint :global(kbd),
+	.play__tip :global(kbd) {
+		padding: 1px 7px;
+		border: 2px solid var(--pv-ink);
+		border-radius: 6px;
+		background: var(--pv-parchment-light);
+		color: var(--pv-ink);
+		font-family: var(--pv-font-body);
+		font-size: 0.85em;
+		font-weight: 800;
+		text-shadow: none;
+	}
+
+	.play__inline {
+		border: 0;
+		background: none;
+		color: var(--pv-parchment);
+		font: inherit;
+		font-size: 0.9rem;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+		opacity: 0.85;
+		cursor: pointer;
+	}
+
+	.play__inline:hover {
+		opacity: 1;
+		color: #fff;
+	}
+
+	/* Small button to go back to full screen once the game runs in the page */
+	.play__again {
+		position: absolute;
+		top: 10px;
+		right: 10px;
+		display: none;
+		align-items: center;
+		gap: 6px;
+		padding: 6px 14px;
+		border: 2px solid var(--pv-ink);
+		border-radius: 10px;
+		background: linear-gradient(var(--pv-leaf-light), var(--pv-leaf) 55%, var(--pv-leaf-dark));
+		color: var(--pv-parchment-light);
+		font-family: var(--pv-font-title);
+		font-size: 1rem;
+		box-shadow: 0 3px 0 var(--pv-ink);
+		cursor: pointer;
+		opacity: 0.85;
+	}
+
+	.play__again:hover {
+		opacity: 1;
+	}
+
+	.play__stage[data-state='playing']:not(.is-fullscreen) .play__again {
+		display: inline-flex;
+	}
+
+	.play__meta {
+		margin: 18px 0 0;
+		text-align: center;
+		color: var(--pv-ink-soft);
+	}
+
+	/* Tips under the frame */
+	.play__tips {
+		list-style: none;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+		gap: 16px;
+		margin: 28px 0 0;
+		padding: 0;
+	}
+
+	.play__tip {
+		display: flex;
+		gap: 14px;
+		align-items: flex-start;
+		padding: 16px 18px;
+		border: 3px solid var(--pv-ink);
+		border-radius: var(--pv-radius);
+		background: var(--pv-parchment-light);
+		box-shadow: 0 4px 0 rgba(43, 29, 20, 0.2);
+	}
+
+	.play__tip:first-child {
+		background: var(--pv-leaf-light);
+	}
+
+	.play__tip h2 {
+		margin: 0 0 4px;
+		font-size: 1.25rem;
+		color: var(--pv-wood-dark);
+	}
+
+	.play__tip p {
+		margin: 0;
+		color: var(--pv-ink-soft);
+		font-size: 0.95rem;
+	}
+
+	.play__tip-icon {
+		flex: none;
+		width: 52px;
+		height: 52px;
+		object-fit: contain;
+	}
+
+	.play__tip-icon--full {
+		display: grid;
+		place-items: center;
+		border: 3px solid var(--pv-ink);
+		border-radius: 12px;
+		background: var(--pv-leaf);
+		color: #fff;
+		font-size: 1.8rem;
+		line-height: 1;
+	}
+
+	.play__soon {
+		max-width: 620px;
+		margin: 48px auto 0;
+		text-align: center;
+	}
+</style>

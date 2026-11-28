@@ -10,7 +10,7 @@ const r = routes[lang];
 
 <nav class="wiki-nav" aria-label="Picness Valley">
 	<a href={r.home}>Picness Valley</a>
-	{PLAY_URL && <a href={PLAY_URL} target="_blank" rel="noopener">{s.navPlay}</a>}
+	{PLAY_URL && <a href={r.play}>{s.navPlay}</a>}
 	<a href={r.notes}>{s.navNotes}</a>
 </nav>
 
