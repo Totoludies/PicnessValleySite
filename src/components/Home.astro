@@ -172,116 +172,57 @@ const latest = (await getNotes(lang)).slice(0, 2);
 				<h2 id="sky-title">{s.skyTitle}</h2>
 				<p>{s.skyIntro}</p>
 			</div>
-
-			<div class="sky__day">
-				<h3>{s.dayTitle}</h3>
-				<div class="daybar" role="img" aria-label={s.dayMarks.map((m) => m.label).join(' · ')}>
-					<div class="daybar__track">
-						<span class="daybar__sun" style={`--at: ${(15 / 24) * 100}%`} aria-hidden="true"></span>
-						<span class="daybar__moon" style={`--at: ${(1.5 / 24) * 100}%`} aria-hidden="true"></span>
-						{[0, 6, 12, 18, 24].map((h) => (
-							<span class={`daybar__tick${h === 0 ? ' daybar__tick--start' : h === 24 ? ' daybar__tick--end' : ''}`} style={`--at: ${(h / 24) * 100}%`}>{lang === 'fr' ? `${h} h` : `${h % 12 === 0 ? 12 : h % 12} ${h < 12 || h === 24 ? 'am' : 'pm'}`}</span>
-						))}
-					</div>
-					<ol class="daybar__marks">
-						{s.dayMarks.map((m) => (
-							<li style={`--at: ${(m.hour / 24) * 100}%`}><span>{m.label}</span></li>
-						))}
-					</ol>
-				</div>
-				<ul class="sky__facts">
-					{s.dayFacts.map((f) => (
-						<li>
-							<img src={`/icons/bubbles/${f.icon}.webp`} alt="" width="48" height="48" loading="lazy" />
-							<p>{f.text}</p>
-						</li>
-					))}
-				</ul>
-			</div>
-
-			<h3 class="sky__subtitle">{s.weatherTitle}</h3>
-			<ul class="weather">
-				{s.weather.map((w) => (
-					<li class={`weather__card weather__card--${w.key}`}>
-						<svg class="weather__icon" viewBox="0 0 64 64" aria-hidden="true">
-							{w.key === 'sun' ? (
-								<g stroke="#2b1d14" stroke-width="3" stroke-linecap="round">
-									{[0, 45, 90, 135, 180, 225, 270, 315].map((a) => (
-										<line x1="32" y1="6" x2="32" y2="13" transform={`rotate(${a} 32 32)`} />
-									))}
-									<circle cx="32" cy="32" r="13" fill="#ffd34d" />
-								</g>
-							) : (
-								<g stroke="#2b1d14" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-									{w.key === 'rain' &&
-										[18, 30, 42].map((x) => <line x1={x} y1="44" x2={x - 4} y2="56" stroke="#3f8fd2" />)}
-									{w.key === 'storm' && (
-										<>
-											{[14, 46].map((x) => <line x1={x} y1="44" x2={x - 4} y2="56" stroke="#3f8fd2" />)}
-											<path d="M33 40 L25 52 H32 L28 62 L41 47 H34 L38 40 Z" fill="#ffd34d" />
-										</>
-									)}
-									{(w.key === 'snow' || w.key === 'blizzard') &&
-										[18, 32, 46].map((x, i) => <circle cx={x - (w.key === 'blizzard' ? i * 2 : 0)} cy={i === 1 ? 56 : 50} r="3" fill="#fff" stroke-width="2" />)}
-									{w.key === 'blizzard' && <path d="M6 40 q10 -4 18 0 M40 58 q8 -4 18 0" fill="none" stroke-width="2.5" />}
-									<path
-										d="M18 42 H46 A10 10 0 0 0 46 22 A13 13 0 0 0 21 20 A11 11 0 0 0 18 42 Z"
-										fill={w.key === 'storm' || w.key === 'blizzard' ? '#8d97a6' : '#e8eef4'}
-									/>
-								</g>
+			<ul class="sky-cards">
+				{s.skyCards.map((card) => (
+					<li class={`sky-card sky-card--${card.key}`}>
+						<div class="sky-card__art" aria-hidden="true">
+							{card.key === 'day' && (
+								<svg viewBox="0 0 160 90">
+									<path d="M14 78 A66 66 0 0 1 146 78" fill="none" stroke="#2b1d14" stroke-width="3" stroke-dasharray="6 7" stroke-linecap="round" />
+									<g stroke="#2b1d14" stroke-width="3" stroke-linecap="round">
+										{[0, 60, 120, 180, 240, 300].map((a) => (
+											<line x1="44" y1="13" x2="44" y2="19" transform={`rotate(${a} 44 32)`} />
+										))}
+										<circle cx="44" cy="32" r="11" fill="#ffd34d" />
+									</g>
+									<path d="M124 22 a13 13 0 1 0 12 18 a10 10 0 1 1 -12 -18 Z" fill="#f4f1e6" stroke="#2b1d14" stroke-width="3" stroke-linejoin="round" />
+									<path d="M58 84 V70 l12 -10 l12 10 V84 Z" fill="#e7c78f" stroke="#2b1d14" stroke-width="3" stroke-linejoin="round" />
+									<rect x="65" y="71" width="10" height="8" fill="#ffd34d" stroke="#2b1d14" stroke-width="2" />
+								</svg>
 							)}
-						</svg>
-						<h4>{w.name}</h4>
-						<span class="weather__temp">{w.temp}</span>
-						<p>{w.text}</p>
+							{card.key === 'weather' && (
+								<svg viewBox="0 0 160 90">
+									<g stroke="#2b1d14" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+										{[0, 60, 120, 180, 240, 300].map((a) => (
+											<line x1="40" y1="12" x2="40" y2="18" transform={`rotate(${a} 40 31)`} />
+										))}
+										<circle cx="40" cy="31" r="10" fill="#ffd34d" />
+										<path d="M52 52 H84 A11 11 0 0 0 84 30 A14 14 0 0 0 57 28 A12 12 0 0 0 52 52 Z" fill="#e8eef4" />
+										{[60, 72, 84].map((x) => <line x1={x} y1="60" x2={x - 4} y2="72" stroke="#3f8fd2" />)}
+										<path d="M104 46 H136 A11 11 0 0 0 136 24 A14 14 0 0 0 109 22 A12 12 0 0 0 104 46 Z" fill="#8d97a6" />
+										<path d="M121 46 L114 58 H120 L116 68 L128 54 H122 L126 46 Z" fill="#ffd34d" />
+										{[108, 140].map((x) => <circle cx={x} cy="62" r="3" fill="#fff" stroke-width="2" />)}
+									</g>
+								</svg>
+							)}
+							{card.key === 'warmth' && (
+								<>
+									<img src="/icons/bubbles/cold.webp" alt="" width="54" height="54" loading="lazy" />
+									<svg class="sky-card__thermo" viewBox="0 0 30 90">
+										<rect x="9" y="6" width="12" height="62" rx="6" fill="#fffaf0" stroke="#2b1d14" stroke-width="3" />
+										<rect x="12.5" y="30" width="5" height="40" rx="2.5" fill="#d9573c" />
+										<circle cx="15" cy="74" r="10" fill="#d9573c" stroke="#2b1d14" stroke-width="3" />
+									</svg>
+									<img src="/icons/bubbles/fireplace.webp" alt="" width="54" height="54" loading="lazy" />
+								</>
+							)}
+						</div>
+						<h3>{card.name}</h3>
+						<p>{card.text}</p>
 					</li>
 				))}
 			</ul>
-			<p class="sky__note">{s.windNote}</p>
-
-			<div class="warmth">
-				<h3>{s.warmthTitle}</h3>
-				<p class="warmth__intro">{s.warmthIntro}</p>
-				<div class="thermo">
-					<ul class="thermo__seasons">
-						{s.warmthSeasons.map((season) => (
-							<li class={`thermo__season thermo__season--${season.key}`} style={`--at: ${((season.temp + 15) / 50) * 100}%`}>
-								<span>{season.name}</span>
-								<b>{String(season.temp).replace('-', '−')} °C</b>
-							</li>
-						))}
-					</ul>
-					<ol class="thermo__scale">
-						{[
-							[-15, -10],
-							[-10, -5],
-							[-5, 5],
-							[5, 10],
-							[10, 20],
-							[20, 30],
-							[30, 35],
-						].map(([from, to], i) => (
-							<li class={`thermo__band thermo__band--${i}`} style={`flex: ${to - from}`}>
-								<span>{s.warmthBands[i]}</span>
-							</li>
-						))}
-					</ol>
-					<div class="thermo__ticks" aria-hidden="true">
-						{[-10, -5, 0, 5, 10, 20, 30].map((t) => (
-							<span style={`--at: ${((t + 15) / 50) * 100}%`}>{String(t).replace('-', '−')}°</span>
-						))}
-					</div>
-					<p class="thermo__caption">{s.warmthSeasonsCaption}</p>
-				</div>
-				<ul class="sky__facts sky__facts--warmth">
-					{s.warmthFacts.map((f) => (
-						<li>
-							<img src={`/icons/bubbles/${f.icon}.webp`} alt="" width="48" height="48" loading="lazy" />
-							<p>{f.text}</p>
-						</li>
-					))}
-				</ul>
-			</div>
+			<p class="sky__more"><a href={`${r.wiki}saisons/`}>{s.skyMore} →</a></p>
 		</div>
 	</section>
 
@@ -429,9 +370,7 @@ const latest = (await getNotes(lang)).slice(0, 2);
 		grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr);
 		gap: clamp(16px, 2vw, 32px);
 		align-items: center;
-		padding-bottom: 0.9em;
-		margin-bottom: 0.9em;
-		border-bottom: 2px dashed rgba(168, 102, 58, 0.45);
+		margin-bottom: 1.2em;
 	}
 
 	.intro__logo {
@@ -1030,359 +969,76 @@ const latest = (await getNotes(lang)).slice(0, 2);
 		}
 	}
 
-	/* ---------- Jour, nuit et météo ---------- */
-	/* Sky that goes from day (top) to dusk (bottom); a day bar, weather cards and a warmth thermometer. */
+	/* ---------- Jour, nuit et météo : trois cartes illustrées ---------- */
 	.sky {
-		background: linear-gradient(#cfe7f7, #f6e2c4 70%, #f1d3b0);
+		background: linear-gradient(#cfe7f7, #f6e2c4 75%, #f1d3b0);
 	}
 
-	.sky__day,
-	.warmth {
-		padding: 24px clamp(18px, 3vw, 32px);
-		background: #fffaf0;
+	.sky-cards {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+		gap: 22px;
+	}
+
+	.sky-card {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		padding: 22px 22px 24px;
+		text-align: center;
+		background: linear-gradient(var(--tint), #fffaf0 55%);
 		border: 3px solid var(--pv-ink);
 		border-radius: var(--pv-radius);
 		box-shadow: 0 5px 0 var(--pv-ink);
 	}
 
-	.sky__day h3,
-	.warmth h3,
-	.sky__subtitle {
-		margin: 0 0 14px;
-		color: var(--pv-wood-dark);
-	}
+	.sky-card--day { --tint: #d6ebf9; }
+	.sky-card--weather { --tint: #e3e8ef; }
+	.sky-card--warmth { --tint: #fbe3c2; }
 
-	.sky__subtitle {
-		margin-top: 40px;
-		text-align: center;
-	}
-
-	/* Day bar: midnight on the left, midnight on the right. */
-	.daybar {
-		padding: 0 0 4px;
-	}
-
-	.daybar__track {
-		position: relative;
-		height: 56px;
-		border: 3px solid var(--pv-ink);
-		border-radius: 14px;
-		background: linear-gradient(
-			90deg,
-			#1d2a4d 0%,
-			#2c3e6e 17%,
-			#f2a77a 25%,
-			#9fd2f2 33%,
-			#7fc3ee 62%,
-			#f4c36e 77%,
-			#d9775a 83%,
-			#2c3e6e 90%,
-			#1d2a4d 100%
-		);
-		box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.12);
-	}
-
-	.daybar__sun,
-	.daybar__moon {
-		position: absolute;
-		top: 50%;
-		left: var(--at);
-		width: 30px;
-		height: 30px;
-		translate: -50% -50%;
-		border: 3px solid var(--pv-ink);
-		border-radius: 50%;
-	}
-
-	.daybar__sun {
-		background: #ffd34d;
-		box-shadow: 0 0 0 6px rgba(255, 211, 77, 0.35);
-	}
-
-	.daybar__moon {
-		background: #f4f1e6;
-		box-shadow: inset -7px -3px 0 #cfd6e6;
-	}
-
-	.daybar__tick {
-		position: absolute;
-		bottom: -26px;
-		left: var(--at);
-		translate: -50% 0;
-		font-size: 0.8rem;
-		font-weight: 800;
-		color: var(--pv-ink-soft);
-		white-space: nowrap;
-	}
-
-	.daybar__tick--start {
-		translate: 0 0;
-	}
-
-	.daybar__tick--end {
-		translate: -100% 0;
-	}
-
-	.daybar__marks {
-		list-style: none;
-		margin: 34px 0 0;
-		padding: 0;
-		display: grid;
-		grid-template-columns: repeat(4, minmax(0, 1fr));
-		gap: 10px;
-	}
-
-	.daybar__marks li span {
-		display: block;
-		height: 100%;
-		padding: 8px 10px;
-		font-size: 0.95rem;
-		font-weight: 700;
-		line-height: 1.35;
-		background: var(--pv-parchment-light);
-		border: 2px solid var(--pv-wood-light);
-		border-radius: 10px;
-	}
-
-	.sky__facts {
-		list-style: none;
-		margin: 20px 0 0;
-		padding: 0;
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-		gap: 14px 22px;
-	}
-
-	.sky__facts li {
+	.sky-card__art {
 		display: flex;
-		gap: 12px;
 		align-items: center;
+		justify-content: center;
+		gap: 14px;
+		height: 96px;
+		margin-bottom: 12px;
 	}
 
-	.sky__facts img {
-		flex: none;
-		width: 48px;
-		height: 48px;
+	.sky-card__art svg {
+		width: 160px;
+		height: 90px;
+	}
+
+	.sky-card__art .sky-card__thermo {
+		width: 30px;
+	}
+
+	.sky-card__art img {
+		width: 54px;
+		height: 54px;
 		object-fit: contain;
 		filter: drop-shadow(0 3px 0 rgba(43, 29, 20, 0.2));
 	}
 
-	.sky__facts p {
-		margin: 0;
-		font-size: 0.97rem;
-		line-height: 1.45;
-		color: var(--pv-ink-soft);
-	}
-
-	/* Weather cards */
-	.weather {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
-		gap: 16px;
-	}
-
-	.weather__card {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 6px;
-		padding: 18px 14px 16px;
-		text-align: center;
-		background: linear-gradient(var(--tint), #fffaf0 70%);
-		border: 3px solid var(--pv-ink);
-		border-radius: var(--pv-radius);
-		box-shadow: 0 4px 0 var(--pv-ink);
-	}
-
-	.weather__card--sun { --tint: #fff1bf; }
-	.weather__card--rain { --tint: #d8ebf8; }
-	.weather__card--storm { --tint: #c9cfdc; }
-	.weather__card--snow { --tint: #eef5fb; }
-	.weather__card--blizzard { --tint: #dfe6ef; }
-
-	.weather__icon {
-		width: 64px;
-		height: 64px;
-	}
-
-	.weather__card h4 {
-		margin: 0;
-		font-family: var(--pv-font-title);
-		font-weight: normal;
-		font-size: 1.25rem;
+	.sky-card h3 {
+		margin: 0 0 8px;
 		color: var(--pv-wood-dark);
 	}
 
-	.weather__temp {
-		padding: 2px 10px;
-		font-weight: 800;
-		color: #fff;
-		background: #3f6fa8;
-		border: 2px solid var(--pv-ink);
-		border-radius: 999px;
-	}
-
-	.weather__card--sun .weather__temp {
-		background: #8a6d2a;
-	}
-
-	.weather__card p {
+	.sky-card p {
 		margin: 0;
-		font-size: 0.95rem;
-		line-height: 1.4;
+		line-height: 1.5;
 		color: var(--pv-ink-soft);
 	}
 
-	.sky__note {
-		margin: 18px auto 40px;
-		max-width: 640px;
-		padding: 10px 14px;
+	.sky__more {
+		margin: 28px 0 0;
 		text-align: center;
-		font-weight: 700;
-		background: #fdf0c8;
-		border: 2px dashed var(--pv-wood-light);
-		border-radius: 10px;
-	}
-
-	/* Warmth thermometer: −15 °C on the left, 35 °C on the right. */
-	.warmth__intro {
-		margin: -6px 0 18px;
-		color: var(--pv-ink-soft);
-	}
-
-	.thermo {
-		padding-top: 12px;
-	}
-
-	.thermo__caption {
-		margin: 4px 0 0;
-		text-align: center;
-		font-size: 0.85rem;
 		font-weight: 800;
-		color: var(--pv-ink-soft);
-	}
-
-	.thermo__seasons {
-		position: relative;
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		height: 88px;
-	}
-
-	.thermo__season {
-		position: absolute;
-		bottom: 0;
-		left: var(--at);
-		translate: -50% 0;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		font-size: 0.85rem;
-		font-weight: 800;
-		line-height: 1.2;
-		color: var(--title);
-	}
-
-	.thermo__season::after {
-		content: '';
-		width: 2px;
-		height: 10px;
-		margin-top: 2px;
-		background: var(--pv-ink);
-	}
-
-	/* Autumn and spring are 2 °C apart: one label above the other. */
-	.thermo__season--autumn {
-		bottom: 34px;
-	}
-
-	.thermo__season--autumn::after {
-		height: 44px;
-	}
-
-	.thermo__season b {
-		color: var(--pv-ink);
-	}
-
-	.thermo__season--spring { --title: #b4436b; }
-	.thermo__season--summer { --title: #3f7a1f; }
-	.thermo__season--autumn { --title: #a4521c; }
-	.thermo__season--winter { --title: #2f5b84; }
-
-	.thermo__scale {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		display: flex;
-		height: 54px;
-		border: 3px solid var(--pv-ink);
-		border-radius: 27px;
-		overflow: hidden;
-	}
-
-	.thermo__band {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		min-width: 0;
-		padding: 0 4px;
-		font-size: 0.82rem;
-		font-weight: 800;
-		line-height: 1.1;
-		text-align: center;
-		color: #fff;
-		text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
-	}
-
-	.thermo__band + .thermo__band {
-		border-left: 2px solid rgba(43, 29, 20, 0.35);
-	}
-
-	.thermo__band--0 { background: #2c4f8f; }
-	.thermo__band--1 { background: #3f76b8; }
-	.thermo__band--2 { background: #79acd9; }
-	.thermo__band--3 { background: #e7dcc1; color: var(--pv-ink); text-shadow: none; }
-	.thermo__band--4 { background: #f2c55c; color: var(--pv-ink); text-shadow: none; }
-	.thermo__band--5 { background: #e8893f; }
-	.thermo__band--6 { background: #c94a32; }
-
-	.thermo__ticks {
-		position: relative;
-		height: 22px;
-	}
-
-	.thermo__ticks span {
-		position: absolute;
-		top: 4px;
-		left: var(--at);
-		translate: -50% 0;
-		font-size: 0.78rem;
-		font-weight: 800;
-		color: var(--pv-ink-soft);
-	}
-
-	.sky__facts--warmth {
-		margin-top: 18px;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-	}
-
-	@media (max-width: 760px) {
-		.daybar__marks {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-		.thermo__band span {
-			writing-mode: vertical-rl;
-			rotate: 180deg;
-			font-size: 0.72rem;
-		}
-		.thermo__scale {
-			height: 92px;
-			border-radius: 18px;
-		}
 	}
 
 	/* ---------- Métiers ---------- */

@@ -5,6 +5,7 @@ sidebar:
   order: 1
 ---
 
+import IconCards from '../../../components/IconCards.astro';
 import Model3D from '../../../components/Model3D.astro';
 
 Chaque habitant a un nom, une taille et un caractère qui lui sont propres. Il vit sa vie tout seul : vous lui donnez un métier ou un ordre, il s'occupe du reste. Sa tenue dépend de son [courant de pensée](/wiki/factions/), tiré au hasard à sa naissance.
@@ -51,7 +52,29 @@ Affamé **ou** gelé (jauge sous 30 %), un habitant perd 0,5 point de vie par se
 - Le soir, entre 22 h 30 et 23 h 30, il **va se coucher** et dort 7 heures ; les enfants dorment de 21 h à 7 h. Sans maison, il dort par terre.
 - Sous la pluie, il se **mouille** et a plus froid jusqu'à ce qu'il sèche.
 
-Des **bulles** au-dessus de sa tête montrent ce qui se passe : faim, froid, fatigue, repos, sommeil, mouillé, amour, ordre reçu, ou ce qui manque (nourriture, chauffage, maison).
+### Les bulles
+Une bulle au-dessus de sa tête montre ce qui se passe, ou ce qui lui manque :
+
+<IconCards
+	variant="bubbles"
+	items={[
+		{ icon: '/icons/bubbles/hungry.webp', title: 'Faim', text: 'Il part manger.' },
+		{ icon: '/icons/bubbles/nofood.webp', title: 'Pas de nourriture', text: 'Rien à manger nulle part.' },
+		{ icon: '/icons/bubbles/cold.webp', title: 'Froid', text: 'Il part se réchauffer.' },
+		{ icon: '/icons/bubbles/warm.webp', title: 'Au chaud', text: 'Il se réchauffe au feu.' },
+		{ icon: '/icons/bubbles/noheating.webp', title: 'Pas de chauffage', text: 'Ni feu ni bois pour se réchauffer.' },
+		{ icon: '/icons/bubbles/wet.webp', title: 'Mouillé', text: 'La pluie le refroidit.' },
+		{ icon: '/icons/bubbles/tired.webp', title: 'Fatigue', text: 'Il arrête de travailler.' },
+		{ icon: '/icons/bubbles/rest.webp', title: 'Repos', text: 'Chez lui ou sur un banc.' },
+		{ icon: '/icons/bubbles/sleep.webp', title: 'Au lit !', text: "C'est l'heure de se coucher." },
+		{ icon: '/icons/bubbles/sleeping.webp', title: 'Sommeil', text: 'Il dort.' },
+		{ icon: '/icons/bubbles/nohouse.webp', title: 'Pas de maison', text: 'Il lui faut un toit.' },
+		{ icon: '/icons/bubbles/love.webp', title: 'Amour', text: 'Un nouveau couple.' },
+		{ icon: '/icons/bubbles/pregnant.webp', title: 'Enceinte', text: 'Un bébé arrive dans 3 jours.' },
+		{ icon: '/icons/bubbles/newborn.webp', title: 'Naissance', text: 'Bienvenue au bébé !' },
+		{ icon: '/icons/bubbles/death.webp', title: 'Mort', text: 'Un habitant nous a quittés.' },
+	]}
+/>
 
 ## Comment un habitant choisit quoi faire
 Dans l'ordre :
@@ -67,7 +90,7 @@ Dans l'ordre :
 
 ## Couples et familles
 - **Se mettre en couple** : un homme et une femme adultes et libres, à 5 cases ou moins l'un de l'autre, peuvent s'arrêter et **s'embrasser**. Ils sont alors en couple. Le couple s'installe dans la même maison, quitte à échanger sa place avec un célibataire.
-- **Grossesse** : quand la femme dort dans la même maison que son conjoint, elle a une chance sur trois par nuit de tomber enceinte. La grossesse dure **3 jours**, pendant lesquels elle se fatigue plus vite.
+- **Grossesse** : quand la femme dort dans la même maison que son conjoint, le couple a une nuit d'amour une fois sur trois (la maison tremble !), et une fois sur deux elle tombe enceinte : une chance sur six par nuit en tout. La grossesse dure **3 jours**, pendant lesquels elle se fatigue plus vite.
 - **Naissance** : le bébé naît près de sa mère et habite chez elle s'il reste de la place. **Une fois sur trois, ce sont des jumeaux.** Le sexe des bébés tend à équilibrer filles et garçons du village.
 - Une femme a au plus **7 enfants**, et se repose quelques jours après chaque accouchement (3 jours, puis un de plus à chaque fois).
 - Des messages annoncent chaque couple, grossesse, naissance et mort ; un clic dessus montre l'habitant.

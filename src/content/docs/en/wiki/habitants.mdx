@@ -5,6 +5,7 @@ sidebar:
   order: 1
 ---
 
+import IconCards from '../../../../components/IconCards.astro';
 import Model3D from '../../../../components/Model3D.astro';
 
 Each villager has their own name, height and character. They live their life on their own: you give them a job or an order, they take care of the rest. Their outfit depends on their [school of thought](/en/wiki/factions/), picked at random at birth.
@@ -51,7 +52,29 @@ Starving **or** freezing (gauge below 30 %), a villager loses 0.5 health per sec
 - In the evening, between 10:30 and 11:30 pm, they **go to bed** and sleep for 7 hours; children sleep from 9 pm to 7 am. Without a house, they sleep on the ground.
 - In the rain, they get **wet** and feel colder until they dry.
 
-**Bubbles** above their head show what is going on: hunger, cold, fatigue, rest, sleep, wet, love, order received, or what is missing (food, heating, house).
+### Bubbles
+A bubble above their head shows what is going on, or what they are missing:
+
+<IconCards
+	variant="bubbles"
+	items={[
+		{ icon: '/icons/bubbles/hungry.webp', title: 'Hungry', text: 'Off to eat.' },
+		{ icon: '/icons/bubbles/nofood.webp', title: 'No food', text: 'Nothing to eat anywhere.' },
+		{ icon: '/icons/bubbles/cold.webp', title: 'Cold', text: 'Off to warm up.' },
+		{ icon: '/icons/bubbles/warm.webp', title: 'Warm', text: 'Warming up by the fire.' },
+		{ icon: '/icons/bubbles/noheating.webp', title: 'No heating', text: 'No fire and no wood to warm up.' },
+		{ icon: '/icons/bubbles/wet.webp', title: 'Wet', text: 'The rain chills them.' },
+		{ icon: '/icons/bubbles/tired.webp', title: 'Tired', text: 'Stops working.' },
+		{ icon: '/icons/bubbles/rest.webp', title: 'Rest', text: 'At home or on a bench.' },
+		{ icon: '/icons/bubbles/sleep.webp', title: 'Bedtime!', text: 'Time to go to bed.' },
+		{ icon: '/icons/bubbles/sleeping.webp', title: 'Asleep', text: 'Sleeping.' },
+		{ icon: '/icons/bubbles/nohouse.webp', title: 'No house', text: 'Needs a roof.' },
+		{ icon: '/icons/bubbles/love.webp', title: 'Love', text: 'A new couple.' },
+		{ icon: '/icons/bubbles/pregnant.webp', title: 'Pregnant', text: 'A baby is coming in 3 days.' },
+		{ icon: '/icons/bubbles/newborn.webp', title: 'Birth', text: 'Welcome, baby!' },
+		{ icon: '/icons/bubbles/death.webp', title: 'Death', text: 'A villager has passed away.' },
+	]}
+/>
 
 ## How a villager decides what to do
 In this order:
@@ -67,7 +90,7 @@ In this order:
 
 ## Couples and families
 - **Becoming a couple**: a free adult man and woman within 5 tiles of each other may stop and **kiss**. They are then a couple. The couple moves into the same house, swapping places with a single villager if needed.
-- **Pregnancy**: when the woman sleeps in the same house as her partner, she has one chance in three per night of getting pregnant. Pregnancy lasts **3 days**, during which she tires faster.
+- **Pregnancy**: when the woman sleeps in the same house as her partner, the couple shares a night of love one time in three (the house shakes!), and half of the time she gets pregnant: one chance in six per night overall. Pregnancy lasts **3 days**, during which she tires faster.
 - **Birth**: the baby is born near its mother and lives with her if there is room. **One time in three, it is twins.** Babies' sex tends to balance the village's girls and boys.
 - A woman has at most **7 children**, and rests a few days after each delivery (3 days, then one more each time).
 - Messages announce every couple, pregnancy, birth and death; clicking one shows the villager.

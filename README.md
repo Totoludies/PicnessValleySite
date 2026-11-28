@@ -25,6 +25,7 @@ Le site s'ouvre sur http://localhost:4321. `npm run build` produit le site final
 | Menu du wiki | `sidebar` dans `astro.config.mjs` |
 | Images du jeu (icônes, cadres, parchemin, illustration) | `node scripts/import-art.mjs` les recopie depuis le dépôt `Picness-Valley` voisin |
 | Modèles 3D du wiki (`public/models/*.glb`) | `bash scripts/export-models.sh` les réexporte depuis les `.blend` du dépôt `Picness-Valley` (Blender 5.2, animations comprises) ; `Objet@x:y:z` y place une pièce que le jeu positionne par code (lanterne du lampadaire) |
+| Sons et musiques de la page Sons et musique (`public/sounds/`, liste dans `src/data/sounds.json`) | Dans Unity, *Picness Valley > Sons > Exporter la banque de sons*, puis `node scripts/import-sounds.mjs` : copie les musiques, encode les `.wav` en MP3 (lamejs) ; noms et groupes dans `src/components/SoundBoard.astro` |
 | Lecteur 3D (rotation, animations, rendu cartoon) | `src/components/Model3D.astro` et `src/scripts/model-viewer.ts` ; dans une page `.mdx` : `<Model3D title="…" src="house-a" />` |
 
 ## Ajouter une note de version

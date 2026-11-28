@@ -32,8 +32,9 @@
 	--sl-color-black: #fbf4e4;
 }
 
-/* En-tête : planche de bois du jeu, dans les deux thèmes. */
-.header {
+/* En-tête : planche de bois du jeu, dans les deux thèmes. Seulement le bandeau (header.header) :
+   Starlight met aussi la classe .header sur le bloc intérieur, qui recevait une seconde planche et un trait. */
+header.header {
 	background: var(--pv-wood) url('/ui/plank.webp') center / cover !important;
 	border-bottom: 3px solid var(--pv-ink) !important;
 }

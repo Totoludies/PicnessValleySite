@@ -15,5 +15,8 @@
     "astro": "^7.3.6",
     "sharp": "^0.35.3",
     "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "lamejs": "1.2.1"
   }
 }

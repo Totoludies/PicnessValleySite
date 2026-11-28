@@ -107,6 +107,7 @@ A placed building becomes a building site: **clearing** (20 % of progress), **de
 | Grass, earth | normal |
 | Dirt road, wooden bridge | +10 % |
 | Paved road, stone bridge | +20 % |
+| Logistician, on top | +50 % |
 
 Villagers take a detour along roads as soon as it saves a little time, walk down the middle, go around buildings and do not cross fields. They enter buildings through the door.
 

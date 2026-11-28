@@ -1,0 +1,159 @@
+---
+// Grille de cartes illustrées pour les pages du wiki.
+// - variant "links" : grandes cartes cliquables (accueil du wiki) ;
+// - variant "bubbles" : petites cartes d'icônes avec une légende (bulles des habitants) ;
+// - variant "figures" : images larges avec une légende (clavier, souris).
+// Usage : <IconCards variant="bubbles" items={[{ icon: '/icons/bubbles/hungry.webp', title: 'Faim', text: '…' }]} />
+interface Item {
+	icon: string;
+	title: string;
+	text?: string;
+	href?: string;
+}
+
+interface Props {
+	items: Item[];
+	variant?: 'links' | 'bubbles' | 'figures';
+}
+
+const { items, variant = 'bubbles' } = Astro.props;
+---
+
+<ul class={`icon-cards icon-cards--${variant} not-content`}>
+	{items.map((item) => {
+		const body = (
+			<>
+				<span class="icon-cards__art">
+					<img src={item.icon} alt="" loading="lazy" />
+				</span>
+				<span class="icon-cards__body">
+					<strong>{item.title}</strong>
+					{item.text && <span>{item.text}</span>}
+				</span>
+			</>
+		);
+		return <li>{item.href ? <a href={item.href}>{body}</a> : <div>{body}</div>}</li>;
+	})}
+</ul>
+
+<style>
+	.icon-cards {
+		list-style: none;
+		margin: 1.25rem 0 1.5rem;
+		padding: 0;
+		display: grid;
+		gap: 14px;
+	}
+
+	.icon-cards > li > a,
+	.icon-cards > li > div {
+		display: flex;
+		height: 100%;
+		gap: 12px;
+		padding: 12px 14px;
+		color: var(--pv-ink);
+		text-decoration: none;
+		background: #fffaf0;
+		border: 2px solid var(--pv-ink);
+		border-radius: 14px;
+		box-shadow: 0 3px 0 var(--pv-ink);
+		transition: transform 0.12s ease, box-shadow 0.12s ease;
+	}
+
+	.icon-cards > li > a:hover {
+		transform: translateY(-3px);
+		box-shadow: 0 6px 0 var(--pv-ink);
+	}
+
+	.icon-cards__art {
+		flex: none;
+		display: grid;
+		place-items: center;
+	}
+
+	.icon-cards__art img {
+		object-fit: contain;
+		filter: drop-shadow(0 3px 0 rgba(43, 29, 20, 0.18));
+	}
+
+	.icon-cards__body {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		min-width: 0;
+	}
+
+	.icon-cards__body strong {
+		font-family: var(--pv-font-title);
+		font-weight: normal;
+		font-size: 1.15rem;
+		line-height: 1.2;
+		color: var(--pv-wood-dark);
+	}
+
+	.icon-cards__body span {
+		font-size: 0.92rem;
+		line-height: 1.4;
+		color: var(--pv-ink-soft);
+	}
+
+	/* Links: wiki home */
+	.icon-cards--links {
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+	}
+
+	.icon-cards--links > li > a {
+		align-items: center;
+		background: linear-gradient(#fffcf3, #f6e6c8);
+	}
+
+	.icon-cards--links .icon-cards__art img {
+		width: 60px;
+		height: 60px;
+	}
+
+	/* Bubbles: small square cards */
+	.icon-cards--bubbles {
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+	}
+
+	.icon-cards--bubbles > li > div {
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+	}
+
+	.icon-cards--bubbles .icon-cards__art {
+		width: 72px;
+		height: 72px;
+		background: #fff;
+		border: 2px solid var(--pv-ink);
+		border-radius: 50% 50% 50% 10%;
+	}
+
+	.icon-cards--bubbles .icon-cards__art img {
+		width: 48px;
+		height: 48px;
+	}
+
+	/* Figures: wide pictures */
+	.icon-cards--figures {
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr));
+	}
+
+	.icon-cards--figures > li > div {
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+		background: linear-gradient(#fffcf3, #f6e6c8);
+	}
+
+	.icon-cards--figures .icon-cards__art {
+		height: 96px;
+	}
+
+	.icon-cards--figures .icon-cards__art img {
+		max-width: 150px;
+		max-height: 96px;
+	}
+</style>

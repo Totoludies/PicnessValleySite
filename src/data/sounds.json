@@ -1,0 +1,524 @@
+{
+	"music": {
+		"Autumn1": [
+			{
+				"file": "/sounds/music/Autumn1.mp3"
+			}
+		],
+		"Autumn2": [
+			{
+				"file": "/sounds/music/Autumn2.mp3"
+			}
+		],
+		"Intro": [
+			{
+				"file": "/sounds/music/Intro.mp3"
+			}
+		],
+		"Night": [
+			{
+				"file": "/sounds/music/Night.mp3"
+			}
+		],
+		"Spring1": [
+			{
+				"file": "/sounds/music/Spring1.mp3"
+			}
+		],
+		"Spring2": [
+			{
+				"file": "/sounds/music/Spring2.mp3"
+			}
+		],
+		"Summer1": [
+			{
+				"file": "/sounds/music/Summer1.mp3"
+			}
+		],
+		"Summer2": [
+			{
+				"file": "/sounds/music/Summer2.mp3"
+			}
+		],
+		"Winter1": [
+			{
+				"file": "/sounds/music/Winter1.mp3"
+			}
+		],
+		"Winter2": [
+			{
+				"file": "/sounds/music/Winter2.mp3"
+			}
+		]
+	},
+	"recorded": {
+		"Axe": [
+			{
+				"file": "/sounds/recorded/Axe1.mp3",
+				"seconds": 0.5
+			},
+			{
+				"file": "/sounds/recorded/Axe2.mp3",
+				"seconds": 0.5
+			},
+			{
+				"file": "/sounds/recorded/Axe3.mp3",
+				"seconds": 0.5
+			},
+			{
+				"file": "/sounds/recorded/Axe4.mp3",
+				"seconds": 0.5
+			},
+			{
+				"file": "/sounds/recorded/Axe5.mp3",
+				"seconds": 0.5
+			},
+			{
+				"file": "/sounds/recorded/Axe6.mp3",
+				"seconds": 0.5
+			}
+		],
+		"BirdCall": [
+			{
+				"file": "/sounds/recorded/BirdCall1.mp3",
+				"seconds": 4.2
+			},
+			{
+				"file": "/sounds/recorded/BirdCall2.mp3",
+				"seconds": 2.5
+			},
+			{
+				"file": "/sounds/recorded/BirdCall3.mp3",
+				"seconds": 2.5
+			},
+			{
+				"file": "/sounds/recorded/BirdCall4.mp3",
+				"seconds": 2.5
+			},
+			{
+				"file": "/sounds/recorded/BirdCall5.mp3",
+				"seconds": 2.5
+			},
+			{
+				"file": "/sounds/recorded/BirdCall6.mp3",
+				"seconds": 2.5
+			}
+		],
+		"Birth": [
+			{
+				"file": "/sounds/recorded/Birth1.mp3",
+				"seconds": 2.6
+			},
+			{
+				"file": "/sounds/recorded/Birth2.mp3",
+				"seconds": 2.6
+			}
+		],
+		"Coit": [
+			{
+				"file": "/sounds/recorded/Coit1.mp3",
+				"seconds": 5
+			}
+		],
+		"Kiss": [
+			{
+				"file": "/sounds/recorded/Kiss1.mp3",
+				"seconds": 0.6
+			},
+			{
+				"file": "/sounds/recorded/Kiss2.mp3",
+				"seconds": 0.3
+			},
+			{
+				"file": "/sounds/recorded/Kiss3.mp3",
+				"seconds": 0.2
+			},
+			{
+				"file": "/sounds/recorded/Kiss4.mp3",
+				"seconds": 0.2
+			}
+		],
+		"Pickaxe": [
+			{
+				"file": "/sounds/recorded/Pickaxe1.mp3",
+				"seconds": 0.4
+			},
+			{
+				"file": "/sounds/recorded/Pickaxe2.mp3",
+				"seconds": 0.4
+			},
+			{
+				"file": "/sounds/recorded/Pickaxe3.mp3",
+				"seconds": 0.4
+			},
+			{
+				"file": "/sounds/recorded/Pickaxe4.mp3",
+				"seconds": 0.4
+			},
+			{
+				"file": "/sounds/recorded/Pickaxe5.mp3",
+				"seconds": 0.4
+			},
+			{
+				"file": "/sounds/recorded/Pickaxe6.mp3",
+				"seconds": 0.4
+			}
+		],
+		"River": [
+			{
+				"file": "/sounds/recorded/River1.mp3"
+			}
+		],
+		"Thunder": [
+			{
+				"file": "/sounds/recorded/Thunder1.mp3"
+			}
+		],
+		"TreeFall": [
+			{
+				"file": "/sounds/recorded/TreeFall1.mp3",
+				"seconds": 4.6
+			}
+		]
+	},
+	"files": {
+		"Birds": [
+			{
+				"file": "/sounds/files/Birds1.mp3",
+				"seconds": 60
+			}
+		],
+		"Bush": [
+			{
+				"file": "/sounds/files/Bush1.mp3",
+				"seconds": 0.3
+			}
+		],
+		"Chop": [
+			{
+				"file": "/sounds/files/Chop1.mp3",
+				"seconds": 0
+			}
+		],
+		"Dig": [
+			{
+				"file": "/sounds/files/Dig1.mp3",
+				"seconds": 0.4
+			}
+		],
+		"Field": [
+			{
+				"file": "/sounds/files/Field1.mp3",
+				"seconds": 0.2
+			}
+		]
+	},
+	"bank": {
+		"BuildingDone": [
+			{
+				"file": "/sounds/bank/BuildingDone1.mp3",
+				"seconds": 1.6
+			}
+		],
+		"Crickets": [
+			{
+				"file": "/sounds/bank/Crickets1.mp3",
+				"seconds": 8
+			}
+		],
+		"Death": [
+			{
+				"file": "/sounds/bank/Death1.mp3",
+				"seconds": 2
+			}
+		],
+		"Eat": [
+			{
+				"file": "/sounds/bank/Eat1.mp3",
+				"seconds": 0.5
+			},
+			{
+				"file": "/sounds/bank/Eat2.mp3",
+				"seconds": 0.5
+			}
+		],
+		"Error": [
+			{
+				"file": "/sounds/bank/Error1.mp3",
+				"seconds": 0.4
+			}
+		],
+		"Fire": [
+			{
+				"file": "/sounds/bank/Fire1.mp3",
+				"seconds": 8
+			}
+		],
+		"FireworkBang": [
+			{
+				"file": "/sounds/bank/FireworkBang1.mp3",
+				"seconds": 1.8
+			},
+			{
+				"file": "/sounds/bank/FireworkBang2.mp3",
+				"seconds": 1.8
+			},
+			{
+				"file": "/sounds/bank/FireworkBang3.mp3",
+				"seconds": 1.8
+			}
+		],
+		"FireworkLaunch": [
+			{
+				"file": "/sounds/bank/FireworkLaunch1.mp3",
+				"seconds": 1
+			},
+			{
+				"file": "/sounds/bank/FireworkLaunch2.mp3",
+				"seconds": 1
+			}
+		],
+		"Pause": [
+			{
+				"file": "/sounds/bank/Pause1.mp3",
+				"seconds": 0.9
+			}
+		],
+		"Place": [
+			{
+				"file": "/sounds/bank/Place1.mp3",
+				"seconds": 0.3
+			},
+			{
+				"file": "/sounds/bank/Place2.mp3",
+				"seconds": 0.3
+			},
+			{
+				"file": "/sounds/bank/Place3.mp3",
+				"seconds": 0.3
+			}
+		],
+		"Resume": [
+			{
+				"file": "/sounds/bank/Resume1.mp3",
+				"seconds": 0.9
+			}
+		],
+		"Rotate": [
+			{
+				"file": "/sounds/bank/Rotate1.mp3",
+				"seconds": 0.2
+			},
+			{
+				"file": "/sounds/bank/Rotate2.mp3",
+				"seconds": 0.2
+			}
+		],
+		"SeasonAutumn": [
+			{
+				"file": "/sounds/bank/SeasonAutumn1.mp3",
+				"seconds": 2.4
+			}
+		],
+		"SeasonSpring": [
+			{
+				"file": "/sounds/bank/SeasonSpring1.mp3",
+				"seconds": 2.2
+			}
+		],
+		"SeasonSummer": [
+			{
+				"file": "/sounds/bank/SeasonSummer1.mp3",
+				"seconds": 2.3
+			}
+		],
+		"SeasonWinter": [
+			{
+				"file": "/sounds/bank/SeasonWinter1.mp3",
+				"seconds": 2.4
+			}
+		],
+		"Shovel": [
+			{
+				"file": "/sounds/bank/Shovel1.mp3",
+				"seconds": 0.6
+			},
+			{
+				"file": "/sounds/bank/Shovel2.mp3",
+				"seconds": 0.6
+			},
+			{
+				"file": "/sounds/bank/Shovel3.mp3",
+				"seconds": 0.6
+			}
+		],
+		"Snore": [
+			{
+				"file": "/sounds/bank/Snore1.mp3",
+				"seconds": 1.7
+			},
+			{
+				"file": "/sounds/bank/Snore2.mp3",
+				"seconds": 1.7
+			}
+		],
+		"SpeedDown": [
+			{
+				"file": "/sounds/bank/SpeedDown1.mp3",
+				"seconds": 0.6
+			}
+		],
+		"SpeedUp": [
+			{
+				"file": "/sounds/bank/SpeedUp1.mp3",
+				"seconds": 0.6
+			}
+		],
+		"StepGrass": [
+			{
+				"file": "/sounds/bank/StepGrass1.mp3",
+				"seconds": 0.2
+			},
+			{
+				"file": "/sounds/bank/StepGrass2.mp3",
+				"seconds": 0.2
+			},
+			{
+				"file": "/sounds/bank/StepGrass3.mp3",
+				"seconds": 0.2
+			},
+			{
+				"file": "/sounds/bank/StepGrass4.mp3",
+				"seconds": 0.2
+			}
+		],
+		"StepSnow": [
+			{
+				"file": "/sounds/bank/StepSnow1.mp3",
+				"seconds": 0.3
+			},
+			{
+				"file": "/sounds/bank/StepSnow2.mp3",
+				"seconds": 0.3
+			},
+			{
+				"file": "/sounds/bank/StepSnow3.mp3",
+				"seconds": 0.3
+			},
+			{
+				"file": "/sounds/bank/StepSnow4.mp3",
+				"seconds": 0.3
+			}
+		],
+		"UiClick": [
+			{
+				"file": "/sounds/bank/UiClick1.mp3",
+				"seconds": 0.2
+			},
+			{
+				"file": "/sounds/bank/UiClick2.mp3",
+				"seconds": 0.2
+			},
+			{
+				"file": "/sounds/bank/UiClick3.mp3",
+				"seconds": 0.2
+			},
+			{
+				"file": "/sounds/bank/UiClick4.mp3",
+				"seconds": 0.2
+			}
+		],
+		"UiClose": [
+			{
+				"file": "/sounds/bank/UiClose1.mp3",
+				"seconds": 0.4
+			},
+			{
+				"file": "/sounds/bank/UiClose2.mp3",
+				"seconds": 0.4
+			}
+		],
+		"UiHover": [
+			{
+				"file": "/sounds/bank/UiHover1.mp3",
+				"seconds": 0.1
+			},
+			{
+				"file": "/sounds/bank/UiHover2.mp3",
+				"seconds": 0.1
+			},
+			{
+				"file": "/sounds/bank/UiHover3.mp3",
+				"seconds": 0.1
+			}
+		],
+		"UiOpen": [
+			{
+				"file": "/sounds/bank/UiOpen1.mp3",
+				"seconds": 0.4
+			},
+			{
+				"file": "/sounds/bank/UiOpen2.mp3",
+				"seconds": 0.4
+			}
+		],
+		"Victory": [
+			{
+				"file": "/sounds/bank/Victory1.mp3",
+				"seconds": 2.2
+			}
+		]
+	},
+	"weather": {
+		"Gust": [
+			{
+				"file": "/sounds/weather/Gust1.mp3",
+				"seconds": 2.2
+			},
+			{
+				"file": "/sounds/weather/Gust2.mp3",
+				"seconds": 2.6
+			},
+			{
+				"file": "/sounds/weather/Gust3.mp3",
+				"seconds": 3.1
+			}
+		],
+		"HeavyRain": [
+			{
+				"file": "/sounds/weather/HeavyRain1.mp3",
+				"seconds": 8
+			}
+		],
+		"LightRain": [
+			{
+				"file": "/sounds/weather/LightRain1.mp3",
+				"seconds": 8
+			}
+		],
+		"WindBreeze": [
+			{
+				"file": "/sounds/weather/WindBreeze1.mp3",
+				"seconds": 10
+			}
+		],
+		"WindLeaves": [
+			{
+				"file": "/sounds/weather/WindLeaves1.mp3",
+				"seconds": 8
+			}
+		],
+		"WindRumble": [
+			{
+				"file": "/sounds/weather/WindRumble1.mp3",
+				"seconds": 8
+			}
+		],
+		"WindWhistle": [
+			{
+				"file": "/sounds/weather/WindWhistle1.mp3",
+				"seconds": 12
+			}
+		]
+	}
+}

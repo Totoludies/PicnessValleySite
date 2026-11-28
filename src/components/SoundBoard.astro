@@ -1,0 +1,328 @@
+---
+// Lecteurs des sons et des musiques du jeu, pour la page Sons et musique du wiki.
+// Les fichiers et leurs variantes viennent de src/data/sounds.json (node scripts/import-sounds.mjs) :
+// un son absent de la liste n'est pas affiché.
+// Usage dans une page .mdx : <SoundBoard lang="fr" group="music" />
+import type { Lang } from '../i18n';
+import sounds from '../data/sounds.json';
+
+interface Props {
+	lang: Lang;
+	group: 'music' | 'ambience' | 'weather' | 'villagers' | 'interface';
+}
+
+type Entry = { from: string; id: string; fr: string; en: string; loop?: boolean };
+
+const GROUPS: Record<Props['group'], Entry[]> = {
+	music: [
+		{ from: 'music', id: 'Intro', fr: "Thème du menu d'accueil", en: 'Main menu theme' },
+		{ from: 'music', id: 'Spring1', fr: 'Printemps, morceau 1', en: 'Spring, track 1' },
+		{ from: 'music', id: 'Spring2', fr: 'Printemps, morceau 2', en: 'Spring, track 2' },
+		{ from: 'music', id: 'Summer1', fr: 'Été, morceau 1', en: 'Summer, track 1' },
+		{ from: 'music', id: 'Summer2', fr: 'Été, morceau 2', en: 'Summer, track 2' },
+		{ from: 'music', id: 'Autumn1', fr: 'Automne, morceau 1', en: 'Autumn, track 1' },
+		{ from: 'music', id: 'Autumn2', fr: 'Automne, morceau 2', en: 'Autumn, track 2' },
+		{ from: 'music', id: 'Winter1', fr: 'Hiver, morceau 1', en: 'Winter, track 1' },
+		{ from: 'music', id: 'Winter2', fr: 'Hiver, morceau 2', en: 'Winter, track 2' },
+		{ from: 'music', id: 'Night', fr: 'La nuit', en: 'Night' },
+	],
+	ambience: [
+		{ from: 'files', id: 'Birds', fr: 'Oiseaux', en: 'Birds', loop: true },
+		{ from: 'recorded', id: 'BirdCall', fr: "Cris d'oiseaux", en: 'Bird calls' },
+		{ from: 'bank', id: 'Crickets', fr: 'Grillons, la nuit', en: 'Crickets at night', loop: true },
+		{ from: 'recorded', id: 'River', fr: 'Rivière', en: 'River', loop: true },
+		{ from: 'bank', id: 'Fire', fr: 'Feu qui crépite', en: 'Crackling fire', loop: true },
+	],
+	weather: [
+		{ from: 'weather', id: 'LightRain', fr: 'Petite pluie', en: 'Light rain', loop: true },
+		{ from: 'weather', id: 'HeavyRain', fr: 'Forte pluie', en: 'Heavy rain', loop: true },
+		{ from: 'recorded', id: 'Thunder', fr: "Orage (le jeu en joue un passage à chaque éclair)", en: 'Thunderstorm (the game plays a part of it after each flash)' },
+		{ from: 'weather', id: 'WindLeaves', fr: 'Feuillage dans le vent', en: 'Leaves in the wind', loop: true },
+		{ from: 'weather', id: 'WindBreeze', fr: 'Brise', en: 'Breeze', loop: true },
+		{ from: 'weather', id: 'WindWhistle', fr: 'Vent qui siffle', en: 'Whistling wind', loop: true },
+		{ from: 'weather', id: 'WindRumble', fr: 'Grondement de tempête', en: 'Storm rumble', loop: true },
+		{ from: 'weather', id: 'Gust', fr: 'Bourrasques', en: 'Gusts' },
+	],
+	villagers: [
+		{ from: 'recorded', id: 'Axe', fr: 'Coups de hache', en: 'Axe strikes' },
+		{ from: 'recorded', id: 'Pickaxe', fr: 'Coups de pioche', en: 'Pickaxe strikes' },
+		{ from: 'bank', id: 'Shovel', fr: 'Coups de pelle', en: 'Shovel strikes' },
+		{ from: 'files', id: 'Chop', fr: 'Construction', en: 'Building' },
+		{ from: 'files', id: 'Dig', fr: 'Défrichage', en: 'Clearing' },
+		{ from: 'files', id: 'Field', fr: 'Travail aux champs', en: 'Field work' },
+		{ from: 'files', id: 'Bush', fr: 'Cueillette', en: 'Picking' },
+		{ from: 'recorded', id: 'TreeFall', fr: "Chute d'arbre", en: 'Falling tree' },
+		{ from: 'bank', id: 'StepGrass', fr: "Pas dans l'herbe", en: 'Steps in the grass' },
+		{ from: 'bank', id: 'StepSnow', fr: 'Pas dans la neige', en: 'Steps in the snow' },
+		{ from: 'bank', id: 'Snore', fr: 'Ronflements', en: 'Snoring' },
+		{ from: 'bank', id: 'Eat', fr: 'Bouchées', en: 'Bites' },
+		{ from: 'recorded', id: 'Kiss', fr: 'Bisous', en: 'Kisses' },
+		{ from: 'recorded', id: 'Coit', fr: 'Une nuit à deux (la maison tremble)', en: 'A night together (the house shakes)' },
+		{ from: 'recorded', id: 'Birth', fr: 'Pleurs de naissance', en: 'Newborn crying' },
+		{ from: 'bank', id: 'Death', fr: "Mort d'un habitant", en: "A villager's death" },
+	],
+	interface: [
+		{ from: 'bank', id: 'UiClick', fr: 'Clic', en: 'Click' },
+		{ from: 'bank', id: 'UiHover', fr: 'Survol d\'un bouton', en: 'Button hover' },
+		{ from: 'bank', id: 'UiOpen', fr: 'Ouverture de fenêtre', en: 'Window opens' },
+		{ from: 'bank', id: 'UiClose', fr: 'Fermeture de fenêtre', en: 'Window closes' },
+		{ from: 'bank', id: 'Place', fr: "Pose d'un bâtiment", en: 'Placing a building' },
+		{ from: 'bank', id: 'Rotate', fr: 'Rotation (touche R)', en: 'Turning (R key)' },
+		{ from: 'bank', id: 'BuildingDone', fr: 'Construction terminée', en: 'Construction finished' },
+		{ from: 'bank', id: 'Error', fr: 'Erreur', en: 'Error' },
+		{ from: 'bank', id: 'Pause', fr: 'Pause', en: 'Pause' },
+		{ from: 'bank', id: 'Resume', fr: 'Reprise', en: 'Resume' },
+		{ from: 'bank', id: 'SpeedUp', fr: 'Plus vite', en: 'Faster' },
+		{ from: 'bank', id: 'SpeedDown', fr: 'Moins vite', en: 'Slower' },
+		{ from: 'bank', id: 'SeasonSpring', fr: 'Le printemps arrive', en: 'Spring arrives' },
+		{ from: 'bank', id: 'SeasonSummer', fr: "L'été arrive", en: 'Summer arrives' },
+		{ from: 'bank', id: 'SeasonAutumn', fr: "L'automne arrive", en: 'Autumn arrives' },
+		{ from: 'bank', id: 'SeasonWinter', fr: "L'hiver arrive", en: 'Winter arrives' },
+		{ from: 'bank', id: 'Victory', fr: 'Objectif du tutoriel atteint', en: 'Tutorial goal reached' },
+		{ from: 'bank', id: 'FireworkLaunch', fr: "Fusée de feu d'artifice", en: 'Firework launch' },
+		{ from: 'bank', id: 'FireworkBang', fr: "Explosion de feu d'artifice", en: 'Firework bang' },
+	],
+};
+
+const { lang, group } = Astro.props;
+const data = sounds as Record<string, Record<string, { file: string; seconds?: number }[]>>;
+const items = GROUPS[group]
+	.map((e) => ({ ...e, files: data[e.from]?.[e.id] ?? [] }))
+	.filter((e) => e.files.length > 0);
+const isMusic = group === 'music';
+const text = {
+	fr: { play: 'Écouter', variant: 'Variante', loop: 'boucle', soon: 'Ces sons arrivent bientôt sur le site.' },
+	en: { play: 'Listen', variant: 'Variant', loop: 'loop', soon: 'These sounds are coming to the site soon.' },
+}[lang];
+const season = (id: string) => id.replace(/\d+$/, '').toLowerCase();
+---
+
+<div class={`sound-board not-content sound-board--${group}`} data-sound-board>
+	{items.length === 0 && <p class="sound-board__soon">{text.soon}</p>}
+	<ul class="sound-board__list">
+		{items.map((item) => (
+			<li class={`sound${isMusic ? ` sound--music sound--${season(item.id)}` : ''}`}>
+				<div class="sound__main">
+					<button
+						type="button"
+						class="sound__play"
+						data-src={item.files[0].file}
+						data-loop={item.loop ? '' : undefined}
+						aria-label={`${text.play} : ${item[lang]}`}
+					>
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z" /><path class="i-stop" d="M7 7h10v10H7z" /></svg>
+					</button>
+					<span class="sound__name">
+						{item[lang]}
+						{item.loop && <small>{text.loop}</small>}
+					</span>
+					{item.files.length > 1 && (
+						<span class="sound__variants">
+							{item.files.map((f, i) => (
+								<button type="button" class="sound__variant" data-src={f.file} aria-label={`${item[lang]}, ${text.variant} ${i + 1}`}>
+									{i + 1}
+								</button>
+							))}
+						</span>
+					)}
+				</div>
+				{isMusic && <span class="sound__progress" aria-hidden="true"><span></span></span>}
+			</li>
+		))}
+	</ul>
+</div>
+
+<script>
+	// One audio element for the whole page: a new sound stops the one playing.
+	const audio = new Audio();
+	let current: HTMLButtonElement | null = null;
+
+	function stop() {
+		audio.pause();
+		const bar = current?.closest('.sound')?.querySelector<HTMLElement>('.sound__progress span');
+		if (bar) bar.style.width = '0';
+		current?.classList.remove('is-playing');
+		current?.closest('.sound')?.classList.remove('is-playing');
+		current = null;
+	}
+
+	function play(button: HTMLButtonElement, mainButton: HTMLButtonElement) {
+		if (current === button && !audio.paused) {
+			stop();
+			return;
+		}
+		stop();
+		audio.src = button.dataset.src!;
+		audio.loop = mainButton.dataset.loop !== undefined;
+		audio.currentTime = 0;
+		audio.play().catch(() => stop());
+		current = button;
+		button.classList.add('is-playing');
+		button.closest('.sound')?.classList.add('is-playing');
+	}
+
+	audio.addEventListener('ended', stop);
+	audio.addEventListener('timeupdate', () => {
+		const bar = current?.closest('.sound')?.querySelector<HTMLElement>('.sound__progress span');
+		if (bar && audio.duration) bar.style.width = `${(audio.currentTime / audio.duration) * 100}%`;
+	});
+
+	document.querySelectorAll<HTMLElement>('[data-sound-board]').forEach((board) => {
+		board.addEventListener('click', (event) => {
+			const button = (event.target as HTMLElement).closest<HTMLButtonElement>('button[data-src]');
+			if (!button) return;
+			const main = button.closest('.sound')!.querySelector<HTMLButtonElement>('.sound__play')!;
+			play(button, main);
+		});
+	});
+</script>
+
+<style>
+	.sound-board {
+		margin: 1rem 0 1.5rem;
+	}
+
+	.sound-board__soon {
+		padding: 12px 16px;
+		font-weight: 700;
+		background: #fdf0c8;
+		border: 2px dashed var(--pv-wood-light);
+		border-radius: 10px;
+	}
+
+	.sound-board__list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+		gap: 10px;
+	}
+
+	.sound-board--music .sound-board__list {
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+	}
+
+	.sound {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		padding: 10px 12px;
+		background: var(--tint, #fffaf0);
+		border: 2px solid var(--pv-ink);
+		border-radius: 12px;
+		box-shadow: 0 3px 0 var(--pv-ink);
+		transition: transform 0.12s ease;
+	}
+
+	.sound.is-playing {
+		transform: translateY(-2px);
+		box-shadow: 0 5px 0 var(--pv-ink);
+	}
+
+	.sound--intro { --tint: #e6eefb; }
+	.sound--spring { --tint: #fbe8ef; }
+	.sound--summer { --tint: #fff3c4; }
+	.sound--autumn { --tint: #fbe3c2; }
+	.sound--winter { --tint: #e7f1fa; }
+	.sound--night { --tint: #d9def0; }
+
+	.sound__main {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+	}
+
+	.sound__play {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 38px;
+		height: 38px;
+		padding: 0;
+		color: #fff;
+		background: linear-gradient(#7fb34a, #4f8a2a);
+		border: 2px solid var(--pv-ink);
+		border-radius: 50%;
+		box-shadow: 0 2px 0 var(--pv-ink);
+		cursor: pointer;
+	}
+
+	.sound__play:hover {
+		filter: brightness(1.08);
+	}
+
+	.sound__play svg {
+		width: 18px;
+		height: 18px;
+		fill: currentColor;
+	}
+
+	.sound__play .i-stop,
+	.sound__play.is-playing .i-play {
+		display: none;
+	}
+
+	.sound__play.is-playing .i-stop {
+		display: inline;
+	}
+
+	.sound__name {
+		flex: 1;
+		min-width: 0;
+		font-weight: 700;
+		line-height: 1.25;
+		color: var(--pv-ink);
+	}
+
+	.sound__name small {
+		display: inline-block;
+		margin-left: 6px;
+		padding: 0 6px;
+		font-size: 0.72rem;
+		font-weight: 800;
+		color: var(--pv-wood-dark);
+		background: var(--pv-parchment-light);
+		border: 1px solid var(--pv-wood-light);
+		border-radius: 999px;
+		vertical-align: 1px;
+	}
+
+	.sound__variants {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px;
+	}
+
+	.sound__variant {
+		min-width: 26px;
+		height: 26px;
+		padding: 0 6px;
+		font-weight: 800;
+		font-size: 0.85rem;
+		color: var(--pv-wood-dark);
+		background: var(--pv-parchment-light);
+		border: 2px solid var(--pv-ink);
+		border-radius: 8px;
+		cursor: pointer;
+	}
+
+	.sound__variant.is-playing {
+		color: #fff;
+		background: #4f8a2a;
+	}
+
+	.sound__progress {
+		height: 6px;
+		background: rgba(43, 29, 20, 0.12);
+		border-radius: 3px;
+		overflow: hidden;
+	}
+
+	.sound__progress span {
+		display: block;
+		width: 0;
+		height: 100%;
+		background: #4f8a2a;
+	}
+</style>

@@ -1,0 +1,34 @@
+---
+title: Picness Wiki
+description: Everything about Picness Valley, the village game through the seasons.
+sidebar:
+  label: Wiki home
+  order: 0
+---
+
+import IconCards from '../../../../components/IconCards.astro';
+
+Welcome to the **Picness Wiki**, the guide to Picness Valley.
+
+Picness Valley is a 3D village game. Four villagers arrive in a valley with nothing: it is up to you to guide them to gather, build, start families and get through the winter warm.
+
+:::note[Game in development]
+Picness Valley changes almost every day. This wiki follows **version 0.299**. What's new is listed in the [patch notes](/en/notes/).
+:::
+
+<IconCards
+	variant="links"
+	items={[
+		{ href: '/en/wiki/bien-demarrer/', icon: '/ui/tutorial-mouse.webp', title: 'First steps', text: 'Your first minutes and the tutorial.' },
+		{ href: '/en/wiki/commandes/', icon: '/ui/tutorial-keys.webp', title: 'Controls', text: 'Mouse, keyboard, camera and shortcuts.' },
+		{ href: '/en/wiki/mecaniques/', icon: '/icons/needs/health.webp', title: 'Game mechanics', text: "Health, hunger, cold, fatigue and the game's numbers." },
+		{ href: '/en/wiki/habitants/', icon: '/icons/bubbles/love.webp', title: 'Villagers', text: 'Their day, their couples and children.' },
+		{ href: '/en/wiki/factions/', icon: '/ui/currents.webp', title: 'Schools of thought', text: 'Deists, Liberals, Bayesians and Visionaries.' },
+		{ href: '/en/wiki/metiers/', icon: '/icons/jobs/builder.webp', title: 'Jobs', text: 'Lumberjack, carrier, market gardener and the others.' },
+		{ href: '/en/wiki/batiments/', icon: '/icons/buildings/SimpleHouse.webp', title: 'Buildings', text: 'Costs, shortcuts and 3D models.' },
+		{ href: '/en/wiki/ressources/', icon: '/icons/items/log.webp', title: 'Resources', text: 'Wood, stone, food, mushrooms.' },
+		{ href: '/en/wiki/saisons/', icon: '/icons/bubbles/time.webp', title: 'Seasons, day and weather', text: 'A year in 36 minutes, night, rain.' },
+		{ href: '/en/wiki/sons/', icon: '/icons/wiki/music.svg', title: 'Sound and music', text: "Listen to all the game's music and sounds." },
+		{ href: '/en/wiki/dragon/', icon: '/icons/buildings/ZeborStatue.webp', title: 'Zebor, the dragon', text: 'The guardian of the valley.' },
+	]}
+/>

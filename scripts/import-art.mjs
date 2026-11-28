@@ -29,8 +29,14 @@ const images = [
 	[`${res}/TownNeedHealth.png`, 'public/icons/needs/health.webp', 192],
 	[`${res}/TownFoodCounter.png`, 'public/icons/items/food.webp', 192],
 	// Bulles du jeu, pour la partie jour, nuit et météo de l'accueil.
-	...['Cold', 'Warm', 'Wet', 'Fireplace', 'Sleeping', 'Time'].map((b) => [`${res}/Town${b}.png`, `public/icons/bubbles/${b.toLowerCase()}.webp`, 192]),
-	...['Builder', 'Child', 'Farmer', 'Forester', 'Gatherer', 'MarketGardener', 'Miner', 'Peddler', 'Ranger', 'Woodcutter'].map((j) => [
+	...[
+		'Cold', 'Warm', 'Wet', 'Fireplace', 'Sleeping', 'Time', 'Hungry', 'Tired', 'Rest', 'Sleep', 'Love', 'Pregnant',
+		'Newborn', 'NoFood', 'NoHeating', 'NoHouse', 'Death',
+	].map((b) => [`${res}/Town${b}.png`, `public/icons/bubbles/${b.toLowerCase()}.webp`, 192]),
+	[`${res}/TownHouseInterior.png`, 'public/ui/house-interior.webp', 720],
+	// Images du tutoriel du jeu : clavier et souris, pour la page Commandes.
+	...['Keys', 'Mouse', 'LeftClick', 'RightClick'].map((t) => [`${res}/TownTutorial${t}.png`, `public/ui/tutorial-${t.toLowerCase()}.webp`, 256]),
+	...['Builder', 'Carrier', 'Child', 'Farmer', 'Forester', 'Gatherer', 'MarketGardener', 'Miner', 'Peddler', 'Ranger', 'Woodcutter'].map((j) => [
 		`${res}/Jobs/Town${j}.png`, `public/icons/jobs/${j.toLowerCase()}.webp`, 192,
 	]),
 	...['Berry', 'Log', 'Mushroom', 'Potato', 'Stone', 'Stump', 'Wood'].map((i) => [

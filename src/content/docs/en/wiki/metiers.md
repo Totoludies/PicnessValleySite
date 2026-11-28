@@ -1,11 +1,11 @@
 ---
 title: Jobs
-description: The nine jobs of Picness Valley, and how to give them.
+description: The ten jobs of Picness Valley, and how to give them.
 sidebar:
   order: 2
 ---
 
-A villager with no job only does everyone's tasks: picking up, carrying, building. To give them a job, **right-click** what they should do: a tree makes them a lumberjack, a rock a miner, a building site a carpenter. They then keep that job and work on their own. A bubble above their head shows the order they received.
+A villager with no job only does everyone's tasks: picking up, carrying, building. To give them a job, **right-click** what they should do: a tree makes them a lumberjack, a rock a miner, a building site a carpenter, an item on the ground a carrier. They then keep that job and work on their own. A bubble above their head shows the order they received.
 
 | | Job | What they do |
 |---|---|---|
@@ -17,7 +17,8 @@ A villager with no job only does everyone's tasks: picking up, carrying, buildin
 | <img class="pv-icon" src="/icons/jobs/builder.webp" alt="" /> | **Carpenter** | Builds buildings, roads and bridges, and **demolishes** what you order destroyed. |
 | <img class="pv-icon" src="/icons/jobs/woodcutter.webp" alt="" /> | **Woodcutter** | Splits logs into firewood in the Woodcutting Workshop. Does not cut trees. |
 | <img class="pv-icon" src="/icons/jobs/farmer.webp" alt="" /> | **Farmer** | Ploughs and harvests the potato fields. |
-| <img class="pv-icon" src="/icons/jobs/peddler.webp" alt="" /> | **Logistician** | Puts away items left on the ground, supplies building sites and workshops, then fills half-empty houses with firewood and food. |
+| <img class="pv-icon" src="/icons/jobs/carrier.webp" alt="" /> | **Carrier** | First puts away items left on the ground, then supplies building sites and workshops, then fills half-empty houses with firewood and food. No building needed: right-click an item on the ground. |
+| <img class="pv-icon" src="/icons/jobs/peddler.webp" alt="" /> | **Logistician** | The same work, for the villagers of the Logistics Center, with two perks: they walk **50 % faster** and carry **twice as much** per delivery. |
 
 Villagers under 1 year old are a <img class="pv-res" src="/icons/jobs/child.webp" alt="" /> **Child**: they do not work.
 
@@ -30,11 +31,16 @@ Right-clicking some buildings **assigns** the selected villagers to them:
 | Market Gardener's Hut | 2 | Market Gardener |
 | Woodcutting Workshop | 1 | Woodcutter |
 | Logistics Center | no limit | Logistician |
+| *(none: right-click an item on the ground)* | no limit | Carrier |
 
 A Ranger's Cabin with no ranger assigned neither cuts nor plants. Its rangers replant according to the number of trees in the circle: 2 plantings after each cut below 80 trees, 1 from 80 to 99, none from 100. An order to cut or pick does not take a ranger or a market gardener away from their hut.
 
+:::tip[Carrier or logistician?]
+The **carrier** tidies the village without building anything, but a villager told to pick up an item loses their former job. The **logistician** needs a Logistics Center, but walks faster and carries more: the right choice when building sites and houses are far from the stores.
+:::
+
 ## The Jobs page
-The **Jobs** button on the bar right of the season strip (or **F2**) opens the jobs page of the population window, with the number of villagers in each job:
+The **Jobs** button on the bar right of the season strip (or **F2**) opens the jobs page of the population window, with the number of villagers in each job (carrier and logistician share a row):
 
 - the **right arrow** gives the job to a random villager, jobless ones first;
 - the **left arrow** takes it from a random villager, who becomes jobless;

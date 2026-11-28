@@ -1,0 +1,34 @@
+---
+title: Picness Wiki
+description: Toutes les infos de Picness Valley, le jeu de village au fil des saisons.
+sidebar:
+  label: Accueil du wiki
+  order: 0
+---
+
+import IconCards from '../../../components/IconCards.astro';
+
+Bienvenue dans le **Picness Wiki**, le guide de Picness Valley.
+
+Picness Valley est un jeu de village en 3D. Quatre habitants arrivent dans une vallée sans rien : à vous de les guider pour récolter, construire, fonder des familles et passer l'hiver au chaud.
+
+:::note[Jeu en développement]
+Picness Valley change presque chaque jour. Ce wiki suit la **version 0.299**. Les nouveautés sont listées dans les [notes de version](/notes/).
+:::
+
+<IconCards
+	variant="links"
+	items={[
+		{ href: '/wiki/bien-demarrer/', icon: '/ui/tutorial-mouse.webp', title: 'Bien démarrer', text: 'Vos premières minutes et le tutoriel.' },
+		{ href: '/wiki/commandes/', icon: '/ui/tutorial-keys.webp', title: 'Commandes', text: 'Souris, clavier, caméra et raccourcis.' },
+		{ href: '/wiki/mecaniques/', icon: '/icons/needs/health.webp', title: 'Mécaniques de jeu', text: 'Santé, faim, froid, fatigue et chiffres du jeu.' },
+		{ href: '/wiki/habitants/', icon: '/icons/bubbles/love.webp', title: 'Habitants', text: 'Leur journée, leurs couples et leurs enfants.' },
+		{ href: '/wiki/factions/', icon: '/ui/currents.webp', title: 'Les courants de pensée', text: 'Déistes, libéraux, bayésiens et visionnaires.' },
+		{ href: '/wiki/metiers/', icon: '/icons/jobs/builder.webp', title: 'Métiers', text: 'Bûcheron, porteur, maraîcher et les autres.' },
+		{ href: '/wiki/batiments/', icon: '/icons/buildings/SimpleHouse.webp', title: 'Bâtiments', text: 'Coûts, raccourcis et modèles 3D.' },
+		{ href: '/wiki/ressources/', icon: '/icons/items/log.webp', title: 'Ressources', text: 'Bois, pierre, nourriture, champignons.' },
+		{ href: '/wiki/saisons/', icon: '/icons/bubbles/time.webp', title: 'Saisons, jour et météo', text: 'Une année en 36 minutes, la nuit, la pluie.' },
+		{ href: '/wiki/sons/', icon: '/icons/wiki/music.svg', title: 'Sons et musique', text: 'Écoutez toute la musique et les sons du jeu.' },
+		{ href: '/wiki/dragon/', icon: '/icons/buildings/ZeborStatue.webp', title: 'Zebor, le dragon', text: 'Le gardien de la vallée.' },
+	]}
+/>

@@ -1,0 +1,67 @@
+---
+// Les quatre saisons dans les cadres de la frise du jeu, pour la page Saisons du wiki.
+// Usage : <SeasonCards items={[{ key: 'spring', title: 'Printemps', text: '…' }, …]} />
+interface Props {
+	items: { key: 'spring' | 'summer' | 'autumn' | 'winter'; title: string; text: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul class="season-cards not-content">
+	{items.map((season) => (
+		<li class={`season-card season-card--${season.key}`} style={`--frame: url('/ui/frame-${season.key}.webp')`}>
+			<h3>{season.title}</h3>
+			<p>{season.text}</p>
+		</li>
+	))}
+</ul>
+
+<style>
+	.season-cards {
+		list-style: none;
+		margin: 1.25rem 0 1.5rem;
+		padding: 0;
+		display: grid;
+		gap: 16px;
+	}
+
+	.season-card {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		min-height: 150px;
+		padding: 5% 17% 5% 7%;
+		background:
+			var(--frame) center / 100% 100% no-repeat,
+			linear-gradient(var(--tint-a), var(--tint-b)) center / 96% 84% no-repeat;
+		filter: drop-shadow(0 5px 8px rgba(43, 29, 20, 0.18));
+	}
+
+	.season-card h3 {
+		margin: 0 0 4px;
+		font-size: 1.45rem;
+		color: var(--title);
+		text-shadow: 0 2px 0 rgba(255, 255, 255, 0.6);
+	}
+
+	.season-card p {
+		margin: 0;
+		font-size: 0.97rem;
+		line-height: 1.45;
+		font-weight: 600;
+		color: var(--pv-ink);
+	}
+
+	.season-card--spring { --tint-a: #fbeaf0; --tint-b: #eaf6d8; --title: #b4436b; }
+	.season-card--summer { --tint-a: #fff3c4; --tint-b: #e2f2c2; --title: #3f7a1f; }
+	.season-card--autumn { --tint-a: #fbe3c2; --tint-b: #f2cf9b; --title: #a4521c; }
+	.season-card--winter { --tint-a: #f4f9fd; --tint-b: #d6e7f4; --title: #2f5b84; }
+
+	@media (max-width: 560px) {
+		.season-card {
+			padding: 28px 22px 24px;
+		}
+	}
+</style>

@@ -107,6 +107,7 @@ Un bâtiment posé devient un chantier : **défrichage** (20 % de l'avancement),
 | Herbe, terre | normale |
 | Route de terre, pont de bois | +10 % |
 | Route pavée, pont de pierre | +20 % |
+| Logisticien, en plus | +50 % |
 
 Les habitants font un détour par les routes dès que le trajet y gagne un peu de temps, marchent au milieu, contournent les bâtiments et ne traversent pas les champs. Ils entrent dans les bâtiments par la porte.
 
