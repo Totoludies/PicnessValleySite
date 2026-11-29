@@ -5,7 +5,7 @@ sidebar:
   order: 0
 ---
 
-This page gathers the rules that keep your village alive (or not). Durations are given at ×1 speed: a **day lasts 3 minutes** and a **year 36 minutes** (see [Seasons](/en/wiki/saisons/)).
+This page gathers the rules that keep your village alive (or not). Durations are given at ×1 speed: a **day lasts 5 minutes** and a **year 1 hour** (see [Seasons](/en/wiki/saisons/)).
 
 ## Health and death
 Each villager has **100 health points**. Reaching 0 is the **only cause of death**.
@@ -107,7 +107,7 @@ A placed building becomes a building site: **clearing** (20 % of progress), **de
 | Grass, earth | normal |
 | Dirt road, wooden bridge | +10 % |
 | Paved road, stone bridge | +20 % |
-| Logistician, on top | +50 % |
+| Logistician pushing their wheelbarrow, on top | +50 % |
 
 Villagers take a detour along roads as soon as it saves a little time, walk down the middle, go around buildings and do not cross fields. They enter buildings through the door.
 

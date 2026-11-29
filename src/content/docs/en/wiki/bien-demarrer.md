@@ -42,7 +42,7 @@ The tutorial follows this path; here is why:
 1. **Cut wood.** Select your villagers (hold the left button and drag), then right-click a tree: they become lumberjacks and carry on alone. With no storage, logs wait on the ground.
 2. **Build a house.** It costs [15 logs](/en/wiki/batiments/). Without a house, your villagers can neither eat from their stores, nor warm up, nor sleep in the warm. You need a **carpenter**: right-click the building site.
 3. **Feed them.** Have the berries picked from the bushes and store them: a [Small Storage Area](/en/wiki/batiments/) then a Small Cellar.
-4. **Get ready for winter.** Firewood comes from the [Woodcutting Workshop](/en/wiki/batiments/), which splits logs. A year lasts only 36 minutes at normal speed, and winter drops below zero.
+4. **Get ready for winter.** Firewood comes from the [Woodcutting Workshop](/en/wiki/batiments/), which splits logs. A year lasts only one hour at normal speed, and winter drops below zero.
 
 :::tip
 The population window (**F2** for jobs) spreads your villagers across jobs in a few clicks.

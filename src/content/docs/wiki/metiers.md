@@ -18,7 +18,7 @@ Un habitant sans métier ne fait que les tâches de tous : ramasser, porter, con
 | <img class="pv-icon" src="/icons/jobs/woodcutter.webp" alt="" /> | **Fendeur** | Fend les bûches en bois de chauffe dans l'atelier de coupe de bois. N'abat pas d'arbres. |
 | <img class="pv-icon" src="/icons/jobs/farmer.webp" alt="" /> | **Cultivateur** | Laboure et récolte les champs de pommes de terre. |
 | <img class="pv-icon" src="/icons/jobs/carrier.webp" alt="" /> | **Porteur** | Range d'abord les objets laissés au sol, puis livre les chantiers et les ateliers, puis remplit de bois et de nourriture les maisons à moitié vides. Sans bâtiment : un clic droit sur un objet au sol suffit. |
-| <img class="pv-icon" src="/icons/jobs/peddler.webp" alt="" /> | **Logisticien** | Le même travail, pour les habitants du centre logistique, avec deux avantages : il marche **50 % plus vite** et porte **deux fois plus** à chaque livraison. |
+| <img class="pv-icon" src="/icons/jobs/peddler.webp" alt="" /> | **Logisticien** | Le même travail, pour les habitants du centre logistique, avec sa **brouette** : il la prend le matin et la rapporte le soir ; en la poussant, il marche **50 % plus vite** et porte **deux fois plus** à chaque livraison. |
 
 Les moins de 1 an ont le statut <img class="pv-res" src="/icons/jobs/child.webp" alt="" /> **Enfant** : ils ne travaillent pas.
 
@@ -30,7 +30,7 @@ Un clic droit sur certains bâtiments y **attribue** les habitants sélectionné
 | Cabane du garde forestier | 3 | Garde forestier |
 | Cabane du maraîcher | 2 | Maraîcher |
 | Atelier de coupe de bois | 1 | Fendeur |
-| Centre logistique | sans limite | Logisticien |
+| Centre logistique | 2 (une par brouette) | Logisticien |
 | *(aucun : clic droit sur un objet au sol)* | sans limite | Porteur |
 
 Une cabane du garde forestier sans garde attaché ne coupe ni ne plante. Ses gardes replantent selon le nombre d'arbres du cercle : 2 plantations après chaque coupe sous 80 arbres, 1 de 80 à 99, plus aucune à partir de 100. Un ordre de coupe ou de cueillette ne retire pas à un garde forestier ou à un maraîcher sa cabane.

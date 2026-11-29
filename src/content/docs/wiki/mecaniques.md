@@ -5,7 +5,7 @@ sidebar:
   order: 0
 ---
 
-Cette page réunit les règles qui font vivre (ou mourir) votre village. Les durées sont données à la vitesse ×1 : une **journée dure 3 minutes** et une **année 36 minutes** (voir [Saisons](/wiki/saisons/)).
+Cette page réunit les règles qui font vivre (ou mourir) votre village. Les durées sont données à la vitesse ×1 : une **journée dure 5 minutes** et une **année 1 heure** (voir [Saisons](/wiki/saisons/)).
 
 ## Santé et mort
 Chaque habitant a **100 points de vie**. Tomber à 0 est la **seule cause de mort**.
@@ -107,7 +107,7 @@ Un bâtiment posé devient un chantier : **défrichage** (20 % de l'avancement),
 | Herbe, terre | normale |
 | Route de terre, pont de bois | +10 % |
 | Route pavée, pont de pierre | +20 % |
-| Logisticien, en plus | +50 % |
+| Logisticien avec sa brouette, en plus | +50 % |
 
 Les habitants font un détour par les routes dès que le trajet y gagne un peu de temps, marchent au milieu, contournent les bâtiments et ne traversent pas les champs. Ils entrent dans les bâtiments par la porte.
 

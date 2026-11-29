@@ -18,7 +18,7 @@ A villager with no job only does everyone's tasks: picking up, carrying, buildin
 | <img class="pv-icon" src="/icons/jobs/woodcutter.webp" alt="" /> | **Woodcutter** | Splits logs into firewood in the Woodcutting Workshop. Does not cut trees. |
 | <img class="pv-icon" src="/icons/jobs/farmer.webp" alt="" /> | **Farmer** | Ploughs and harvests the potato fields. |
 | <img class="pv-icon" src="/icons/jobs/carrier.webp" alt="" /> | **Carrier** | First puts away items left on the ground, then supplies building sites and workshops, then fills half-empty houses with firewood and food. No building needed: right-click an item on the ground. |
-| <img class="pv-icon" src="/icons/jobs/peddler.webp" alt="" /> | **Logistician** | The same work, for the villagers of the Logistics Center, with two perks: they walk **50 % faster** and carry **twice as much** per delivery. |
+| <img class="pv-icon" src="/icons/jobs/peddler.webp" alt="" /> | **Logistician** | The same work, for the villagers of the Logistics Center, with their **wheelbarrow**: they fetch it in the morning and bring it back in the evening; while pushing it, they walk **50 % faster** and carry **twice as much** per delivery. |
 
 Villagers under 1 year old are a <img class="pv-res" src="/icons/jobs/child.webp" alt="" /> **Child**: they do not work.
 
@@ -30,7 +30,7 @@ Right-clicking some buildings **assigns** the selected villagers to them:
 | Ranger's Cabin | 3 | Ranger |
 | Market Gardener's Hut | 2 | Market Gardener |
 | Woodcutting Workshop | 1 | Woodcutter |
-| Logistics Center | no limit | Logistician |
+| Logistics Center | 2 (one per wheelbarrow) | Logistician |
 | *(none: right-click an item on the ground)* | no limit | Carrier |
 
 A Ranger's Cabin with no ranger assigned neither cuts nor plants. Its rangers replant according to the number of trees in the circle: 2 plantings after each cut below 80 trees, 1 from 80 to 99, none from 100. An order to cut or pick does not take a ranger or a market gardener away from their hut.

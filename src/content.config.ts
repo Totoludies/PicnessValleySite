@@ -14,7 +14,7 @@ export const collections = {
 		schema: z.object({
 			title: z.string(),
 			date: z.coerce.date(),
-			/** Versions du jeu couvertes, de la plus ancienne à la plus récente (code 0.N du jeu). */
+			/** Versions du jeu couvertes, de la plus ancienne à la plus récente (code du jeu : 0.N avant l'alpha 1, puis Jeu.Alpha.Sous-version, ex. 0.1.000). */
 			from: z.string(),
 			to: z.string(),
 			summary: z.string(),

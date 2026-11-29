@@ -42,7 +42,7 @@ Le tutoriel suit ce chemin ; voici pourquoi :
 1. **Coupez du bois.** Sélectionnez vos habitants (clic gauche maintenu et glisser), puis faites un clic droit sur un arbre : ils deviennent bûcherons et continuent seuls. Sans stockage, les bûches attendent au sol.
 2. **Construisez une maison.** Elle coûte [15 bûches](/wiki/batiments/). Sans maison, vos habitants ne peuvent ni manger leurs réserves, ni se chauffer, ni dormir au chaud. Il faut un **bâtisseur** : faites un clic droit sur le chantier.
 3. **Nourrissez-les.** Faites cueillir les baies des buissons et rangez-les : une [petite aire de stockage](/wiki/batiments/) puis un petit cellier.
-4. **Préparez l'hiver.** Le bois de chauffe vient de l'[atelier de coupe de bois](/wiki/batiments/), qui fend les bûches. Une année ne dure que 36 minutes à vitesse normale, et l'hiver descend sous zéro.
+4. **Préparez l'hiver.** Le bois de chauffe vient de l'[atelier de coupe de bois](/wiki/batiments/), qui fend les bûches. Une année ne dure qu'une heure à vitesse normale, et l'hiver descend sous zéro.
 
 :::tip
 La fenêtre de la population (**F2** pour les métiers) répartit vos habitants entre les métiers en quelques clics.

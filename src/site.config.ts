@@ -8,5 +8,5 @@
  */
 export const PLAY_URL: string | null = '/play/index.html';
 
-/** Version actuelle du jeu (Version.json du jeu : code 0.N = dernier ADR). */
-export const GAME_VERSION = '0.299';
+/** Version actuelle du jeu (Version.json du jeu : Jeu.Alpha.Sous-version, +1 par ADR depuis 0.1.000). */
+export const GAME_VERSION = '0.1.000';
