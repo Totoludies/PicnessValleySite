@@ -1,6 +1,7 @@
 ---
 // Page « Jouer » : le jeu dans un cadre, derrière un grand bouton qui le met en plein écran.
 // Le plein écran est demandé par le clic sur ce bouton (un navigateur le refuse sans geste du joueur).
+// Le jeu se charge derrière l'image, son coupé : ce clic lui envoie « pv-play », qui rend le son.
 import { Picture } from 'astro:assets';
 import Site from '../layouts/Site.astro';
 import keyArt from '../assets/key-art.webp';
@@ -90,8 +91,16 @@ const r = routes[lang];
 			game.focus();
 			game.contentWindow?.focus();
 		};
+		// The game loads behind the cover with its sound held (play/index.html): this lets it be heard.
+		// Sent again when the frame finishes loading, in case the player clicked before.
+		const unmute = () => game.contentWindow?.postMessage('pv-play', location.origin);
+		game.addEventListener('load', () => {
+			if (stage.dataset.state === 'playing')
+				unmute();
+		});
 		const start = (fullscreen: boolean) => {
 			stage.dataset.state = 'playing';
+			unmute();
 			if (fullscreen && stage.requestFullscreen && !document.fullscreenElement)
 				stage.requestFullscreen({ navigationUI: 'hide' }).catch(() => {}).finally(focusGame);
 			else

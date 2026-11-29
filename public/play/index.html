@@ -7,6 +7,45 @@
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
     <link rel="preload" as="image" href="TemplateData/totoludies.png">
+    <script>
+      // Inside the website's frame (Play page), the game loads behind the page's cover: its sound
+      // is held until the player clicks there (message "pv-play" from the page), or clicks or types
+      // in the game, so it is never heard before it is seen. Opened on its own, nothing is held.
+      (function () {
+        const Base = window.AudioContext || window.webkitAudioContext;
+        if (window.self === window.top || !Base)
+          return;
+        let held = true;
+        const contexts = [];
+        const resume = Base.prototype.resume;
+        Base.prototype.resume = function () {
+          return held ? Promise.resolve() : resume.call(this);
+        };
+        class HeldAudioContext extends Base {
+          constructor(...args) {
+            super(...args);
+            contexts.push(this);
+            if (held)
+              this.suspend().catch(() => {});
+          }
+        }
+        window.AudioContext = HeldAudioContext;
+        if (window.webkitAudioContext)
+          window.webkitAudioContext = HeldAudioContext;
+        function release() {
+          if (!held)
+            return;
+          held = false;
+          contexts.forEach((context) => resume.call(context).catch(() => {}));
+        }
+        addEventListener("message", (e) => {
+          if (e.origin === location.origin && e.data === "pv-play")
+            release();
+        });
+        addEventListener("pointerdown", release, true);
+        addEventListener("keydown", release, true);
+      })();
+    </script>
   </head>
   <body>
     <!-- Picness Valley loading page (ADR 0139), based on Unity's Default template -->
