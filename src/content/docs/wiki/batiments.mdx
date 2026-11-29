@@ -38,7 +38,7 @@ Un bâtiment posé devient un **chantier**, qui passe par trois étapes. Sa fich
 |---|---|---|
 | 1. Défrichage | Les arbres, rochers et buissons de l'emprise sont retirés, puis chaque case est dégagée. | 20 % |
 | 2. Livraison | Les habitants apportent les matériaux. | 30 % |
-| 3. Construction | Les bâtisseurs montent le bâtiment ; une maison se monte pièce par pièce, en 10 étapes. | 50 % |
+| 3. Construction | Les bâtisseurs montent le bâtiment pièce par pièce, en 10 étapes (le champ, lui, sort de terre case par case dès le défrichage). | 50 % |
 
 - Les habitants sans métier se chargent du défrichage et de la livraison ; il faut un **bâtisseur** pour la construction : faites un clic droit sur le chantier avec des habitants sélectionnés.
 - Pendant la pose, la **touche R** tourne le bâtiment ; il commence avec sa porte tournée vers la caméra. Gardez **Maj** enfoncée en relâchant le clic pour enchaîner plusieurs poses.
@@ -59,7 +59,7 @@ Un bâtiment posé devient un **chantier**, qui passe par trois étapes. Sa fich
 
 Les habitants suivent les routes quand le trajet y gagne du temps. Une route qui arrive devant une porte se prolonge jusqu'à elle. Chaque case de route se détruit depuis sa propre fiche.
 
-**Les ponts** se tracent d'un bord de terre à l'autre, en glissant la souris, dans les **8 directions**, au-dessus de **10 cases d'eau** au plus. Chaque pont a deux entrées, une à chaque bout, et les routes s'évasent pour le rejoindre. Un clic droit sur un pont ou une route en construction y envoie les habitants sélectionnés comme bâtisseurs.
+**Les ponts** se tracent d'un bord de terre à l'autre, en glissant la souris, dans les **8 directions**, au-dessus de **10 cases d'eau** au plus. Chaque pont a deux entrées, une à chaque bout, et les routes s'évasent pour le rejoindre. Un clic droit sur un pont ou une route en construction y envoie les habitants sélectionnés comme bâtisseurs. Les matériaux d'un pont sont posés en pile sur la rive, puis le pont avance bûche par bûche ; un bâtisseur dont le stockage est bien plus près de l'autre rive construit depuis là-bas, et le pont se rejoint au milieu.
 
 ## Habitation
 
@@ -106,7 +106,7 @@ Les habitants suivent les routes quand le trajet y gagne du temps. Une route qui
 **Centre logistique** · <span class="pv-cost">5 <img class="pv-res" src="/icons/items/log.webp" alt="bûches" /></span> <span class="pv-cost">5 <img class="pv-res" src="/icons/items/stone.webp" alt="pierres" /></span> · 5 × 5 cases
 
 - **Ne stocke rien** : c'est le lieu des **logisticiens**, **deux au plus**, un par brouette. Un clic droit dessus y attribue les habitants sélectionnés ; la fiche les liste.
-- Les logisticiens rangent les objets laissés au sol, livrent les chantiers et les ateliers, puis remplissent de bois et de nourriture les maisons à moitié vides. Ils font le travail des [porteurs](/wiki/metiers/), mais avec une **brouette**, prise le matin et rapportée le soir : ils marchent **50 % plus vite** et portent **deux fois plus**.
+- Les logisticiens rangent les objets laissés au sol, livrent les chantiers et les ateliers, puis remplissent de bois et de nourriture les maisons à moitié vides. Ils font le travail des [porteurs](/wiki/metiers/), mais avec une **brouette**, prise le matin et rapportée le soir : ils marchent **50 % plus vite** et portent **6 kg** au lieu de 2 kg.
 - Une place pavée avec une entrée au milieu de chaque côté et un poteau indicateur.
 
 <Model3D title="Banc" src="bench" />
@@ -175,8 +175,8 @@ Les habitants suivent les routes quand le trajet y gagne du temps. Une route qui
 | Arbres dans le cercle | Plantations avant la coupe suivante |
 |---|---|
 | Moins de 80 | 2 |
-| De 80 à 99 | 1 |
-| 100 et plus | aucune : ils coupent librement |
+| De 80 à 199 | 1 |
+| 200 et plus | aucune : ils coupent librement |
 
 ## Artisanat
 

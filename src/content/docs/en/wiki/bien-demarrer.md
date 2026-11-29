@@ -45,5 +45,5 @@ The tutorial follows this path; here is why:
 4. **Get ready for winter.** Firewood comes from the [Woodcutting Workshop](/en/wiki/batiments/), which splits logs. A year lasts only one hour at normal speed, and winter drops below zero.
 
 :::tip
-The population window (**F2** for jobs) spreads your villagers across jobs in a few clicks.
+The population window (**F3** for jobs) spreads your villagers across jobs in a few clicks.
 :::

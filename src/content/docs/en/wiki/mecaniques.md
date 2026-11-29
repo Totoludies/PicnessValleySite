@@ -73,7 +73,7 @@ The village stops splitting once the **global firewood limit** is reached (40 by
 :::
 
 ## Storing
-With no storage or building site that has room, harvested items stay **on the ground**, up to **20** of the same item; beyond that, harvesting stops. It is the first thing to check when your villagers stand idle.
+With no storage or building site that has room, harvested items stay **on the ground**, up to **100** of the same item; beyond that, harvesting stops. It is the first thing to check when your villagers stand idle.
 
 | Storage | What it holds |
 |---|---|
@@ -97,6 +97,22 @@ Every resource on the map can be harvested without marking it: a **right-click**
 - **Stumps**: a bush marked "Dig up the stump" is uprooted by a gatherer, who brings the stump back to the Market Gardener's Hut.
 
 After a harvest, the villager carries what they harvested to the closest storage that accepts it, then goes back to work.
+
+### Carrying capacity
+Every item has a weight, and every villager a carrying capacity (gauge in the Inventory tab of their card):
+
+| Item | Weight |
+|---|---|
+| Log, stone, stump | 2 kg |
+| Potato, berry, mushroom, firewood | 1 kg |
+
+| Villager | Capacity |
+|---|---|
+| Child | 1 kg |
+| Adult | 2 kg |
+| Logistician with their wheelbarrow | 6 kg |
+
+A pile that is too heavy is taken in several trips. Before dropping off, a villager with room left picks up the **nearest pile of the same item** (or picks another bush if they are a market gardener), up to 12 tiles away. The weight shows when hovering items and resource counters.
 
 ## Building
 A placed building becomes a building site: **clearing** (20 % of progress), **delivery** of materials (30 %), **construction** by a carpenter (50 %). Each building's costs are on the [Buildings](/en/wiki/batiments/) page. Nothing is refunded when a building is destroyed.

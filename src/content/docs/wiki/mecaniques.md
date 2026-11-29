@@ -73,7 +73,7 @@ Le village arrête de fendre une fois atteinte la **limite globale de bois de ch
 :::
 
 ## Stocker
-Sans stockage ni chantier qui ait de la place, ce qui est récolté reste **au sol**, jusqu'à **20** du même objet par terre ; au-delà, la récolte s'arrête. C'est la première chose à vérifier quand vos habitants restent les bras croisés.
+Sans stockage ni chantier qui ait de la place, ce qui est récolté reste **au sol**, jusqu'à **100** du même objet par terre ; au-delà, la récolte s'arrête. C'est la première chose à vérifier quand vos habitants restent les bras croisés.
 
 | Stockage | Ce qu'il garde |
 |---|---|
@@ -97,6 +97,22 @@ Toutes les ressources de la carte se récoltent sans les marquer : un **clic dro
 - **Souches** : un buisson marqué « Extraire la souche » est déraciné par un cueilleur, qui rapporte la souche à la cabane du maraîcher.
 
 Après une récolte, l'habitant porte lui-même ce qu'il a récolté au stockage le plus proche qui l'accepte, puis reprend son travail.
+
+### Capacité de port
+Chaque objet a un poids, et chaque habitant une capacité de port (jauge dans l'onglet Inventaire de sa fiche) :
+
+| Objet | Poids |
+|---|---|
+| Bûche, pierre, souche | 2 kg |
+| Pomme de terre, baie, champignon, bois de chauffe | 1 kg |
+
+| Habitant | Capacité |
+|---|---|
+| Enfant | 1 kg |
+| Adulte | 2 kg |
+| Logisticien avec sa brouette | 6 kg |
+
+Un tas trop lourd est pris en plusieurs fois. Avant d'aller déposer, un habitant qui a encore de la place ramasse le **tas du même objet le plus proche** (ou cueille un autre buisson s'il est maraîcher), à 12 cases au plus. Le poids s'affiche au survol des objets et des compteurs de ressources.
 
 ## Construire
 Un bâtiment posé devient un chantier : **défrichage** (20 % de l'avancement), **livraison** des matériaux (30 %), **construction** par un bâtisseur (50 %). Les coûts de chaque bâtiment sont sur la page [Bâtiments](/wiki/batiments/). Rien n'est rendu quand on détruit un bâtiment.

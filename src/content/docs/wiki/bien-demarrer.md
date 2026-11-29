@@ -45,5 +45,5 @@ Le tutoriel suit ce chemin ; voici pourquoi :
 4. **Préparez l'hiver.** Le bois de chauffe vient de l'[atelier de coupe de bois](/wiki/batiments/), qui fend les bûches. Une année ne dure qu'une heure à vitesse normale, et l'hiver descend sous zéro.
 
 :::tip
-La fenêtre de la population (**F2** pour les métiers) répartit vos habitants entre les métiers en quelques clics.
+La fenêtre de la population (**F3** pour les métiers) répartit vos habitants entre les métiers en quelques clics.
 :::
