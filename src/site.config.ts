@@ -16,7 +16,7 @@ export const GAME_VERSION = '0.1.020';
  * - null : rien n'est chargé ni compté.
  * - le code du compte GoatCounter, ex. 'picness-valley' pour https://picness-valley.goatcounter.com.
  */
-export const GOATCOUNTER_CODE: string | null = null;
+export const GOATCOUNTER_CODE: string | null = 'picnessvalley';
 
 /** Paliers de temps de jeu comptés sur la page « Jouer », en minutes (temps où l'onglet est visible). */
 export const PLAY_TIME_STEPS = [1, 5, 15, 30, 60];
