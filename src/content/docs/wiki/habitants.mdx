@@ -78,9 +78,9 @@ Une bulle au-dessus de sa tête montre ce qui se passe, ou ce qui lui manque :
 
 ## Comment un habitant choisit quoi faire
 Dans l'ordre :
-1. **Votre ordre**, sauf s'il a très faim, très froid ou s'il est fatigué.
+1. **Votre ordre**, sauf s'il a très faim (s'il peut trouver à manger), très froid ou s'il est fatigué.
 2. S'il porte des objets, il les **dépose** dans un stockage.
-3. Faim sous 50 % : il **va manger**, chez lui, dans un stockage, sinon la nourriture laissée au sol.
+3. Faim sous 50 % : il **va manger**, chez lui, dans un stockage, sinon la nourriture laissée au sol. S'il a les mains pleines, il mange d'abord la nourriture qu'il porte, puis range ou pose le reste.
 4. Chaleur sous 30 % : il **va se réchauffer** chez lui ou près d'un feu de camp, et va chercher du bois si la maison n'en a plus.
 5. Fatigué : il **se repose** ; la nuit, il **va dormir**.
 6. Moins de 5 bois de chauffe à la maison : il **va en chercher**. Un feu de camp proche pas plein : il l'alimente.
@@ -103,12 +103,26 @@ Un clic sur un habitant ouvre sa fiche, avec une **photo** de sa tête filmée e
 | **Personnage** | Ses jauges (points de vie, énergie, faim, chaleur), avec des flèches qui montrent si elles montent ou baissent, et la température qu'il ressent. |
 | **Inventaire** | Ce qu'il porte, et sa jauge de **capacité de port** (voir [Mécaniques](/wiki/mecaniques/#capacité-de-port)). |
 | **Statistiques** | Ses traits tirés à la naissance : taille, corpulence, réserves, récupération, appétit, sensibilité au froid… |
-| **Social** | Son conjoint, son père, sa mère et ses enfants. |
+| **Social** | Son conjoint, son père, sa mère et ses enfants, et la maison où il va emménager. |
 
 La **plume** après son nom permet de changer son prénom et son nom. La fiche se ferme s'il meurt.
 
+Sous la jauge de chaleur (onglet Personnage), deux boutons changent la caméra :
+- **Suivre le villageois** : la caméra l'accompagne ; elle attend à la porte quand il entre chez lui. Le suivi s'arrête dès que vous déplacez la caméra (le zoom et la rotation ne l'arrêtent pas), ou en fermant la fiche.
+- **Vue à la première personne** : le village vu par ses yeux. Les flèches de la fiche passent aux yeux du villageois suivant ; une touche de déplacement, la fermeture de la fiche ou son entrée dans une maison ramène la vue de dessus.
+
+## Choisir la maison d'un habitant
+Les habitants trouvent seuls une maison, mais vous pouvez la choisir pour eux. Sur la fiche d'une maison, le bouton **« … »** à côté d'un habitant ouvre la **fenêtre des maisons** :
+- toutes les maisons du village, triées par nom, avec leur occupation et la mention « Actuelle » (la sienne) ou « Suspendue » ;
+- un clic sur une maison la déplie : photo, nom et situation de chaque occupant (« Enfant de … », « En couple avec … », « Célibataire ») ;
+- **Emménager** l'y envoie s'il reste de la place ; **Échanger** lui fait prendre la place d'un occupant, qui part dans sa maison à lui.
+
+Un habitant qui vit avec son conjoint **déménage avec lui** (il faut alors deux places libres), et sa place ne peut pas être échangée. Choisir la maison dont un habitant a été expulsé lui pardonne l'expulsion.
+
+**Emménager prend un trajet** : un habitant qui reçoit une maison, qu'il l'ait trouvée seul ou que vous l'ayez choisie, s'y rend avec une **bulle maison** au-dessus de la tête et n'y habite qu'une fois entré. Sa place lui est gardée en chemin et il n'est pas compté « Sans habitation ». Un ordre de déménagement passe avant vos autres ordres, sauf faim, froid ou fatigue pressants. Si la maison est détruite ou suspendue en route, il en cherche une autre. Un nouveau-né, lui, habite d'office chez sa mère s'il y a de la place.
+
 ## La fenêtre de la population
-La barre à droite de la frise des saisons compte les habitants vivants et ouvre une fenêtre à trois onglets :
+La barre à droite de la frise des saisons compte les habitants vivants et ouvre une fenêtre à trois onglets (une barre de défilement apparaît quand une liste déborde) :
 - **Villageois** (F2) : la liste de tous les habitants, avec leur métier ; un clic sur un nom le montre.
 - **Métiers** (F3) : le nombre d'habitants par métier, avec des flèches pour en ajouter ou en retirer et un cadenas pour bloquer un métier (voir [Métiers](/wiki/metiers/)).
 - **Statistiques** (F4) : temps de jeu, nombre de morts, répartition par courant de pensée, hommes et femmes, adultes et enfants, et un graphique de l'**évolution de la population** (1 an, 5 ans, 10 ans ou depuis le début).

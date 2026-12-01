@@ -25,14 +25,16 @@ The tutorial is shown at the top left of the screen, one step at a time. The but
 | Step | Goals |
 |---|---|
 | 1 | Start the game at normal speed (Play button). |
-| 2 | Move the camera and zoom. |
+| 2 | Move the camera, zoom and rotate the camera (hold right click). |
 | 3 | Select a villager. |
 | 4 | Send your villagers to cut wood and gather 15 logs. |
 | 5 | Place the building site of a Simple House. |
 | 6 | Prepare the ground, bring the resources, have a carpenter and finish the house. |
-| 7 | Pick berries and build a Small Storage Area. |
-| 8 | Build a Woodcutting Workshop, have a woodcutter and some firewood. |
-| 9 | Open the jobs window. |
+| 7 | Pick berries. |
+| 8 | Build a Small Storage Area. |
+| 9 | Build a Woodcutting Workshop, have a woodcutter and some firewood. |
+| 10 | Lay out and build a dirt road. |
+| 11 | Open the jobs window. |
 
 Fireworks celebrate the end of the tutorial. The cross closes it at any time.
 

@@ -32,7 +32,7 @@ Les bâtiments se posent depuis la **barre de constructions**, au milieu du bord
 | <img class="pv-icon" src="/icons/buildings/WoodcuttingWorkshop.webp" alt="" /> | **Atelier de coupe de bois** | X | <span class="pv-cost">10 <img class="pv-res" src="/icons/items/log.webp" alt="bûches" /></span> | 4 × 4 |
 
 ## Du chantier au bâtiment
-Un bâtiment posé devient un **chantier**, qui passe par trois étapes. Sa fiche affiche l'avancement (« Construction : N % ») et une jauge par matériau à apporter. Le fantôme du bâtiment reste visible pendant tout le chantier.
+Un bâtiment posé devient un **chantier**, qui passe par trois étapes. Sa fiche affiche l'avancement (« Construction : N % ») et une jauge par matériau à apporter. Le fantôme transparent du bâtiment reste visible pendant le défrichage et la livraison, puis disparaît quand la construction commence : on ne voit plus que le bâtiment qui monte.
 
 | Étape | Ce qui se passe | Part de l'avancement |
 |---|---|---|
@@ -41,6 +41,7 @@ Un bâtiment posé devient un **chantier**, qui passe par trois étapes. Sa fich
 | 3. Construction | Les bâtisseurs montent le bâtiment pièce par pièce, en 10 étapes (le champ, lui, sort de terre case par case dès le défrichage). | 50 % |
 
 - Les habitants sans métier se chargent du défrichage et de la livraison ; il faut un **bâtisseur** pour la construction : faites un clic droit sur le chantier avec des habitants sélectionnés.
+- Au survol d'un bouton de construction, l'infobulle détaille le bâtiment : **coût**, **travail** du chantier, **taille**, **métier et places**, rayon de travail, puis sa description.
 - Pendant la pose, la **touche R** tourne le bâtiment ; il commence avec sa porte tournée vers la caméra. Gardez **Maj** enfoncée en relâchant le clic pour enchaîner plusieurs poses.
 - La zone de pose est **verte** là où le bâtiment peut aller ; dès qu'une case est **rouge**, les autres passent en **jaune**. Une **flèche** au sol montre chaque entrée : bleue, ou **verte** quand une route passe devant.
 - Rien ne peut être posé sur une route commandée qui n'est pas encore tracée.
@@ -80,7 +81,7 @@ Les habitants suivent les routes quand le trajet y gagne du temps. Une route qui
 - Loge jusqu'à **5 habitants**. C'est là qu'ils mangent, se réchauffent, se reposent et dorment, et que naissent les bébés.
 - Garde **5 bois de chauffe et 5 nourritures** en tout.
 - **Chauffage** : quand il fait moins de **9 °C** dehors, la maison allume un bois de chauffe, qui brûle **12 heures** et la réchauffe de **10 °C**. La cheminée fume et les fenêtres s'allument la nuit. La température d'allumage se règle dans la fiche, de −30 à 40 °C.
-- Chaque maison a un **nom** (« Maison simple #1 »…), à changer d'un clic sur la plume. Sa fiche liste ses habitants, avec une croix pour en **expulser** un.
+- Chaque maison a un **nom** (« Maison simple #1 »…), à changer d'un clic sur la plume. Sa fiche liste ses habitants, avec une croix pour en **expulser** un et un bouton **« … »** qui ouvre la [fenêtre des maisons](/wiki/habitants/#choisir-la-maison-dun-habitant) pour le faire déménager.
 - En hiver, la neige couvre le chaume par plaques, avec des glaçons au bord du toit.
 
 ## Stockages

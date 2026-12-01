@@ -78,9 +78,9 @@ A bubble above their head shows what is going on, or what they are missing:
 
 ## How a villager decides what to do
 In this order:
-1. **Your order**, unless they are very hungry, very cold or tired.
+1. **Your order**, unless they are very hungry (and can find food), very cold or tired.
 2. If they carry items, they **drop them off** in a storage.
-3. Food below 50 %: they **go and eat**, at home, from a storage, otherwise food left on the ground.
+3. Food below 50 %: they **go and eat**, at home, from a storage, otherwise food left on the ground. With full hands, they first eat the food they carry, then store or drop the rest.
 4. Warmth below 30 %: they **go and warm up** at home or near a campfire, and fetch wood if the house has none left.
 5. Tired: they **rest**; at night, they **go to sleep**.
 6. Fewer than 5 firewood at home: they **go and fetch some**. A nearby campfire not full: they feed it.
@@ -103,12 +103,26 @@ Clicking a villager opens their card, with a live **portrait** of their head, th
 | **Character** | Their gauges (health, energy, food, warmth), with arrows showing whether they rise or fall, and the temperature they feel. |
 | **Inventory** | What they carry, and their **carrying capacity** gauge (see [Mechanics](/en/wiki/mecaniques/#carrying-capacity)). |
 | **Statistics** | The traits rolled at birth: height, build, reserves, recovery, appetite, sensitivity to cold… |
-| **Social** | Their partner, father, mother and children. |
+| **Social** | Their partner, father, mother and children, and the house they are moving into. |
 
 The **quill** after their name lets you change their first and last name. The card closes if they die.
 
+Below the warmth gauge (Character tab), two buttons change the camera:
+- **Follow the villager**: the camera goes with them; it waits at the door when they go inside. Following stops as soon as you move the camera (zooming and rotating do not stop it), or when you close the card.
+- **First person view**: the village seen through their eyes. The card's arrows switch to the next villager's eyes; a movement key, closing the card or the villager entering a house brings back the top view.
+
+## Choosing a villager's house
+Villagers find a house on their own, but you can choose it for them. On a house's card, the **"…"** button next to a resident opens the **Houses window**:
+- every house in the village, sorted by name, with its occupancy and the Current (theirs) or Suspended mention;
+- clicking a house unfolds it: photo, name and situation of each occupant ("Child of …", "In a couple with …", "Single");
+- **Move in** sends them there if there is room left; **Swap** makes them take an occupant's place, and the occupant goes to their house.
+
+A villager who lives with their partner **moves with them** (two free places are then needed), and their place cannot be swapped. Choosing the house a villager was evicted from forgives the eviction.
+
+**Moving in takes a walk**: a villager who is given a house, whether they found it alone or you chose it, walks there with a **house bubble** above their head and only lives there once inside. Their place is kept on the way and they are not counted as Homeless. A move order comes before your other orders, except pressing hunger, cold or tiredness. If the house is destroyed or suspended on the way, they look for another one. A newborn lives in their mother's house straight away if there is room.
+
 ## The population window
-The bar right of the season strip counts the living villagers and opens a window with three tabs:
+The bar right of the season strip counts the living villagers and opens a window with three tabs (a scrollbar shows up when a list overflows):
 - **Villagers** (F2): the list of all villagers, with their job; click a name to show them.
 - **Jobs** (F3): the number of villagers per job, with arrows to add or remove some and a padlock to lock a job (see [Jobs](/en/wiki/metiers/)).
 - **Statistics** (F4): play time, number of deaths, share of each school of thought, men and women, adults and children, and a **population over time** chart (1 year, 5 years, 10 years or all time).

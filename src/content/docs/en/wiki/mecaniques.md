@@ -30,7 +30,9 @@ A **bubble** above their head announces each need: roast chicken for hunger, sno
 
 ### Eating
 - They eat at home, or from a reachable storage, one food after another until their gauge is back to 60 %. Each food gives its calories: **berries 50, mushrooms 40, potatoes 30**, 100 = full gauge.
-- With nothing in the stores, they go and eat **food left on the ground** within 30 tiles. It is the only way a homeless villager can eat.
+- A villager **without a house**, or who cannot reach it, goes to eat at the nearest storage or workshop that has food (never in someone else's house), up to 60 % of their gauge.
+- With nothing in the stores, they go and eat **food left on the ground** within 30 tiles.
+- With full hands, they first eat the food they carry, then store the rest, or drop it on the ground if no storage has room. Below 50 % food, if they can find something to eat, they eat before following your orders.
 
 ### Warming up
 Warmth follows the **temperature** the villager feels:

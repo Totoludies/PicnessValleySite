@@ -30,7 +30,9 @@ Une **bulle** au-dessus de sa tête annonce chaque besoin : poulet rôti pour la
 
 ### Manger
 - Il mange chez lui, ou dans un stockage atteignable, un aliment après l'autre jusqu'à 60 % de sa jauge. Chaque aliment rend ses calories : **baies 50, champignons 40, pommes de terre 30**, 100 = jauge pleine.
-- S'il n'y a rien dans les réserves, il va manger la **nourriture laissée au sol** à 30 cases ou moins. C'est la seule façon de manger pour un habitant sans maison.
+- Un habitant **sans maison**, ou qui ne peut pas l'atteindre, va manger dans le stockage ou l'atelier le plus proche qui a de la nourriture (jamais dans la maison d'un autre), jusqu'à 60 % de sa jauge.
+- S'il n'y a rien dans les réserves, il va manger la **nourriture laissée au sol** à 30 cases ou moins.
+- S'il a les mains pleines, il mange d'abord la nourriture qu'il porte, puis range le reste, ou le pose au sol si aucun stockage n'a de place. Sous 50 % de faim, s'il peut trouver à manger, il mange avant d'obéir à vos ordres.
 
 ### Se réchauffer
 La chaleur suit la **température** que ressent l'habitant :

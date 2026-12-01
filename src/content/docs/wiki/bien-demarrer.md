@@ -25,14 +25,16 @@ Le tutoriel se lit en haut à gauche de l'écran, une étape à la fois. Les bou
 | Étape | Objectifs |
 |---|---|
 | 1 | Lancer le jeu en vitesse normale (bouton Lecture). |
-| 2 | Bouger la caméra et zoomer. |
+| 2 | Bouger la caméra, zoomer et faire tourner la caméra (clic droit maintenu). |
 | 3 | Sélectionner un villageois. |
 | 4 | Envoyer vos villageois couper du bois et récolter 15 bûches. |
 | 5 | Poser le chantier d'une maison simple. |
 | 6 | Préparer le terrain, apporter les ressources, avoir un bâtisseur et finir la maison. |
-| 7 | Ramasser des baies et construire une petite aire de stockage. |
-| 8 | Construire un atelier de coupe de bois, avoir un fendeur et du bois de chauffe. |
-| 9 | Ouvrir la fenêtre des métiers. |
+| 7 | Ramasser des baies. |
+| 8 | Construire une petite aire de stockage. |
+| 9 | Construire un atelier de coupe de bois, avoir un fendeur et du bois de chauffe. |
+| 10 | Tracer et construire une route de terre. |
+| 11 | Ouvrir la fenêtre des métiers. |
 
 Des feux d'artifice saluent la fin du tutoriel. La croix le ferme à tout moment.
 
