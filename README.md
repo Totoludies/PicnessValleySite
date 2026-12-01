@@ -45,6 +45,20 @@ Les boutons « Jouer » du site et du wiki mènent à la page **Jouer** (`/jouer
 
 `vercel.json` envoie les en-têtes demandés par les fichiers compressés de Unity (`.br` et `.gz`). Limites à connaître : GitHub refuse les fichiers de plus de 100 Mo, et une build pèse lourd dans le dépôt ; si elle grossit, l'héberger ailleurs (itch.io…) et mettre son adresse dans `PLAY_URL`.
 
+## Mesure d'audience (GoatCounter)
+
+Le site compte ses visites et les parties lancées avec [GoatCounter](https://www.goatcounter.com), sans cookie ni donnée personnelle (pas de bandeau de consentement). Rien n'est chargé tant que `GOATCOUNTER_CODE` vaut `null` dans `src/site.config.ts`.
+
+1. Créer un compte sur goatcounter.com ; le code choisi donne l'adresse du tableau de bord (`https://CODE.goatcounter.com`).
+2. Mettre ce code dans `GOATCOUNTER_CODE`, puis pousser.
+
+Ce qui est compté :
+- les **visites** de toutes les pages du site et du wiki ;
+- sur la page **Jouer**, un événement par partie lancée : `jouer/plein-ecran` ou `jouer/dans-la-page` ;
+- puis un événement par **palier de temps de jeu** atteint : `jouer/01-min`, `jouer/05-min`, `jouer/15-min`, `jouer/30-min`, `jouer/60-min` (paliers dans `PLAY_TIME_STEPS`). Seul le temps où l'onglet est visible compte ; le titre de l'événement donne la version du jeu.
+
+Dans le tableau de bord, comparer le nombre de parties lancées au nombre de chaque palier montre combien de joueurs restent. GoatCounter ne compte pas les visites depuis `localhost` ; la page du jeu ouverte seule (`/play/index.html`, nouvel onglet) n'envoie pas d'événement de partie.
+
 ## Déploiement sur Vercel
 
 Sur vercel.com : *Add New… > Project*, importer le dépôt GitHub `PicnessValleySite` ; Vercel reconnaît Astro tout seul (build `npm run build`, sortie `dist`). Chaque push sur `main` met le site à jour, chaque branche a son aperçu.

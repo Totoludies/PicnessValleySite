@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import { GOATCOUNTER_CODE } from './src/site.config';
 
 // https://astro.build/config
 export default defineConfig({
@@ -11,6 +12,10 @@ export default defineConfig({
 			title: 'Picness Wiki',
 			description: 'Toutes les infos de Picness Valley : habitants, métiers, bâtiments, ressources et saisons.',
 			favicon: '/favicon.png',
+			// Mesure d'audience du wiki, comme le reste du site (GOATCOUNTER_CODE dans src/site.config.ts).
+			head: GOATCOUNTER_CODE
+				? [{ tag: 'script', attrs: { async: true, 'data-goatcounter': `https://${GOATCOUNTER_CODE}.goatcounter.com/count`, src: 'https://gc.zgo.at/count.js' } }]
+				: [],
 			defaultLocale: 'root',
 			locales: {
 				root: { label: 'Français', lang: 'fr' },

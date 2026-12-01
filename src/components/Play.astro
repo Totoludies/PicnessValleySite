@@ -6,7 +6,7 @@ import { Picture } from 'astro:assets';
 import Site from '../layouts/Site.astro';
 import keyArt from '../assets/key-art.webp';
 import { routes, t, type Lang } from '../i18n';
-import { GAME_VERSION, PLAY_URL } from '../site.config';
+import { GAME_VERSION, GOATCOUNTER_CODE, PLAY_TIME_STEPS, PLAY_URL } from '../site.config';
 
 interface Props {
 	lang: Lang;
@@ -22,7 +22,7 @@ const r = routes[lang];
 		<div class="wrap">
 			{PLAY_URL ? (
 				<>
-					<div class="play__stage" data-state="ready">
+					<div class="play__stage" data-state="ready" data-track={GOATCOUNTER_CODE ? "on" : undefined} data-steps={PLAY_TIME_STEPS.join(",")} data-version={GAME_VERSION}>
 						<iframe class="play__game" src={PLAY_URL} title="Picness Valley" allow="fullscreen; autoplay; gamepad" allowfullscreen loading="eager" tabindex="-1" />
 
 						<div class="play__cover">
@@ -99,12 +99,42 @@ const r = routes[lang];
 				unmute();
 		});
 		const start = (fullscreen: boolean) => {
+			if (stage.dataset.state !== 'playing')
+				startTracking(fullscreen);
 			stage.dataset.state = 'playing';
 			unmute();
 			if (fullscreen && stage.requestFullscreen && !document.fullscreenElement)
 				stage.requestFullscreen({ navigationUI: 'hide' }).catch(() => {}).finally(focusGame);
 			else
 				focusGame();
+		};
+		// Audience (GoatCounter, no cookie): one event per game started, then one per time step reached.
+		// Only the time with the tab visible counts, so a game left in a background tab does not run up the time.
+		const track = (path: string, title: string, tries = 20) => {
+			if (stage.dataset.track !== 'on')
+				return;
+			const gc = (window as any).goatcounter;
+			if (gc?.count)
+				gc.count({ path, title, event: true });
+			else if (tries > 0)
+				setTimeout(() => track(path, title, tries - 1), 500);//the counter script loads asynchronously
+		};
+		const startTracking = (fullscreen: boolean) => {
+			const version = stage.dataset.version ?? '';
+			track(fullscreen ? 'jouer/plein-ecran' : 'jouer/dans-la-page', `Partie lancée (${fullscreen ? 'plein écran' : 'dans la page'}, ${document.documentElement.lang}, ${version})`);
+			const steps = (stage.dataset.steps ?? '').split(',').map(Number).filter((m) => m > 0).sort((a, b) => a - b);
+			let seconds = 0;
+			const timer = setInterval(() => {
+				if (document.visibilityState !== 'visible')
+					return;
+				seconds++;
+				while (steps.length && seconds >= steps[0] * 60) {
+					const minutes = steps.shift()!;
+					track(`jouer/${String(minutes).padStart(2, '0')}-min`, `Partie : ${minutes} min de jeu (${version})`);
+				}
+				if (!steps.length)
+					clearInterval(timer);
+			}, 1000);
 		};
 		stage.querySelectorAll('[data-fullscreen]').forEach((b) => b.addEventListener('click', () => start(true)));
 		stage.querySelector('[data-inline]')?.addEventListener('click', () => start(false));

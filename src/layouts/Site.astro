@@ -4,7 +4,7 @@ import '@fontsource-variable/nunito';
 import '../styles/tokens.css';
 import '../styles/site.css';
 import { routes, t, type Lang } from '../i18n';
-import { PLAY_URL } from '../site.config';
+import { GOATCOUNTER_CODE, PLAY_URL } from '../site.config';
 
 interface Props {
 	lang: Lang;
@@ -41,6 +41,7 @@ const ogImage = image ? new URL(image, Astro.site ?? Astro.url).href : undefined
 		{ogImage && <meta property="og:image" content={ogImage} />}
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="theme-color" content="#4a3324" />
+		{GOATCOUNTER_CODE && <script is:inline async data-goatcounter={`https://${GOATCOUNTER_CODE}.goatcounter.com/count`} src="https://gc.zgo.at/count.js" />}
 	</head>
 	<body>
 		<header class="topbar">
