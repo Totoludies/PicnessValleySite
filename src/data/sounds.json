@@ -120,6 +120,24 @@
 				"seconds": 5
 			}
 		],
+		"FirewoodFall": [
+			{
+				"file": "/sounds/recorded/FirewoodFall1.mp3",
+				"seconds": 0.6
+			},
+			{
+				"file": "/sounds/recorded/FirewoodFall2.mp3",
+				"seconds": 0.6
+			},
+			{
+				"file": "/sounds/recorded/FirewoodFall3.mp3",
+				"seconds": 0.6
+			},
+			{
+				"file": "/sounds/recorded/FirewoodFall4.mp3",
+				"seconds": 0.4
+			}
+		],
 		"Kiss": [
 			{
 				"file": "/sounds/recorded/Kiss1.mp3",
@@ -167,6 +185,28 @@
 		"River": [
 			{
 				"file": "/sounds/recorded/River1.mp3"
+			}
+		],
+		"Split": [
+			{
+				"file": "/sounds/recorded/Split1.mp3",
+				"seconds": 0.5
+			},
+			{
+				"file": "/sounds/recorded/Split2.mp3",
+				"seconds": 0.5
+			},
+			{
+				"file": "/sounds/recorded/Split3.mp3",
+				"seconds": 0.5
+			},
+			{
+				"file": "/sounds/recorded/Split4.mp3",
+				"seconds": 0.5
+			},
+			{
+				"file": "/sounds/recorded/Split5.mp3",
+				"seconds": 0.5
 			}
 		],
 		"Thunder": [

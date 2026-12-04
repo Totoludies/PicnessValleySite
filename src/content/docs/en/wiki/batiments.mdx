@@ -42,7 +42,7 @@ A placed building becomes a **building site**, which goes through three stages. 
 
 - Jobless villagers handle clearing and delivery; construction needs a **carpenter**: right-click the site with villagers selected.
 - Hovering a build button shows a tooltip that details the building: **cost**, building site **work**, **size**, **job and places**, work radius, then its description.
-- While placing, the **R key** turns the building; it starts with its door facing the camera. Hold **Shift** when releasing the click to place several in a row.
+- While placing, the **R key** turns the building; it starts with its door facing the camera. Each placement puts down **a single building**, where you release the click. Hold **Shift** when releasing the click to place several in a row.
 - The placement area is **green** where the building can go; as soon as one tile is **red**, the others turn **yellow**. An **arrow** on the ground marks each entrance: blue, or **green** when a road runs in front.
 - Nothing can be placed on an ordered road that has not been laid yet.
 - A building site's card has a **"Cancel construction"** button: the site disappears at once. Same button for an ordered road, which cancels the whole connected stretch.
@@ -170,14 +170,17 @@ Villagers follow roads when it saves them time. A road reaching the front of a d
 
 **Ranger's Cabin** · <span class="pv-cost">20 <img class="pv-res" src="/icons/items/log.webp" alt="logs" /></span> · 4 × 4 tiles
 
-- **3 rangers** assigned at most; its work circle has a **30-tile** radius. Its card counts the trees in the circle.
-- Its rangers pick up, cut and **replant** only inside the circle, at a pace that depends on the number of trees:
+- **3 rangers** assigned at most. Its card counts the trees in the circle.
+- A **"Target trees"** slider on its card, from **50 to 150** (150 by default), sets the size of the forest: the work circle grows or shrinks with it to keep the same density (**30-tile** radius at 150 trees, about 24 at 100, 17 at 50).
+- Its rangers pick up, cut and **replant** only inside the circle, at a pace that depends on the number of trees compared with the target:
 
-| Trees in the circle | Plantings before the next cut |
+| Trees in the circle (target 150) | Plantings before the next cut |
 |---|---|
-| Fewer than 80 | 2 |
-| 80 to 199 | 1 |
-| 200 or more | none: they cut freely |
+| Fewer than 80 (just over half the target) | 2 |
+| 80 to 149 | 1 |
+| 150 or more (the target) | none: they cut freely |
+
+- Each planting goes where there is **the most room** between trees: the forest stays well spaced, and an empty circle fills up from the middle.
 
 ## Crafting
 
@@ -186,6 +189,7 @@ Villagers follow roads when it saves them time. A road reaching the front of a d
 **Woodcutting Workshop** · <span class="pv-cost">10 <img class="pv-res" src="/icons/items/log.webp" alt="logs" /></span> · 4 × 4 tiles
 
 - A **woodcutter** at the chopping block turns **1 log into 2 firewood**.
-- Two separate stocks: **20 logs** and **40 firewood**, visible under the lean-to.
+- They come in through the door, take the **axe from its rack**, opposite the block, then get going: they lean the axe against the block, take a log from the stock, lay it on the block, split it with **a single blow**, pick up the two pieces of firewood that fell and put them away. When the work is over, they put the axe back on the rack.
+- Two separate stocks: **20 logs** and **40 firewood**, under the lean-to, **one piece per unit**: you can watch the stock fill up and empty log by log.
 - Its card sets the village's **global firewood limit** (40 by default, no maximum). It also counts the wood in houses and other storage, and stops splitting once reached.
-- The axe stuck in the block disappears while the woodcutter works there.
+- When there is no log left to split, the woodcutter takes firewood to half-empty houses (see [Jobs](/en/wiki/metiers/)).

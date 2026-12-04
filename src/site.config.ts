@@ -9,7 +9,7 @@
 export const PLAY_URL: string | null = '/play/index.html';
 
 /** Version actuelle du jeu (Version.json du jeu : Jeu.Alpha.Sous-version, +1 par ADR depuis 0.1.000). */
-export const GAME_VERSION = '0.1.020';
+export const GAME_VERSION = '0.1.033';
 
 /**
  * Mesure d'audience GoatCounter (sans cookie) : visites des pages, clics sur « Jouer » et paliers de temps de jeu.

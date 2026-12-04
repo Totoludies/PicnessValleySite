@@ -10,7 +10,7 @@ import Model3D from '../../../components/Model3D.astro';
 
 Chaque habitant a un nom, une taille et un caractère qui lui sont propres. Il vit sa vie tout seul : vous lui donnez un métier ou un ordre, il s'occupe du reste. Sa tenue dépend de son [courant de pensée](/wiki/factions/), tiré au hasard à sa naissance.
 
-Un habitant sur deux est une femme : elle porte la même tenue, avec une poitrine. Chacun a aussi sa coiffure (cheveux courts, rasés, mi-longs ou queue de cheval pour un homme ; cheveux longs, tresses, carré ou chignon pour une femme), sa couleur de cheveux (noirs, bruns, blonds ou bleus) et d'yeux (noirs, marron, bleus ou verts), tirées au hasard quel que soit son courant. Choisissez le courant, le sexe, la coiffure et les couleurs dans le lecteur.
+Un habitant sur deux est une femme : elle porte la même tenue, avec une poitrine. Chacun a aussi sa coiffure (cheveux courts, courts avec raie sur le côté, mi-longs ou queue de cheval pour un homme ; cheveux longs à frange, tresses, carré ou chignon pour une femme), sa couleur de cheveux (noirs, bruns, blonds ou bleus) et d'yeux (noirs, marron, bleus ou verts), tirées au hasard quel que soit son courant. Choisissez le courant, le sexe, la coiffure et les couleurs dans le lecteur.
 
 Les **4 habitants du départ**, deux femmes et deux hommes, ont entre 18 et 30 ans. Un bébé naît au quart de la taille d'un adulte et grandit jusqu'à **1 an**, en trottinant à petits pas pressés. Un enfant ne travaille pas : sa fiche affiche « Enfant » à la place du métier. Le curseur d'âge du lecteur le montre à tout âge.
 
@@ -20,14 +20,14 @@ Les **4 habitants du départ**, deux femmes et deux hommes, ont entre 18 et 30 a
 		{ src: 'villager-blue', label: 'Déistes', icon: '/icons/factions/deists.webp' },
 		{ src: 'villager-yellow', label: 'Libéraux', icon: '/icons/factions/liberals.webp' },
 		{ src: 'villager-green', label: 'Bayésiens', icon: '/icons/factions/bayesians.webp' },
-		{ src: 'villager-red', label: 'Visionnaires', icon: '/icons/factions/visionaries.webp' },
+		{ src: 'villager-red', label: 'Révoltés', icon: '/icons/factions/rebels.webp' },
 	]}
 	toggles={[
 		{ suffix: '', label: 'Homme', icon: '/icons/sex/male.webp' },
 		{ suffix: '-female', label: 'Femme', icon: '/icons/sex/female.webp' },
 	]}
 	hairstyles={{
-		'': ['Courts', 'Rasés', 'Mi-longs', 'Queue de cheval'],
+		'': ['Courts', 'Raie sur le côté', 'Mi-longs', 'Queue de cheval'],
 		'-female': ['Longs', 'Tresses', 'Carré', 'Chignon'],
 	}}
 	colors

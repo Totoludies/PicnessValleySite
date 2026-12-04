@@ -42,7 +42,7 @@ Un bâtiment posé devient un **chantier**, qui passe par trois étapes. Sa fich
 
 - Les habitants sans métier se chargent du défrichage et de la livraison ; il faut un **bâtisseur** pour la construction : faites un clic droit sur le chantier avec des habitants sélectionnés.
 - Au survol d'un bouton de construction, l'infobulle détaille le bâtiment : **coût**, **travail** du chantier, **taille**, **métier et places**, rayon de travail, puis sa description.
-- Pendant la pose, la **touche R** tourne le bâtiment ; il commence avec sa porte tournée vers la caméra. Gardez **Maj** enfoncée en relâchant le clic pour enchaîner plusieurs poses.
+- Pendant la pose, la **touche R** tourne le bâtiment ; il commence avec sa porte tournée vers la caméra. Chaque pose place **un seul bâtiment**, là où vous relâchez le clic. Gardez **Maj** enfoncée en relâchant le clic pour enchaîner plusieurs poses.
 - La zone de pose est **verte** là où le bâtiment peut aller ; dès qu'une case est **rouge**, les autres passent en **jaune**. Une **flèche** au sol montre chaque entrée : bleue, ou **verte** quand une route passe devant.
 - Rien ne peut être posé sur une route commandée qui n'est pas encore tracée.
 - La fiche d'un chantier a un bouton **« Annuler la construction »** : le chantier disparaît aussitôt. Même bouton pour une route commandée, qui annule toute la portion reliée.
@@ -170,14 +170,17 @@ Les habitants suivent les routes quand le trajet y gagne du temps. Une route qui
 
 **Cabane du garde forestier** · <span class="pv-cost">20 <img class="pv-res" src="/icons/items/log.webp" alt="bûches" /></span> · 4 × 4 cases
 
-- **3 gardes forestiers** attachés au plus ; son cercle de travail fait **30 cases** de rayon. Sa fiche compte les arbres du cercle.
-- Ses gardes ramassent, coupent et **replantent** seulement dans le cercle, à un rythme qui dépend du nombre d'arbres :
+- **3 gardes forestiers** attachés au plus. Sa fiche compte les arbres du cercle.
+- Une jauge **« Arbres visés »** de sa fiche, de **50 à 150** (150 par défaut), règle la taille de la forêt : le cercle de travail grandit ou rétrécit avec elle pour garder la même densité (**30 cases** de rayon à 150 arbres, environ 24 à 100, 17 à 50).
+- Ses gardes ramassent, coupent et **replantent** seulement dans le cercle, à un rythme qui dépend du nombre d'arbres par rapport aux arbres visés :
 
-| Arbres dans le cercle | Plantations avant la coupe suivante |
+| Arbres dans le cercle (150 visés) | Plantations avant la coupe suivante |
 |---|---|
-| Moins de 80 | 2 |
-| De 80 à 199 | 1 |
-| 200 et plus | aucune : ils coupent librement |
+| Moins de 80 (un peu plus de la moitié des arbres visés) | 2 |
+| De 80 à 149 | 1 |
+| 150 et plus (les arbres visés) | aucune : ils coupent librement |
+
+- Chaque plantation va là où il y a **le plus de place** entre les arbres : la forêt reste espacée, et un cercle vide se remplit depuis le milieu.
 
 ## Artisanat
 
@@ -186,6 +189,7 @@ Les habitants suivent les routes quand le trajet y gagne du temps. Une route qui
 **Atelier de coupe de bois** · <span class="pv-cost">10 <img class="pv-res" src="/icons/items/log.webp" alt="bûches" /></span> · 4 × 4 cases
 
 - Un **fendeur** au billot transforme **1 bûche en 2 bois de chauffe**.
-- Deux stocks séparés : **20 bûches** et **40 bois de chauffe**, visibles sous l'appentis.
+- Il entre par la porte, prend la **hache sur son râtelier**, en face du billot, puis enchaîne : il appuie la hache contre le billot, prend une bûche au stock, la pose sur le billot, la fend d'**un seul coup**, ramasse les deux bois de chauffe tombés et les range. À la fin du travail, il repose la hache sur le râtelier.
+- Deux stocks séparés : **20 bûches** et **40 bois de chauffe**, sous l'appentis, **une pièce par unité** : on voit le stock se remplir et se vider bûche par bûche.
 - Sa fiche règle la **limite globale de bois de chauffe** du village (40 par défaut, sans maximum). Elle compte aussi le bois des maisons et des autres stockages, et arrête la coupe une fois atteinte.
-- La hache plantée dans le billot disparaît quand le fendeur y travaille.
+- Quand il n'a plus de bûche à fendre, le fendeur porte du bois de chauffe aux maisons à moitié vides (voir [Métiers](/wiki/metiers/)).

@@ -15,12 +15,21 @@ A villager with no job only does everyone's tasks: picking up, carrying, buildin
 | <img class="pv-icon" src="/icons/jobs/marketgardener.webp" alt="" /> | **Market Gardener** | Job of the villagers of a Market Gardener's Hut: picks inside its circle first, then further away, and **plants** the bushes placed around the hut. |
 | <img class="pv-icon" src="/icons/jobs/miner.webp" alt="" /> | **Miner** | Breaks rocks into stone. |
 | <img class="pv-icon" src="/icons/jobs/builder.webp" alt="" /> | **Carpenter** | Builds buildings, roads and bridges, and **demolishes** what you order destroyed. |
-| <img class="pv-icon" src="/icons/jobs/woodcutter.webp" alt="" /> | **Woodcutter** | Splits logs into firewood in the Woodcutting Workshop. Does not cut trees. |
-| <img class="pv-icon" src="/icons/jobs/farmer.webp" alt="" /> | **Farmer** | Ploughs and harvests the potato fields. |
+| <img class="pv-icon" src="/icons/jobs/woodcutter.webp" alt="" /> | **Woodcutter** | Splits logs into firewood in the Woodcutting Workshop, then takes firewood to half-empty houses. Does not cut trees. |
+| <img class="pv-icon" src="/icons/jobs/farmer.webp" alt="" /> | **Farmer** | Ploughs and harvests the potato fields, then puts away the potatoes left on the ground. |
 | <img class="pv-icon" src="/icons/jobs/carrier.webp" alt="" /> | **Carrier** | First puts away items left on the ground, then supplies building sites and workshops, then fills half-empty houses with firewood and food. No building needed: right-click an item on the ground. |
 | <img class="pv-icon" src="/icons/jobs/peddler.webp" alt="" /> | **Logistician** | The same work, for the villagers of the Logistics Center, with their **wheelbarrow**: they fetch it in the morning and bring it back in the evening; while pushing it, they walk **50 % faster** and carry **6 kg** instead of 2 kg. |
 
 Villagers under 1 year old are a <img class="pv-res" src="/icons/jobs/child.webp" alt="" /> **Child**: they do not work.
+
+## The job comes first
+An adult with a job (except carriers and logisticians) works in this order:
+
+1. the **tasks of their job**;
+2. the **chores of their job**: farmers pick up potatoes from the ground, woodcutters take firewood to half-empty houses;
+3. the rest: feeding campfires, then everyone's tasks (picking up, carrying, building).
+
+Their needs always come first, as does firewood for their own house when it runs low.
 
 ## Assigning villagers to a building
 Right-clicking some buildings **assigns** the selected villagers to them:
@@ -33,7 +42,7 @@ Right-clicking some buildings **assigns** the selected villagers to them:
 | Logistics Center | 2 (one per wheelbarrow) | Logistician |
 | *(none: right-click an item on the ground)* | no limit | Carrier |
 
-A Ranger's Cabin with no ranger assigned neither cuts nor plants. Its rangers replant according to the number of trees in the circle: 2 plantings after each cut below 80 trees, 1 from 80 to 199, none from 200. An order to cut or pick does not take a ranger or a market gardener away from their hut.
+A Ranger's Cabin with no ranger assigned neither cuts nor plants. Its rangers replant according to the number of trees in the circle and the cabin's "Target trees" slider (50 to 150): they stop planting once the target is reached (see [Buildings](/en/wiki/batiments/)). An order to cut or pick does not take a ranger or a market gardener away from their hut.
 
 :::tip[Carrier or logistician?]
 The **carrier** tidies the village without building anything, but a villager told to pick up an item loses their former job. The **logistician** needs a Logistics Center, but walks faster and carries more: the right choice when building sites and houses are far from the stores.

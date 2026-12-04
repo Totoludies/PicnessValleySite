@@ -40,13 +40,13 @@ const strings = {
 			{ key: 'deists', name: 'Les déistes', text: 'Ils vouent un culte à Zebor et sont toujours prêts à se sacrifier pour lui.' },
 			{ key: 'liberals', name: 'Les libéraux', text: "Ils veulent développer l'économie et s'enrichir. Selon eux, tout est monnayable dans ce monde, même la vie." },
 			{ key: 'bayesians', name: 'Les bayésiens', text: "Rationnels, ils cherchent à s'élever par la science et le doute. Selon eux, chaque vérité est le résultat d'un calcul de probabilité bien posé." },
-			{ key: 'visionaries', name: 'Les visionnaires', text: "Ils ne supportent pas l'argument du « réel » qui s'imposerait à eux. Ils ont soif de justice et veulent améliorer leur condition : pour eux, si le monde est injuste, il faut le changer." },
+			{ key: 'rebels', name: 'Les révoltés', text: "Ils ne supportent pas l'argument du « réel » qui s'imposerait à eux. Ils ont soif de justice et veulent améliorer leur condition : pour eux, si le monde est injuste, il faut le changer." },
 		],
 		mechanicsOutro: [
 			"Chaque communauté a ses avantages et ses inconvénients. Des synergies existent entre les bâtiments et plusieurs stratégies sont possibles : se spécialiser dans une faction ou favoriser des associations de communautés.",
 			"Et si un revirement opportun vous permettait de vous libérer définitivement du coût du sang ?",
 		],
-		mechanicsWarning: 'Mais trop de visionnaires vous condamnera à coup sûr.',
+		mechanicsWarning: 'Mais trop de révoltés vous condamnera à coup sûr.',
 		illustrationAlt:
 			"La vallée de Picness : quatre villageois devant leur village de chaumières, entre champs, moulin et forêts, au pied de hautes montagnes survolées par un dragon vert.",
 		resourcesTitle: 'Ressources et survie',
@@ -186,13 +186,13 @@ const strings = {
 			{ key: 'deists', name: 'The Deists', text: 'They worship Zebor and are always ready to sacrifice themselves for him.' },
 			{ key: 'liberals', name: 'The Liberals', text: 'They want to grow the economy and get rich. To them, everything in this world has a price, even life.' },
 			{ key: 'bayesians', name: 'The Bayesians', text: 'Rational minds, they seek to rise through science and doubt. To them, every truth is the outcome of a well-posed probability calculation.' },
-			{ key: 'visionaries', name: 'The Visionaries', text: 'They cannot stand being told that "reality" leaves them no choice. They thirst for justice and want to better their lot: if the world is unfair, it must be changed.' },
+			{ key: 'rebels', name: 'The Rebels', text: 'They cannot stand being told that "reality" leaves them no choice. They thirst for justice and want to better their lot: if the world is unfair, it must be changed.' },
 		],
 		mechanicsOutro: [
 			'Each community has its strengths and weaknesses. Buildings have synergies with each other and several strategies are possible: specialise in one faction or combine communities.',
 			'Unless a timely change of course could free you from the blood price for good?',
 		],
-		mechanicsWarning: 'But too many Visionaries will doom you for sure.',
+		mechanicsWarning: 'But too many Rebels will doom you for sure.',
 		illustrationAlt:
 			'The valley of Picness: four villagers in front of their thatched village, among fields, a windmill and forests, below high mountains with a green dragon flying overhead.',
 		resourcesTitle: 'Resources and survival',

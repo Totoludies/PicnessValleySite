@@ -10,7 +10,7 @@ import Model3D from '../../../../components/Model3D.astro';
 
 Each villager has their own name, height and character. They live their life on their own: you give them a job or an order, they take care of the rest. Their outfit depends on their [school of thought](/en/wiki/factions/), picked at random at birth.
 
-One villager in two is a woman: she wears the same outfit, with a bust. Each villager also has their own hairstyle (short, cropped, shoulder-length or ponytail for a man; long, braids, bob or bun for a woman), hair colour (black, brown, blond or blue) and eye colour (black, brown, blue or green), picked at random whatever their school. Pick the school, the sex, the hairstyle and the colours in the viewer.
+One villager in two is a woman: she wears the same outfit, with a bust. Each villager also has their own hairstyle (short, short with a side parting, shoulder-length or ponytail for a man; long with a fringe, braids, bob or bun for a woman), hair colour (black, brown, blond or blue) and eye colour (black, brown, blue or green), picked at random whatever their school. Pick the school, the sex, the hairstyle and the colours in the viewer.
 
 The **4 starting villagers**, two women and two men, are 18 to 30 years old. A baby is born at a quarter of an adult's height and grows until **1 year old**, trotting along with quick little steps. A child does not work: their card shows "Child" instead of a job. The viewer's age slider shows them at any age.
 
@@ -20,14 +20,14 @@ The **4 starting villagers**, two women and two men, are 18 to 30 years old. A b
 		{ src: 'villager-blue', label: 'Deists', icon: '/icons/factions/deists.webp' },
 		{ src: 'villager-yellow', label: 'Liberals', icon: '/icons/factions/liberals.webp' },
 		{ src: 'villager-green', label: 'Bayesians', icon: '/icons/factions/bayesians.webp' },
-		{ src: 'villager-red', label: 'Visionaries', icon: '/icons/factions/visionaries.webp' },
+		{ src: 'villager-red', label: 'Rebels', icon: '/icons/factions/rebels.webp' },
 	]}
 	toggles={[
 		{ suffix: '', label: 'Man', icon: '/icons/sex/male.webp' },
 		{ suffix: '-female', label: 'Woman', icon: '/icons/sex/female.webp' },
 	]}
 	hairstyles={{
-		'': ['Short', 'Cropped', 'Shoulder-length', 'Ponytail'],
+		'': ['Short', 'Side parting', 'Shoulder-length', 'Ponytail'],
 		'-female': ['Long', 'Braids', 'Bob', 'Bun'],
 	}}
 	colors
