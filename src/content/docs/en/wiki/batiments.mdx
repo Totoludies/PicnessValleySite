@@ -15,8 +15,8 @@ Buildings are placed from the **building bar**, in the middle of the left edge o
 |---|---|---|---|---|
 | <img class="pv-icon" src="/icons/buildings/DirtRoad.webp" alt="" /> | **Dirt Road** | T | Free | 1 tile |
 | <img class="pv-icon" src="/icons/buildings/PavedRoad.webp" alt="" /> | **Paved Road** | P | <span class="pv-cost">1 <img class="pv-res" src="/icons/items/stone.webp" alt="stone" /></span> per tile | 1 tile |
-| <img class="pv-icon" src="/icons/buildings/Bridge.webp" alt="" /> | **Bridge** | O | <span class="pv-cost">5 <img class="pv-res" src="/icons/items/log.webp" alt="logs" /></span> per tile | up to 10 water tiles |
-| <img class="pv-icon" src="/icons/buildings/StoneBridge.webp" alt="" /> | **Stone bridge** | I | <span class="pv-cost">5 <img class="pv-res" src="/icons/items/stone.webp" alt="stones" /></span> per tile | up to 10 water tiles |
+| <img class="pv-icon" src="/icons/buildings/Bridge.webp" alt="" /> | **Bridge** | O | <span class="pv-cost">2 <img class="pv-res" src="/icons/items/log.webp" alt="logs" /></span> per tile | up to 10 water tiles |
+| <img class="pv-icon" src="/icons/buildings/StoneBridge.webp" alt="" /> | **Stone bridge** | I | <span class="pv-cost">2 <img class="pv-res" src="/icons/items/stone.webp" alt="stones" /></span> per tile | up to 10 water tiles |
 | <img class="pv-icon" src="/icons/buildings/SimpleHouse.webp" alt="" /> | **Simple House** | H | <span class="pv-cost">15 <img class="pv-res" src="/icons/items/log.webp" alt="logs" /></span> | 5 × 5 |
 | <img class="pv-icon" src="/icons/buildings/SmallStorageArea.webp" alt="" /> | **Small Storage Area** | K | <span class="pv-cost">5 <img class="pv-res" src="/icons/items/log.webp" alt="logs" /></span> | 3 × 3 |
 | <img class="pv-icon" src="/icons/buildings/BarnBuilding.webp" alt="" /> | **Small Cellar** | C | <span class="pv-cost">10 <img class="pv-res" src="/icons/items/log.webp" alt="logs" /></span> <span class="pv-cost">5 <img class="pv-res" src="/icons/items/stone.webp" alt="stones" /></span> | 3 × 6 |
@@ -26,6 +26,7 @@ Buildings are placed from the **building bar**, in the middle of the left edge o
 | <img class="pv-icon" src="/icons/buildings/ZeborStatue.webp" alt="" /> | **Zebor Statue** | U | <span class="pv-cost">5 <img class="pv-res" src="/icons/items/stone.webp" alt="stones" /></span> | 2 × 2 |
 | <img class="pv-icon" src="/icons/buildings/Campfire.webp" alt="" /> | **Campfire** | V | <span class="pv-cost">5 <img class="pv-res" src="/icons/items/stone.webp" alt="stones" /></span> | 2 × 2 |
 | <img class="pv-icon" src="/icons/buildings/LampPost.webp" alt="" /> | **Lamp Post** | Y | <span class="pv-cost">1 <img class="pv-res" src="/icons/items/stone.webp" alt="stone" /></span> <span class="pv-cost">3 <img class="pv-res" src="/icons/items/log.webp" alt="logs" /></span> | 1 × 1 |
+| <img class="pv-icon" src="/icons/buildings/SacrificeSquare.webp" alt="" /> | **Sacrifice Square** | none | <span class="pv-cost">10 <img class="pv-res" src="/icons/items/stone.webp" alt="stones" /></span> | 12 × 12 |
 | <img class="pv-icon" src="/icons/buildings/PotatoField.webp" alt="" /> | **Potato Field** | J | Free | from 2 × 2 to 10 × 10 |
 | <img class="pv-icon" src="/icons/buildings/BerryHut.webp" alt="" /> | **Market Gardener's Hut** | B | <span class="pv-cost">10 <img class="pv-res" src="/icons/items/log.webp" alt="logs" /></span> <span class="pv-cost">5 <img class="pv-res" src="/icons/items/stone.webp" alt="stones" /></span> | 4 × 4 |
 | <img class="pv-icon" src="/icons/buildings/RangerCabin.webp" alt="" /> | **Ranger's Cabin** | G | <span class="pv-cost">20 <img class="pv-res" src="/icons/items/log.webp" alt="logs" /></span> | 4 × 4 |
@@ -46,7 +47,7 @@ A placed building becomes a **building site**, which goes through three stages. 
 - The placement area is **green** where the building can go; as soon as one tile is **red**, the others turn **yellow**. An **arrow** on the ground marks each entrance: blue, or **green** when a road runs in front.
 - Nothing can be placed on an ordered road that has not been laid yet.
 - A building site's card has a **"Cancel construction"** button: the site disappears at once. Same button for an ordered road, which cancels the whole connected stretch.
-- Each building can be **suspended** (its tasks stop, its residents lose their home) or **destroyed** from its card, or over an area with the **Destroy button** at the bottom left of the screen. A **carpenter** comes to demolish it. **Nothing is refunded**: neither materials nor contents.
+- Each building can be **suspended** (its tasks stop, its residents lose their home) or **destroyed** from its card, or over an area with the **Destroy button** at the bottom left of the screen. **Carpenters** come to demolish it, in half the time it takes to build: it comes down **piece by piece** and leaves **half of its materials** on the ground, rounded up. Its contents are lost. Fields, building sites, roads and bridges vanish at once and give nothing back.
 
 When a site is finished, a "Construction finished" message shows the building's icon; clicking it takes the camera there.
 
@@ -55,12 +56,14 @@ When a site is finished, a "Construction finished" message shows the building's 
 |---|---|---|---|
 | <img class="pv-icon" src="/icons/buildings/DirtRoad.webp" alt="" /> | **Dirt Road** | Free | Villagers walk **10 % faster** on it. |
 | <img class="pv-icon" src="/icons/buildings/PavedRoad.webp" alt="" /> | **Paved Road** | 1 stone per tile | Villagers walk **20 % faster** on it. |
-| <img class="pv-icon" src="/icons/buildings/Bridge.webp" alt="" /> | **Bridge** | 5 logs per tile | Crosses a river or lake; 10 % faster walking. |
-| <img class="pv-icon" src="/icons/buildings/StoneBridge.webp" alt="" /> | **Stone bridge** | 5 stones per tile | Crosses a river or lake; 20 % faster walking. |
+| <img class="pv-icon" src="/icons/buildings/Bridge.webp" alt="" /> | **Bridge** | 2 logs per tile | Crosses a river or lake; 10 % faster walking. |
+| <img class="pv-icon" src="/icons/buildings/StoneBridge.webp" alt="" /> | **Stone bridge** | 2 stones per tile | Crosses a river or lake; 20 % faster walking. |
 
 Villagers follow roads when it saves them time. A road reaching the front of a door extends up to it. Each road tile is destroyed from its own card.
 
-**Bridges** are drawn from one bank to the other by dragging the mouse, in **8 directions**, over **10 water tiles** at most. Each bridge has two entrances, one at each end, and roads widen out to meet it. Right-clicking a bridge or road under construction sends the selected villagers there as carpenters. A bridge's materials are laid in a pile on the bank, then the bridge grows log by log; a carpenter whose storage is much closer to the other bank builds from there, and the bridge meets in the middle.
+**Bridges** are drawn from one bank to the other by dragging the mouse, in **8 directions**, over **10 water tiles** at most. Each bridge has two entrances, one at each end, and roads widen out to meet it. Right-clicking a bridge or road under construction sends the selected villagers there as carpenters. A bridge's materials, which logisticians can bring, are laid in a pile on the bank, then the bridge grows log by log; a carpenter whose storage is much closer to the other bank builds from there, and the bridge meets in the middle.
+
+The **bench**, the **flower box** and the **lamp post** are also in the game's Roads menu; they are described further down.
 
 ## Housing
 
@@ -107,7 +110,7 @@ Villagers follow roads when it saves them time. A road reaching the front of a d
 **Logistics Center** · <span class="pv-cost">5 <img class="pv-res" src="/icons/items/log.webp" alt="logs" /></span> <span class="pv-cost">5 <img class="pv-res" src="/icons/items/stone.webp" alt="stones" /></span> · 5 × 5 tiles
 
 - **Stores nothing**: it is the home of the **logisticians**, **two at most**, one per wheelbarrow. Right-clicking it assigns the selected villagers there; its panel lists them.
-- Logisticians put away items left on the ground, supply building sites and workshops, then fill half-empty houses with firewood and food. They do the [carriers'](/en/wiki/metiers/) work, but with a **wheelbarrow**, fetched in the morning and brought back in the evening: they walk **50 % faster** and carry **6 kg** instead of 2 kg.
+- Logisticians supply **building sites first**, bridges and paved roads included, then put away items left on the ground and supply workshops, then fill half-empty houses with firewood and food. They do the [carriers'](/en/wiki/metiers/) work, but with a **wheelbarrow**, fetched in the morning and brought back in the evening: they walk **50 % faster** and carry **6 kg** instead of 2 kg.
 - A paved square with an entrance in the middle of each side and a signpost.
 
 <Model3D title="Bench" src="bench" />
@@ -148,12 +151,19 @@ Villagers follow roads when it saves them time. A road reaching the front of a d
 
 - A tall log post with a lantern that **sways in the wind** and **lights up at night**, lighting the ground around it.
 
+<Model3D title="Sacrifice Square" src="sacrifice-square" caption="A dragon mosaic on the ground, surrounded by stone dragons." />
+
+**Sacrifice Square** · <span class="pv-cost">10 <img class="pv-res" src="/icons/items/stone.webp" alt="stones" /></span> · 12 × 12 tiles
+
+- **Decorative.** A great paved square guarded by stone dragons. Its **two lanterns** light up at night.
+- It has no key: pick it from the construction bar.
+
 ## Food
 
 **Potato Field** · free · from 2 × 2 to 10 × 10 tiles
 
 - Drawn as a rectangle, at the size you want.
-- **Farmers** plough each tile; the potatoes then grow on their own in **6 days**, in any season, and each harvested tile gives **2 potatoes** and can be ploughed again.
+- **Farmers** plough each tile; the potatoes then grow on their own in **6 days**, in any season, and each harvested tile gives **1 potato** and can be ploughed again.
 - Only farmers walk into it: other villagers go around.
 
 <Model3D title="Market Gardener's Hut" src="berry-hut" />
@@ -190,6 +200,6 @@ Villagers follow roads when it saves them time. A road reaching the front of a d
 
 - A **woodcutter** at the chopping block turns **1 log into 2 firewood**.
 - They come in through the door, take the **axe from its rack**, opposite the block, then get going: they lean the axe against the block, take a log from the stock, lay it on the block, split it with **a single blow**, pick up the two pieces of firewood that fell and put them away. When the work is over, they put the axe back on the rack.
-- Two separate stocks: **20 logs** and **40 firewood**, under the lean-to, **one piece per unit**: you can watch the stock fill up and empty log by log.
-- Its card sets the village's **global firewood limit** (40 by default, no maximum). It also counts the wood in houses and other storage, and stops splitting once reached.
+- Two separate stocks: **10 logs** and **40 firewood**, under the lean-to, **one piece per unit**: you can watch the stock fill up and empty log by log.
+- Its card sets the village's **global firewood limit** (20 by default, no maximum). It also counts the wood in houses and other storage, and stops splitting once reached.
 - When there is no log left to split, the woodcutter takes firewood to half-empty houses (see [Jobs](/en/wiki/metiers/)).

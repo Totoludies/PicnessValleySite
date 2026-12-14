@@ -71,7 +71,7 @@ Warmth follows the **temperature** the villager feels:
 4. Below **9 °C** outside (set house by house), a house lights one firewood: it burns for **12 hours** and warms the house by **10 °C**. The chimney smokes and the windows glow at night.
 
 :::caution[The firewood limit]
-The village stops splitting once the **global firewood limit** is reached (40 by default). Raise it from the Woodcutting Workshop's card before winter if you have many houses.
+The village stops splitting once the **global firewood limit** is reached (20 by default). Raise it from the Woodcutting Workshop's card before winter if you have many houses.
 :::
 
 ## Storing
@@ -82,7 +82,7 @@ With no storage or building site that has room, harvested items stay **on the gr
 | Small Storage Area | Stone, logs, firewood: 9 stacks of 4 |
 | Small Cellar | 100 food |
 | Market Gardener's Hut | 12 berries and 20 stumps |
-| Woodcutting Workshop | 20 logs and 40 firewood |
+| Woodcutting Workshop | 10 logs and 40 firewood |
 | Simple House | 5 firewood and 5 food |
 | Campfire | 5 firewood (for itself only) |
 
@@ -95,13 +95,13 @@ Every resource on the map can be harvested without marking it: a **right-click**
 - **Rocks**: 10, 5 or 1 stone depending on size, 1 per strike. The rock shrinks, then disappears.
 - **Berry bushes**: 5 berries, 1 per picking. +4 in spring, +2 in winter.
 - **Mushrooms**: 1 per cluster, in autumn only.
-- **Fields**: 2 potatoes per tile, 6 days after ploughing, in any season.
+- **Fields**: 1 potato per tile, 6 days after ploughing, in any season.
 - **Stumps**: a bush marked "Dig up the stump" is uprooted by a gatherer, who brings the stump back to the Market Gardener's Hut.
 
 After a harvest, the villager carries what they harvested to the closest storage that accepts it, then goes back to work.
 
 ### Carrying capacity
-Every item has a weight, and every villager a carrying capacity (gauge in the Inventory tab of their card):
+Every item has a weight, and every villager a carrying capacity:
 
 | Item | Weight |
 |---|---|
@@ -117,7 +117,7 @@ Every item has a weight, and every villager a carrying capacity (gauge in the In
 A pile that is too heavy is taken in several trips. Before dropping off, a villager with room left picks up the **nearest pile of the same item** (or picks another bush if they are a market gardener), up to 12 tiles away. The weight shows when hovering items and resource counters.
 
 ## Building
-A placed building becomes a building site: **clearing** (20 % of progress), **delivery** of materials (30 %), **construction** by a carpenter (50 %). Each building's costs are on the [Buildings](/en/wiki/batiments/) page. Nothing is refunded when a building is destroyed.
+A placed building becomes a building site: **clearing** (20 % of progress), **delivery** of materials (30 %), **construction** by a carpenter (50 %). Each building's costs are on the [Buildings](/en/wiki/batiments/) page. A destroyed building leaves half of its materials on the ground; fields, roads and bridges give nothing back.
 
 ## Moving around
 | Ground | Walking speed |

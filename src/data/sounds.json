@@ -114,10 +114,92 @@
 				"seconds": 2.6
 			}
 		],
+		"ChildLaugh": [
+			{
+				"file": "/sounds/recorded/ChildLaugh1.mp3",
+				"seconds": 3.1
+			},
+			{
+				"file": "/sounds/recorded/ChildLaugh2.mp3",
+				"seconds": 1.2
+			},
+			{
+				"file": "/sounds/recorded/ChildLaugh3.mp3",
+				"seconds": 2.6
+			},
+			{
+				"file": "/sounds/recorded/ChildLaugh4.mp3",
+				"seconds": 1.9
+			},
+			{
+				"file": "/sounds/recorded/ChildLaugh5.mp3",
+				"seconds": 2.5
+			},
+			{
+				"file": "/sounds/recorded/ChildLaugh6.mp3",
+				"seconds": 2.5
+			},
+			{
+				"file": "/sounds/recorded/ChildLaugh7.mp3",
+				"seconds": 2.2
+			},
+			{
+				"file": "/sounds/recorded/ChildLaugh8.mp3",
+				"seconds": 1.7
+			},
+			{
+				"file": "/sounds/recorded/ChildLaugh9.mp3",
+				"seconds": 2.2
+			},
+			{
+				"file": "/sounds/recorded/ChildLaugh10.mp3",
+				"seconds": 2.1
+			}
+		],
 		"Coit": [
 			{
 				"file": "/sounds/recorded/Coit1.mp3",
 				"seconds": 5
+			}
+		],
+		"CoitSigh": [
+			{
+				"file": "/sounds/recorded/CoitSigh1.mp3",
+				"seconds": 5
+			}
+		],
+		"Dig": [
+			{
+				"file": "/sounds/recorded/Dig1.mp3",
+				"seconds": 0.4
+			},
+			{
+				"file": "/sounds/recorded/Dig2.mp3",
+				"seconds": 0.4
+			},
+			{
+				"file": "/sounds/recorded/Dig3.mp3",
+				"seconds": 0.4
+			},
+			{
+				"file": "/sounds/recorded/Dig4.mp3",
+				"seconds": 0.4
+			},
+			{
+				"file": "/sounds/recorded/Dig5.mp3",
+				"seconds": 0.4
+			},
+			{
+				"file": "/sounds/recorded/Dig6.mp3",
+				"seconds": 0.4
+			},
+			{
+				"file": "/sounds/recorded/Dig7.mp3",
+				"seconds": 0.4
+			},
+			{
+				"file": "/sounds/recorded/Dig8.mp3",
+				"seconds": 0.4
 			}
 		],
 		"FirewoodFall": [
@@ -138,6 +220,37 @@
 				"seconds": 0.4
 			}
 		],
+		"GroundTap": [
+			{
+				"file": "/sounds/recorded/GroundTap1.mp3"
+			}
+		],
+		"Hammer": [
+			{
+				"file": "/sounds/recorded/Hammer1.mp3",
+				"seconds": 0.4
+			},
+			{
+				"file": "/sounds/recorded/Hammer2.mp3",
+				"seconds": 0.4
+			},
+			{
+				"file": "/sounds/recorded/Hammer3.mp3",
+				"seconds": 0.4
+			},
+			{
+				"file": "/sounds/recorded/Hammer4.mp3",
+				"seconds": 0.4
+			},
+			{
+				"file": "/sounds/recorded/Hammer5.mp3",
+				"seconds": 0.4
+			},
+			{
+				"file": "/sounds/recorded/Hammer6.mp3",
+				"seconds": 0.4
+			}
+		],
 		"Kiss": [
 			{
 				"file": "/sounds/recorded/Kiss1.mp3",
@@ -154,6 +267,38 @@
 			{
 				"file": "/sounds/recorded/Kiss4.mp3",
 				"seconds": 0.2
+			}
+		],
+		"LeafKick": [
+			{
+				"file": "/sounds/recorded/LeafKick1.mp3",
+				"seconds": 1.2
+			}
+		],
+		"Leaves": [
+			{
+				"file": "/sounds/recorded/Leaves1.mp3",
+				"seconds": 2
+			},
+			{
+				"file": "/sounds/recorded/Leaves2.mp3",
+				"seconds": 2
+			},
+			{
+				"file": "/sounds/recorded/Leaves3.mp3",
+				"seconds": 2
+			},
+			{
+				"file": "/sounds/recorded/Leaves4.mp3",
+				"seconds": 2
+			},
+			{
+				"file": "/sounds/recorded/Leaves5.mp3",
+				"seconds": 2
+			},
+			{
+				"file": "/sounds/recorded/Leaves6.mp3",
+				"seconds": 2
 			}
 		],
 		"Pickaxe": [
@@ -182,9 +327,37 @@
 				"seconds": 0.4
 			}
 		],
+		"Rake": [
+			{
+				"file": "/sounds/recorded/Rake1.mp3",
+				"seconds": 0.4
+			},
+			{
+				"file": "/sounds/recorded/Rake2.mp3",
+				"seconds": 0.4
+			},
+			{
+				"file": "/sounds/recorded/Rake3.mp3",
+				"seconds": 0.4
+			},
+			{
+				"file": "/sounds/recorded/Rake4.mp3",
+				"seconds": 0.4
+			},
+			{
+				"file": "/sounds/recorded/Rake5.mp3",
+				"seconds": 0.4
+			}
+		],
 		"River": [
 			{
 				"file": "/sounds/recorded/River1.mp3"
+			}
+		],
+		"Splash": [
+			{
+				"file": "/sounds/recorded/Splash1.mp3",
+				"seconds": 1.8
 			}
 		],
 		"Split": [

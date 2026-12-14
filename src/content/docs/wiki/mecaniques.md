@@ -71,7 +71,7 @@ La chaleur suit la **température** que ressent l'habitant :
 4. Sous **9 °C** dehors (réglable maison par maison), une maison allume un bois de chauffe : il brûle **12 heures** et la réchauffe de **10 °C**. La cheminée fume et les fenêtres s'allument la nuit.
 
 :::caution[La limite de bois de chauffe]
-Le village arrête de fendre une fois atteinte la **limite globale de bois de chauffe** (40 par défaut). Montez-la depuis la fiche de l'atelier de coupe de bois avant l'hiver si vous avez beaucoup de maisons.
+Le village arrête de fendre une fois atteinte la **limite globale de bois de chauffe** (20 par défaut). Montez-la depuis la fiche de l'atelier de coupe de bois avant l'hiver si vous avez beaucoup de maisons.
 :::
 
 ## Stocker
@@ -82,7 +82,7 @@ Sans stockage ni chantier qui ait de la place, ce qui est récolté reste **au s
 | Petite aire de stockage | Pierre, bûches, bois de chauffe : 9 piles de 4 |
 | Petit cellier | 100 nourritures |
 | Cabane du maraîcher | 12 baies et 20 souches |
-| Atelier de coupe de bois | 20 bûches et 40 bois de chauffe |
+| Atelier de coupe de bois | 10 bûches et 40 bois de chauffe |
 | Maison simple | 5 bois de chauffe et 5 nourritures |
 | Feu de camp | 5 bois de chauffe (pour lui seul) |
 
@@ -95,13 +95,13 @@ Toutes les ressources de la carte se récoltent sans les marquer : un **clic dro
 - **Rochers** : 10, 5 ou 1 pierre selon leur taille, 1 par coup. Le rocher rapetisse, puis disparaît.
 - **Buissons à baies** : 5 baies, 1 par cueillette. +4 au printemps, +2 en hiver.
 - **Champignons** : 1 par touffe, en automne seulement.
-- **Champs** : 2 pommes de terre par case, 6 jours après le labour, en toute saison.
+- **Champs** : 1 pomme de terre par case, 6 jours après le labour, en toute saison.
 - **Souches** : un buisson marqué « Extraire la souche » est déraciné par un cueilleur, qui rapporte la souche à la cabane du maraîcher.
 
 Après une récolte, l'habitant porte lui-même ce qu'il a récolté au stockage le plus proche qui l'accepte, puis reprend son travail.
 
 ### Capacité de port
-Chaque objet a un poids, et chaque habitant une capacité de port (jauge dans l'onglet Inventaire de sa fiche) :
+Chaque objet a un poids, et chaque habitant une capacité de port :
 
 | Objet | Poids |
 |---|---|
@@ -117,7 +117,7 @@ Chaque objet a un poids, et chaque habitant une capacité de port (jauge dans l'
 Un tas trop lourd est pris en plusieurs fois. Avant d'aller déposer, un habitant qui a encore de la place ramasse le **tas du même objet le plus proche** (ou cueille un autre buisson s'il est maraîcher), à 12 cases au plus. Le poids s'affiche au survol des objets et des compteurs de ressources.
 
 ## Construire
-Un bâtiment posé devient un chantier : **défrichage** (20 % de l'avancement), **livraison** des matériaux (30 %), **construction** par un bâtisseur (50 %). Les coûts de chaque bâtiment sont sur la page [Bâtiments](/wiki/batiments/). Rien n'est rendu quand on détruit un bâtiment.
+Un bâtiment posé devient un chantier : **défrichage** (20 % de l'avancement), **livraison** des matériaux (30 %), **construction** par un bâtisseur (50 %). Les coûts de chaque bâtiment sont sur la page [Bâtiments](/wiki/batiments/). Un bâtiment détruit laisse au sol la moitié de ses matériaux ; le champ, les routes et les ponts ne rendent rien.
 
 ## Se déplacer
 | Sol | Vitesse de marche |

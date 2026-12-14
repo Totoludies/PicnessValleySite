@@ -15,8 +15,8 @@ Les bâtiments se posent depuis la **barre de constructions**, au milieu du bord
 |---|---|---|---|---|
 | <img class="pv-icon" src="/icons/buildings/DirtRoad.webp" alt="" /> | **Route de terre** | T | Gratuite | 1 case |
 | <img class="pv-icon" src="/icons/buildings/PavedRoad.webp" alt="" /> | **Route pavée** | P | <span class="pv-cost">1 <img class="pv-res" src="/icons/items/stone.webp" alt="pierre" /></span> par case | 1 case |
-| <img class="pv-icon" src="/icons/buildings/Bridge.webp" alt="" /> | **Pont** | O | <span class="pv-cost">5 <img class="pv-res" src="/icons/items/log.webp" alt="bûches" /></span> par case | jusqu'à 10 cases d'eau |
-| <img class="pv-icon" src="/icons/buildings/StoneBridge.webp" alt="" /> | **Pont de pierre** | I | <span class="pv-cost">5 <img class="pv-res" src="/icons/items/stone.webp" alt="pierres" /></span> par case | jusqu'à 10 cases d'eau |
+| <img class="pv-icon" src="/icons/buildings/Bridge.webp" alt="" /> | **Pont** | O | <span class="pv-cost">2 <img class="pv-res" src="/icons/items/log.webp" alt="bûches" /></span> par case | jusqu'à 10 cases d'eau |
+| <img class="pv-icon" src="/icons/buildings/StoneBridge.webp" alt="" /> | **Pont de pierre** | I | <span class="pv-cost">2 <img class="pv-res" src="/icons/items/stone.webp" alt="pierres" /></span> par case | jusqu'à 10 cases d'eau |
 | <img class="pv-icon" src="/icons/buildings/SimpleHouse.webp" alt="" /> | **Maison simple** | H | <span class="pv-cost">15 <img class="pv-res" src="/icons/items/log.webp" alt="bûches" /></span> | 5 × 5 |
 | <img class="pv-icon" src="/icons/buildings/SmallStorageArea.webp" alt="" /> | **Petite aire de stockage** | K | <span class="pv-cost">5 <img class="pv-res" src="/icons/items/log.webp" alt="bûches" /></span> | 3 × 3 |
 | <img class="pv-icon" src="/icons/buildings/BarnBuilding.webp" alt="" /> | **Petit cellier** | C | <span class="pv-cost">10 <img class="pv-res" src="/icons/items/log.webp" alt="bûches" /></span> <span class="pv-cost">5 <img class="pv-res" src="/icons/items/stone.webp" alt="pierres" /></span> | 3 × 6 |
@@ -26,6 +26,7 @@ Les bâtiments se posent depuis la **barre de constructions**, au milieu du bord
 | <img class="pv-icon" src="/icons/buildings/ZeborStatue.webp" alt="" /> | **Statue de Zebor** | U | <span class="pv-cost">5 <img class="pv-res" src="/icons/items/stone.webp" alt="pierres" /></span> | 2 × 2 |
 | <img class="pv-icon" src="/icons/buildings/Campfire.webp" alt="" /> | **Feu de camp** | V | <span class="pv-cost">5 <img class="pv-res" src="/icons/items/stone.webp" alt="pierres" /></span> | 2 × 2 |
 | <img class="pv-icon" src="/icons/buildings/LampPost.webp" alt="" /> | **Lampadaire** | Y | <span class="pv-cost">1 <img class="pv-res" src="/icons/items/stone.webp" alt="pierre" /></span> <span class="pv-cost">3 <img class="pv-res" src="/icons/items/log.webp" alt="bûches" /></span> | 1 × 1 |
+| <img class="pv-icon" src="/icons/buildings/SacrificeSquare.webp" alt="" /> | **Place du sacrifice** | aucune | <span class="pv-cost">10 <img class="pv-res" src="/icons/items/stone.webp" alt="pierres" /></span> | 12 × 12 |
 | <img class="pv-icon" src="/icons/buildings/PotatoField.webp" alt="" /> | **Champ de pommes de terre** | J | Gratuit | de 2 × 2 à 10 × 10 |
 | <img class="pv-icon" src="/icons/buildings/BerryHut.webp" alt="" /> | **Cabane du maraîcher** | B | <span class="pv-cost">10 <img class="pv-res" src="/icons/items/log.webp" alt="bûches" /></span> <span class="pv-cost">5 <img class="pv-res" src="/icons/items/stone.webp" alt="pierres" /></span> | 4 × 4 |
 | <img class="pv-icon" src="/icons/buildings/RangerCabin.webp" alt="" /> | **Cabane du garde forestier** | G | <span class="pv-cost">20 <img class="pv-res" src="/icons/items/log.webp" alt="bûches" /></span> | 4 × 4 |
@@ -46,7 +47,7 @@ Un bâtiment posé devient un **chantier**, qui passe par trois étapes. Sa fich
 - La zone de pose est **verte** là où le bâtiment peut aller ; dès qu'une case est **rouge**, les autres passent en **jaune**. Une **flèche** au sol montre chaque entrée : bleue, ou **verte** quand une route passe devant.
 - Rien ne peut être posé sur une route commandée qui n'est pas encore tracée.
 - La fiche d'un chantier a un bouton **« Annuler la construction »** : le chantier disparaît aussitôt. Même bouton pour une route commandée, qui annule toute la portion reliée.
-- Chaque bâtiment peut être **suspendu** (ses tâches s'arrêtent, ses habitants perdent leur logement) ou **détruit** depuis sa fiche, ou en zone avec le **bouton Détruire** en bas à gauche de l'écran. Un **bâtisseur** vient le démolir. **Rien n'est rendu** : ni matériaux, ni contenu.
+- Chaque bâtiment peut être **suspendu** (ses tâches s'arrêtent, ses habitants perdent leur logement) ou **détruit** depuis sa fiche, ou en zone avec le **bouton Détruire** en bas à gauche de l'écran. Des **bâtisseurs** viennent le démolir, en deux fois moins de temps que pour le construire : il se démonte **pièce par pièce** et laisse au sol **la moitié de ses matériaux**, arrondie au-dessus. Son contenu est perdu. Le champ, les chantiers, les routes et les ponts disparaissent d'un coup, sans rien rendre.
 
 À la fin d'un chantier, un message « Construction terminée » montre l'icône du bâtiment ; un clic dessus y emmène la caméra.
 
@@ -55,12 +56,14 @@ Un bâtiment posé devient un **chantier**, qui passe par trois étapes. Sa fich
 |---|---|---|---|
 | <img class="pv-icon" src="/icons/buildings/DirtRoad.webp" alt="" /> | **Route de terre** | Gratuite | Les habitants y marchent **10 % plus vite**. |
 | <img class="pv-icon" src="/icons/buildings/PavedRoad.webp" alt="" /> | **Route pavée** | 1 pierre par case | Les habitants y marchent **20 % plus vite**. |
-| <img class="pv-icon" src="/icons/buildings/Bridge.webp" alt="" /> | **Pont** | 5 bûches par case | Traverse une rivière ou un lac ; on y marche 10 % plus vite. |
-| <img class="pv-icon" src="/icons/buildings/StoneBridge.webp" alt="" /> | **Pont de pierre** | 5 pierres par case | Traverse une rivière ou un lac ; on y marche 20 % plus vite. |
+| <img class="pv-icon" src="/icons/buildings/Bridge.webp" alt="" /> | **Pont** | 2 bûches par case | Traverse une rivière ou un lac ; on y marche 10 % plus vite. |
+| <img class="pv-icon" src="/icons/buildings/StoneBridge.webp" alt="" /> | **Pont de pierre** | 2 pierres par case | Traverse une rivière ou un lac ; on y marche 20 % plus vite. |
 
 Les habitants suivent les routes quand le trajet y gagne du temps. Une route qui arrive devant une porte se prolonge jusqu'à elle. Chaque case de route se détruit depuis sa propre fiche.
 
-**Les ponts** se tracent d'un bord de terre à l'autre, en glissant la souris, dans les **8 directions**, au-dessus de **10 cases d'eau** au plus. Chaque pont a deux entrées, une à chaque bout, et les routes s'évasent pour le rejoindre. Un clic droit sur un pont ou une route en construction y envoie les habitants sélectionnés comme bâtisseurs. Les matériaux d'un pont sont posés en pile sur la rive, puis le pont avance bûche par bûche ; un bâtisseur dont le stockage est bien plus près de l'autre rive construit depuis là-bas, et le pont se rejoint au milieu.
+**Les ponts** se tracent d'un bord de terre à l'autre, en glissant la souris, dans les **8 directions**, au-dessus de **10 cases d'eau** au plus. Chaque pont a deux entrées, une à chaque bout, et les routes s'évasent pour le rejoindre. Un clic droit sur un pont ou une route en construction y envoie les habitants sélectionnés comme bâtisseurs. Les matériaux d'un pont, que les logisticiens peuvent apporter, sont posés en pile sur la rive, puis le pont avance bûche par bûche ; un bâtisseur dont le stockage est bien plus près de l'autre rive construit depuis là-bas, et le pont se rejoint au milieu.
+
+Le **banc**, le **bac à fleurs** et le **lampadaire** se trouvent aussi dans le menu Voiries du jeu ; ils sont décrits plus bas.
 
 ## Habitation
 
@@ -107,7 +110,7 @@ Les habitants suivent les routes quand le trajet y gagne du temps. Une route qui
 **Centre logistique** · <span class="pv-cost">5 <img class="pv-res" src="/icons/items/log.webp" alt="bûches" /></span> <span class="pv-cost">5 <img class="pv-res" src="/icons/items/stone.webp" alt="pierres" /></span> · 5 × 5 cases
 
 - **Ne stocke rien** : c'est le lieu des **logisticiens**, **deux au plus**, un par brouette. Un clic droit dessus y attribue les habitants sélectionnés ; la fiche les liste.
-- Les logisticiens rangent les objets laissés au sol, livrent les chantiers et les ateliers, puis remplissent de bois et de nourriture les maisons à moitié vides. Ils font le travail des [porteurs](/wiki/metiers/), mais avec une **brouette**, prise le matin et rapportée le soir : ils marchent **50 % plus vite** et portent **6 kg** au lieu de 2 kg.
+- Les logisticiens livrent **d'abord les chantiers**, ponts et routes pavées compris, puis rangent les objets laissés au sol et livrent les ateliers, puis remplissent de bois et de nourriture les maisons à moitié vides. Ils font le travail des [porteurs](/wiki/metiers/), mais avec une **brouette**, prise le matin et rapportée le soir : ils marchent **50 % plus vite** et portent **6 kg** au lieu de 2 kg.
 - Une place pavée avec une entrée au milieu de chaque côté et un poteau indicateur.
 
 <Model3D title="Banc" src="bench" />
@@ -148,12 +151,19 @@ Les habitants suivent les routes quand le trajet y gagne du temps. Une route qui
 
 - Un grand poteau de rondin avec une lanterne qui **se balance au vent** et **s'allume la nuit**, en éclairant le sol autour.
 
+<Model3D title="Place du sacrifice" src="sacrifice-square" caption="Un dragon en mosaïque au sol, entouré de dragons de pierre." />
+
+**Place du sacrifice** · <span class="pv-cost">10 <img class="pv-res" src="/icons/items/stone.webp" alt="pierres" /></span> · 12 × 12 cases
+
+- **Décorative.** Une grande place pavée gardée par des dragons de pierre. Ses **deux lanternes** s'allument la nuit.
+- Elle n'a pas de touche : choisissez-la dans la barre de constructions.
+
 ## Nourriture
 
 **Champ de pommes de terre** · gratuit · de 2 × 2 à 10 × 10 cases
 
 - Se trace comme un rectangle, à la taille voulue.
-- Les **cultivateurs** labourent chaque case ; les pommes de terre poussent ensuite seules en **6 jours**, en toute saison, puis chaque case récoltée donne **2 pommes de terre** et peut être labourée de nouveau.
+- Les **cultivateurs** labourent chaque case ; les pommes de terre poussent ensuite seules en **6 jours**, en toute saison, puis chaque case récoltée donne **1 pomme de terre** et peut être labourée de nouveau.
 - Seuls les cultivateurs y entrent : les autres habitants en font le tour.
 
 <Model3D title="Cabane du maraîcher" src="berry-hut" />
@@ -190,6 +200,6 @@ Les habitants suivent les routes quand le trajet y gagne du temps. Une route qui
 
 - Un **fendeur** au billot transforme **1 bûche en 2 bois de chauffe**.
 - Il entre par la porte, prend la **hache sur son râtelier**, en face du billot, puis enchaîne : il appuie la hache contre le billot, prend une bûche au stock, la pose sur le billot, la fend d'**un seul coup**, ramasse les deux bois de chauffe tombés et les range. À la fin du travail, il repose la hache sur le râtelier.
-- Deux stocks séparés : **20 bûches** et **40 bois de chauffe**, sous l'appentis, **une pièce par unité** : on voit le stock se remplir et se vider bûche par bûche.
-- Sa fiche règle la **limite globale de bois de chauffe** du village (40 par défaut, sans maximum). Elle compte aussi le bois des maisons et des autres stockages, et arrête la coupe une fois atteinte.
+- Deux stocks séparés : **10 bûches** et **40 bois de chauffe**, sous l'appentis, **une pièce par unité** : on voit le stock se remplir et se vider bûche par bûche.
+- Sa fiche règle la **limite globale de bois de chauffe** du village (20 par défaut, sans maximum). Elle compte aussi le bois des maisons et des autres stockages, et arrête la coupe une fois atteinte.
 - Quand il n'a plus de bûche à fendre, le fendeur porte du bois de chauffe aux maisons à moitié vides (voir [Métiers](/wiki/metiers/)).

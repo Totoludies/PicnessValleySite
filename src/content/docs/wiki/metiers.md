@@ -13,20 +13,20 @@ Un habitant sans métier ne fait que les tâches de tous : ramasser, porter, con
 | <img class="pv-icon" src="/icons/jobs/ranger.webp" alt="" /> | **Garde forestier** | Métier des habitants d'une cabane du garde forestier : ramasse, coupe et **replante** seulement dans son cercle. |
 | <img class="pv-icon" src="/icons/jobs/gatherer.webp" alt="" /> | **Cueilleur** | Cueille les baies et, en automne, les champignons. Extrait aussi les souches des buissons marqués. |
 | <img class="pv-icon" src="/icons/jobs/marketgardener.webp" alt="" /> | **Maraîcher** | Métier des habitants d'une cabane du maraîcher : cueille d'abord dans son cercle, puis plus loin, et **plante** les buissons posés autour de sa cabane. |
-| <img class="pv-icon" src="/icons/jobs/miner.webp" alt="" /> | **Mineur** | Casse les rochers pour en tirer de la pierre. |
+| <img class="pv-icon" src="/icons/jobs/miner.webp" alt="" /> | **Mineur** | Range d'abord les pierres au sol, puis casse les rochers pour en tirer de la pierre. |
 | <img class="pv-icon" src="/icons/jobs/builder.webp" alt="" /> | **Bâtisseur** | Construit les bâtiments, les routes et les ponts, et **démolit** ce que vous faites détruire. |
 | <img class="pv-icon" src="/icons/jobs/woodcutter.webp" alt="" /> | **Fendeur** | Fend les bûches en bois de chauffe dans l'atelier de coupe de bois, puis porte du bois de chauffe aux maisons à moitié vides. N'abat pas d'arbres. |
-| <img class="pv-icon" src="/icons/jobs/farmer.webp" alt="" /> | **Cultivateur** | Laboure et récolte les champs de pommes de terre, puis range les pommes de terre restées au sol. |
+| <img class="pv-icon" src="/icons/jobs/farmer.webp" alt="" /> | **Cultivateur** | Laboure et récolte les champs de pommes de terre, et range les pommes de terre restées au sol. |
 | <img class="pv-icon" src="/icons/jobs/carrier.webp" alt="" /> | **Porteur** | Range d'abord les objets laissés au sol, puis livre les chantiers et les ateliers, puis remplit de bois et de nourriture les maisons à moitié vides. Sans bâtiment : un clic droit sur un objet au sol suffit. |
-| <img class="pv-icon" src="/icons/jobs/peddler.webp" alt="" /> | **Logisticien** | Le même travail, pour les habitants du centre logistique, avec sa **brouette** : il la prend le matin et la rapporte le soir ; en la poussant, il marche **50 % plus vite** et porte **6 kg** au lieu de 2 kg. |
+| <img class="pv-icon" src="/icons/jobs/peddler.webp" alt="" /> | **Logisticien** | Le même travail, mais les **chantiers d'abord** (ponts et routes pavées compris), pour les habitants du centre logistique, avec sa **brouette** : il la prend le matin et la rapporte le soir ; en la poussant, il marche **50 % plus vite** et porte **6 kg** au lieu de 2 kg. |
 
 Les moins de 1 an ont le statut <img class="pv-res" src="/icons/jobs/child.webp" alt="" /> **Enfant** : ils ne travaillent pas.
 
 ## Le métier d'abord
 Un adulte qui a un métier (sauf porteur et logisticien) travaille dans cet ordre :
 
-1. les **tâches de son métier** ;
-2. les **corvées de son métier** : le cultivateur ramasse les pommes de terre au sol, le fendeur porte du bois de chauffe aux maisons à moitié vides ;
+1. les **objets de son métier** laissés au sol : bûches pour le bûcheron et le garde forestier, pierres pour le mineur, baies et champignons pour le cueilleur et le maraîcher ;
+2. les **tâches de son métier** : pour le bâtisseur, les chantiers, les démolitions, les routes et les ponts ; le cultivateur récolte, ramasse les pommes de terre au sol, puis laboure ; le fendeur porte ensuite du bois de chauffe aux maisons à moitié vides ;
 3. le reste : alimenter les feux de camp, puis les tâches de tous (ramasser, porter, construire).
 
 Ses besoins passent toujours avant, ainsi que le bois de chauffe de sa propre maison quand elle en manque.

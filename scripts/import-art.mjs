@@ -45,7 +45,7 @@ const images = [
 	...[
 		'SimpleHouse', 'BarnBuilding', 'SmallStorageArea', 'PotatoField', 'BerryHut',
 		'LogisticsCenter', 'WoodcuttingWorkshop', 'RangerCabin', 'DirtRoad', 'PavedRoad',
-		'Bridge', 'StoneBridge', 'Bench', 'Campfire', 'FlowerBox', 'ZeborStatue', 'LampPost',
+		'Bridge', 'StoneBridge', 'Bench', 'Campfire', 'FlowerBox', 'ZeborStatue', 'LampPost', 'SacrificeSquare',
 	].map((t) => [`${res}/Tools/Town${t}Tool.png`, `public/icons/buildings/${t}.webp`, 192]),
 ];
 

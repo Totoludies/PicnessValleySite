@@ -13,20 +13,20 @@ A villager with no job only does everyone's tasks: picking up, carrying, buildin
 | <img class="pv-icon" src="/icons/jobs/ranger.webp" alt="" /> | **Ranger** | Job of the villagers of a Ranger's Cabin: picks up, cuts and **replants** only inside its circle. |
 | <img class="pv-icon" src="/icons/jobs/gatherer.webp" alt="" /> | **Gatherer** | Picks berries and, in autumn, mushrooms. Also digs up the stumps of marked bushes. |
 | <img class="pv-icon" src="/icons/jobs/marketgardener.webp" alt="" /> | **Market Gardener** | Job of the villagers of a Market Gardener's Hut: picks inside its circle first, then further away, and **plants** the bushes placed around the hut. |
-| <img class="pv-icon" src="/icons/jobs/miner.webp" alt="" /> | **Miner** | Breaks rocks into stone. |
+| <img class="pv-icon" src="/icons/jobs/miner.webp" alt="" /> | **Miner** | First puts away stones on the ground, then breaks rocks into stone. |
 | <img class="pv-icon" src="/icons/jobs/builder.webp" alt="" /> | **Carpenter** | Builds buildings, roads and bridges, and **demolishes** what you order destroyed. |
 | <img class="pv-icon" src="/icons/jobs/woodcutter.webp" alt="" /> | **Woodcutter** | Splits logs into firewood in the Woodcutting Workshop, then takes firewood to half-empty houses. Does not cut trees. |
-| <img class="pv-icon" src="/icons/jobs/farmer.webp" alt="" /> | **Farmer** | Ploughs and harvests the potato fields, then puts away the potatoes left on the ground. |
+| <img class="pv-icon" src="/icons/jobs/farmer.webp" alt="" /> | **Farmer** | Ploughs and harvests the potato fields, and puts away the potatoes left on the ground. |
 | <img class="pv-icon" src="/icons/jobs/carrier.webp" alt="" /> | **Carrier** | First puts away items left on the ground, then supplies building sites and workshops, then fills half-empty houses with firewood and food. No building needed: right-click an item on the ground. |
-| <img class="pv-icon" src="/icons/jobs/peddler.webp" alt="" /> | **Logistician** | The same work, for the villagers of the Logistics Center, with their **wheelbarrow**: they fetch it in the morning and bring it back in the evening; while pushing it, they walk **50 % faster** and carry **6 kg** instead of 2 kg. |
+| <img class="pv-icon" src="/icons/jobs/peddler.webp" alt="" /> | **Logistician** | The same work, but **building sites first** (bridges and paved roads included), for the villagers of the Logistics Center, with their **wheelbarrow**: they fetch it in the morning and bring it back in the evening; while pushing it, they walk **50 % faster** and carry **6 kg** instead of 2 kg. |
 
 Villagers under 1 year old are a <img class="pv-res" src="/icons/jobs/child.webp" alt="" /> **Child**: they do not work.
 
 ## The job comes first
 An adult with a job (except carriers and logisticians) works in this order:
 
-1. the **tasks of their job**;
-2. the **chores of their job**: farmers pick up potatoes from the ground, woodcutters take firewood to half-empty houses;
+1. the **items of their job** left on the ground: logs for lumberjacks and rangers, stones for miners, berries and mushrooms for gatherers and market gardeners;
+2. the **tasks of their job**: for carpenters, building sites, demolitions, roads and bridges; farmers harvest, pick up potatoes from the ground, then plough; woodcutters then take firewood to half-empty houses;
 3. the rest: feeding campfires, then everyone's tasks (picking up, carrying, building).
 
 Their needs always come first, as does firewood for their own house when it runs low.
