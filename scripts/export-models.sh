@@ -15,13 +15,13 @@ run() {
 	"$BLENDER" --background "$GAME/ArtSource/$file.blend" --python scripts/export_glb.py -- "$TMP" "$@" | grep EXPORTED
 }
 
-# Villagers: one file per skin and sex, its body and its four hairstyles (WalkerBlueHair1..4, ADR 0136 of the game).
+# Villagers: one file per skin and sex, its body, its satchel (WalkerBlueBag, ADR 0345 of the game) and its four hairstyles (WalkerBlueHair1..4, ADR 0136).
 villagers=()
 for skin in Blue Yellow Red Green; do
 	for sex in "" Female; do
 		name="villager-${skin,,}"; [ -n "$sex" ] && name="$name-female"
 		mesh="Walker$skin$sex"
-		villagers+=("$name=Armature,$mesh,${mesh}Hair1,${mesh}Hair2,${mesh}Hair3,${mesh}Hair4")
+		villagers+=("$name=Armature,$mesh,${mesh}Bag,${mesh}Hair1,${mesh}Hair2,${mesh}Hair3,${mesh}Hair4")
 	done
 done
 run TownToonWalker "${villagers[@]}"

@@ -9,11 +9,11 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 /** Clips joués une seule fois (le personnage reste sur la dernière pose). */
 const ONCE_CLIPS = new Set(['Death', 'TakeOff', 'Land']);
 /** Ordre d'affichage des boutons ; les clips inconnus suivent, par ordre alphabétique. */
-const CLIP_ORDER = ['Idle', 'Walk', 'Carry', 'Work', 'Chop', 'Dig', 'Death', 'Sleep', 'TakeOff', 'Fly', 'Land'];
+const CLIP_ORDER = ['Idle', 'Walk', 'Run', 'Carry', 'Push', 'Work', 'Hammer', 'HammerGround', 'Chop', 'Fell', 'Split', 'Mine', 'Dig', 'Uproot', 'Rake', 'Forage', 'Pick', 'Plant', 'PlantTree', 'TakeTool', 'Kiss', 'Sit', 'SitBench', 'WarmHands', 'SleepGround', 'Cheer', 'NetSwing', 'Splash', 'Kick', 'PatSnow', 'Throw', 'Death', 'Sleep', 'TakeOff', 'Fly', 'Land'];
 /** Matériaux sans contour (feuilles fines : le contour de la face arrière traverserait la face avant). */
 const NO_OUTLINE = new Set(['TownToonDragonWing']);
-/** Villager growth, as in the game (TownWalker, ADR 0133): 1/4 of the adult size at birth, adult at 1 year (TownWalker.ADULT_YEARS). */
-const BIRTH_SIZE = 0.25;
+/** Villager growth, as in the game (TownWalker, ADR 0133): 1/3 of the adult size at birth, adult at 1 year (TownWalker.ADULT_YEARS). */
+const BIRTH_SIZE = 1 / 3;
 const ADULT_YEARS = 1;
 /** A child takes quicker steps (1 / growth), capped like the game's MAX_STEP_SPEED. */
 const MAX_STEP_SPEED = 2.5;
