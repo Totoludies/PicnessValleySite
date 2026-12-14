@@ -14,6 +14,11 @@ export function noteSlug(note: Note) {
 	return note.id.split('/')[1];
 }
 
+/** Texte du badge : celui de la note s'il existe, sinon « Versions 0.1.001 → 0.1.012 ». */
+export function versionBadge(note: Note, label: string) {
+	return note.data.badge ?? `${label} ${versionRange(note)}`;
+}
+
 export function versionRange(note: Note) {
 	return note.data.from === note.data.to ? note.data.to : `${note.data.from} → ${note.data.to}`;
 }

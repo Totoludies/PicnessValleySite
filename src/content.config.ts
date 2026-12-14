@@ -18,6 +18,12 @@ export const collections = {
 			from: z.string(),
 			to: z.string(),
 			summary: z.string(),
+			/** Texte du badge, à la place de « Versions from → to » (ex. « Version Alpha 1 : 0.1.000 »). */
+			badge: z.string().optional(),
+			/** Affiche montrée dans la carte de la liste des notes (fichier de public/, dimensions en pixels). */
+			image: z
+				.object({ src: z.string(), alt: z.string(), width: z.number(), height: z.number() })
+				.optional(),
 		}),
 	}),
 };

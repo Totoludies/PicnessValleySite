@@ -2,7 +2,7 @@
 // Liste des notes de version, la plus récente d'abord.
 import Site from '../layouts/Site.astro';
 import { routes, t, formatDate, type Lang } from '../i18n';
-import { getNotes, noteSlug, versionRange } from '../lib/notes';
+import { getNotes, noteSlug, versionBadge } from '../lib/notes';
 
 interface Props {
 	lang: Lang;
@@ -24,11 +24,12 @@ const notes = await getNotes(lang);
 			<li class="timeline__item">
 				<a class="timeline__card" href={`${r.notes}${noteSlug(note)}/`}>
 					<span class="timeline__meta">
-						<span class="badge">{s.versions} {versionRange(note)}</span>
+						<span class="badge">{versionBadge(note, s.versions)}</span>
 						<time datetime={note.data.date.toISOString()}>{formatDate(note.data.date, lang)}</time>
 					</span>
 					<h2>{note.data.title}</h2>
 					<p>{note.data.summary}</p>
+					{note.data.image && <img class="timeline__image" {...note.data.image} loading="lazy" decoding="async" />}
 				</a>
 			</li>
 		))}
@@ -109,5 +110,14 @@ const notes = await getNotes(lang);
 	.timeline__card p {
 		margin: 0;
 		color: var(--pv-ink-soft);
+	}
+
+	.timeline__image {
+		display: block;
+		width: 100%;
+		max-width: 480px;
+		height: auto;
+		margin: 18px auto 4px;
+		border-radius: 12px;
 	}
 </style>
