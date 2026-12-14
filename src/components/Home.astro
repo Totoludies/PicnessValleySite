@@ -254,7 +254,7 @@ const latest = (await getNotes(lang)).slice(0, 2);
 						<li>
 							<a class="note-card" href={`${r.notes}${noteSlug(note)}/`}>
 								<span class="note-card__meta">
-									<span class="badge">{versionRange(note)}</span>
+									<span class="badge">{note.data.badge ?? versionRange(note)}</span>
 									<time datetime={note.data.date.toISOString()}>{formatDate(note.data.date, lang)}</time>
 								</span>
 								<h3>{note.data.title}</h3>

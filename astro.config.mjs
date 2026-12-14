@@ -3,10 +3,26 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import { GOATCOUNTER_CODE } from './src/site.config';
 
+// Notes de version fusionnées : l'ancienne adresse renvoie à la note qui les regroupe (FR et EN).
+const MERGED_NOTES = {
+	'2026-11-09': '2026-11-28',
+	'2026-11-10': '2026-11-28',
+	'2026-11-15': '2026-11-28',
+	'2026-11-29-2': '2026-12-14',
+	'2026-12-01': '2026-12-14',
+	'2026-12-04': '2026-12-14',
+};
+const redirects = Object.fromEntries(
+	Object.entries(MERGED_NOTES).flatMap(([from, to]) =>
+		['/notes/', '/en/notes/'].map((base) => [`${base}${from}`, `${base}${to}/`]),
+	),
+);
+
 // https://astro.build/config
 export default defineConfig({
 	// Adresse publique du site : à remplacer par l'adresse Vercel ou le nom de domaine définitif.
 	// site: 'https://picness-valley.vercel.app',
+	redirects,
 	integrations: [
 		starlight({
 			title: 'Picness Wiki',

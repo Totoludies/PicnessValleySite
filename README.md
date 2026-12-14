@@ -30,10 +30,11 @@ Le site s'ouvre sur http://localhost:4321. `npm run build` produit le site final
 
 ## Ajouter une note de version
 
-1. Copier `src/content/notes/fr/2026-11-10.md` sous la date du jour.
+1. Copier `src/content/notes/fr/2026-12-14.md` sous la date du jour.
 2. Remplir `title`, `date`, `from` et `to` (versions du jeu couvertes, code `Jeu.Alpha.Sous-version` du `Version.json` du jeu, ex. `0.1.000` ; `0.N` avant l'alpha 1), `summary`, puis le texte. Facultatif : `badge` (remplace le texte « Versions from → to ») et `image` (affiche dans la carte de la liste, fichier dans `public/notes/`), voir `2026-11-29.md`.
 3. Faire la même chose en anglais dans `src/content/notes/en/`.
-4. Mettre à jour `GAME_VERSION` dans `src/site.config.ts`.
+4. Si une note publiée est supprimée ou fusionnée, ajouter son ancienne adresse à `MERGED_NOTES` dans `astro.config.mjs` (redirection).
+5. Mettre à jour `GAME_VERSION` dans `src/site.config.ts`.
 
 ## Mettre en ligne la version navigateur
 
