@@ -112,7 +112,7 @@ Chaque objet a un poids, et chaque habitant une capacité de port :
 |---|---|
 | Enfant | 1 kg |
 | Adulte | 2 kg |
-| Logisticien avec sa brouette | 6 kg |
+| Logisticien avec sa brouette | 8 kg |
 
 Un tas trop lourd est pris en plusieurs fois. Avant d'aller déposer, un habitant qui a encore de la place ramasse le **tas du même objet le plus proche** (ou cueille un autre buisson s'il est maraîcher), à 12 cases au plus. Le poids s'affiche au survol des objets et des compteurs de ressources.
 
@@ -123,8 +123,8 @@ Un bâtiment posé devient un chantier : **défrichage** (20 % de l'avancement),
 | Sol | Vitesse de marche |
 |---|---|
 | Herbe, terre | normale |
-| Route de terre, pont de bois | +10 % |
-| Route pavée, pont de pierre | +20 % |
+| Route de terre, pont de bois | +20 % |
+| Route pavée, pont de pierre | +35 % |
 | Logisticien avec sa brouette, en plus | +50 % |
 
 Les habitants font un détour par les routes dès que le trajet y gagne un peu de temps, marchent au milieu, contournent les bâtiments et ne traversent pas les champs. Ils entrent dans les bâtiments par la porte.

@@ -112,7 +112,7 @@ Every item has a weight, and every villager a carrying capacity:
 |---|---|
 | Child | 1 kg |
 | Adult | 2 kg |
-| Logistician with their wheelbarrow | 6 kg |
+| Logistician with their wheelbarrow | 8 kg |
 
 A pile that is too heavy is taken in several trips. Before dropping off, a villager with room left picks up the **nearest pile of the same item** (or picks another bush if they are a market gardener), up to 12 tiles away. The weight shows when hovering items and resource counters.
 
@@ -123,8 +123,8 @@ A placed building becomes a building site: **clearing** (20 % of progress), **de
 | Ground | Walking speed |
 |---|---|
 | Grass, earth | normal |
-| Dirt road, wooden bridge | +10 % |
-| Paved road, stone bridge | +20 % |
+| Dirt road, wooden bridge | +20 % |
+| Paved road, stone bridge | +35 % |
 | Logistician pushing their wheelbarrow, on top | +50 % |
 
 Villagers take a detour along roads as soon as it saves a little time, walk down the middle, go around buildings and do not cross fields. They enter buildings through the door.

@@ -18,7 +18,7 @@ A villager with no job only does everyone's tasks: picking up, carrying, buildin
 | <img class="pv-icon" src="/icons/jobs/woodcutter.webp" alt="" /> | **Woodcutter** | Splits logs into firewood in the Woodcutting Workshop, then takes firewood to half-empty houses. Does not cut trees. |
 | <img class="pv-icon" src="/icons/jobs/farmer.webp" alt="" /> | **Farmer** | Ploughs and harvests the potato fields, and puts away the potatoes left on the ground. |
 | <img class="pv-icon" src="/icons/jobs/carrier.webp" alt="" /> | **Carrier** | First puts away items left on the ground, then supplies building sites and workshops, then fills half-empty houses with firewood and food. No building needed: right-click an item on the ground. |
-| <img class="pv-icon" src="/icons/jobs/peddler.webp" alt="" /> | **Logistician** | The same work, but **building sites first** (bridges and paved roads included), for the villagers of the Logistics Center, with their **wheelbarrow**: they fetch it in the morning and bring it back in the evening; while pushing it, they walk **50 % faster** and carry **6 kg** instead of 2 kg. |
+| <img class="pv-icon" src="/icons/jobs/peddler.webp" alt="" /> | **Logistician** | The same work, but **building sites first** (bridges and paved roads included), for the villagers of the Logistics Center, with their **wheelbarrow**: they fetch it in the morning and bring it back in the evening; while pushing it, they walk **50 % faster** and carry **8 kg** instead of 2 kg. |
 
 Villagers under 1 year old are a <img class="pv-res" src="/icons/jobs/child.webp" alt="" /> **Child**: they do not work.
 
