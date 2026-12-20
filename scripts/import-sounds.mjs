@@ -5,13 +5,17 @@
 // - vrais enregistrements : Assets/PicnessValley/Resources/Sounds/<Id>/*.wav (encodés) ou *.mp3 (copiés tels quels) ;
 // - sons de fichiers des tâches : Assets/PicnessValley/Art/Sounds/*.wav ;
 // - sons fabriqués par le jeu : ArtSource/Sounds/Bank/ (et Weather/), écrits par le menu Unity
-//   « Picness Valley > Sons > Exporter la banque de sons » : le relancer avant ce script après un changement de son.
+//   « Picness Valley > Sons > Exporter la banque de sons » : le relancer avant ce script après un changement de son ;
+//   un son de game-synth.mjs absent de la banque y est refabriqué ;
+// - voix de Zebor : Resources/Sounds/Zebor/*.wav, un fichier par phrase qui garde son nom (public/sounds/zebor/) :
+//   src/data/zebor.json donne le texte et l'occasion de chacun.
 // Les .wav sont encodés en MP3 (lamejs). La liste de ce qui a été copié va dans src/data/sounds.json.
 import { createRequire } from 'node:module';
 import vm from 'node:vm';
 import { mkdir, readdir, readFile, writeFile, copyFile, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
+import { GAME_SYNTH } from './game-synth.mjs';
 
 // lamejs 1.2.1 cannot be required file by file (known "MPEGMode is not defined" bug): its single-file build
 // lame.all.js is run in its own context, which defines the lamejs object.
@@ -25,7 +29,7 @@ const out = resolve('public/sounds');
 const manifest = {};
 
 /** Sounds of the bank replaced in the game by real recordings (Resources/Sounds/<Id>), or no longer played. */
-const SKIPPED_BANK = new Set(['Axe', 'Pickaxe', 'Birth', 'Kiss', 'TreeFall', 'BirdCall', 'Coit', 'River', 'Thunder', 'Owl', 'Voice']);
+const SKIPPED_BANK = new Set(['Axe', 'Pickaxe', 'Birth', 'Kiss', 'TreeFall', 'BirdCall', 'Coit', 'River', 'Thunder', 'Owl', 'Voice', 'UiHover']);
 /** Task sounds of Art/Sounds still heard in the game (the others are replaced by the bank). */
 const TASK_SOUNDS = { TownBirds: 'Birds', TownBush: 'Bush', TownChop: 'Chop', TownDig: 'Dig', TownShovel: 'Field' };
 
@@ -85,7 +89,10 @@ function encodeMp3({ rate, channels }) {
 
 /** Encodes one wav and adds it to the manifest under its sound id (several files = variants). */
 async function addWav(group, id, source) {
-	const wav = readWav(await readFile(source));
+	await addSound(group, id, readWav(await readFile(source)));
+}
+
+async function addSound(group, id, wav) {
 	const name = `${id}${(manifest[group]?.[id]?.length ?? 0) + 1}.mp3`.replace(/[^A-Za-z0-9.]/g, '');
 	await mkdir(join(out, group), { recursive: true });
 	await writeFile(join(out, group, name), encodeMp3(wav));
@@ -113,6 +120,17 @@ for (const file of (await readdir(music)).filter((f) => f.endsWith('.mp3')).sort
 // Real recordings, one folder per sound id.
 const recordings = join(game, 'Assets/PicnessValley/Resources/Sounds');
 for (const id of (await readdir(recordings, { withFileTypes: true })).filter((d) => d.isDirectory()).map((d) => d.name).sort()) {
+	if (id === 'Zebor') {
+		await mkdir(join(out, 'zebor'), { recursive: true });
+		for (const file of await wavs(join(recordings, id))) {
+			const clip = basename(file, '.wav').replace(/^TownZebor/, '');
+			const wav = readWav(await readFile(join(recordings, id, file)));
+			await writeFile(join(out, 'zebor', `${clip}.mp3`), encodeMp3(wav));
+			(manifest.zebor ??= {})[clip] = [{ file: `/sounds/zebor/${clip}.mp3`, seconds: Math.round(wav.seconds * 10) / 10 }];
+			console.log('✓ zebor', clip);
+		}
+		continue;
+	}
 	for (const file of await wavs(join(recordings, id))) await addWav('recorded', id, join(recordings, id, file));
 	for (const file of (await readdir(join(recordings, id))).filter((f) => f.toLowerCase().endsWith('.mp3')).sort()) {
 		const name = `${id}${(manifest.recorded?.[id]?.length ?? 0) + 1}.mp3`;
@@ -134,6 +152,10 @@ const bank = join(game, 'ArtSource/Sounds/Bank');
 for (const file of await wavs(bank)) {
 	const id = basename(file, '.wav').replace(/_\d+$/, '');
 	if (!SKIPPED_BANK.has(id)) await addWav('bank', id, join(bank, file));
+}
+for (const [id, make] of Object.entries(GAME_SYNTH)) {
+	if (manifest.bank?.[id]) continue;
+	for (const wav of make()) await addSound('bank', id, wav);
 }
 for (const file of await wavs(join(bank, 'Weather'))) {
 	await addWav('weather', basename(file, '.wav').replace(/_\d+$/, ''), join(bank, 'Weather', file));

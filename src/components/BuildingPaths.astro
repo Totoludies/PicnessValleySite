@@ -1,0 +1,112 @@
+---
+// « Que construire avant ? » : le chemin le plus court jusqu'à quelques bâtiments, avec le coût de tout le chemin.
+// Calculé depuis src/data/buildings.ts. Usage : <BuildingPaths lang="fr" ids={['stone-house', 'fountain']} />
+import type { Lang } from '../i18n';
+import { building, type Building } from '../data/buildings';
+
+interface Props {
+	lang: Lang;
+	ids: string[];
+}
+
+const { lang, ids } = Astro.props;
+const text = {
+	fr: { goal: 'Pour débloquer', path: 'Terminez dans l\'ordre', cost: 'Coût du chemin', stone: 'pierres', log: 'bûches', free: 'gratuit', cell: 'une case de ' },
+	en: { goal: 'To unlock', path: 'Finish in this order', cost: 'Cost of the path', stone: 'stones', log: 'logs', free: 'free', cell: 'one tile of ' },
+}[lang];
+
+const rows = ids.map((id) => {
+	const goal = building(id);
+	const path: Building[] = [];
+	for (let b = goal.needs; b; b = building(b).needs) path.unshift(building(b));
+	const sum = (key: 'stone' | 'log') => path.reduce((n, b) => n + (b[key] ?? 0), 0);
+	return { goal, path, stone: sum('stone'), log: sum('log') };
+});
+const step = (b: Building) => (b.perCell ? text.cell + b.name[lang].toLowerCase() : b.name[lang].toLowerCase());
+---
+
+<div class="paths not-content">
+	<table>
+		<thead><tr><th>{text.goal}</th><th>{text.path}</th><th>{text.cost}</th></tr></thead>
+		<tbody>
+			{rows.map(({ goal, path, stone, log }) => (
+				<tr>
+					<td class="goal"><img src={`/icons/buildings/${goal.icon}.webp`} alt="" width="192" height="198" loading="lazy" /><strong>{goal.name[lang]}</strong></td>
+					<td>{path.map(step).join(' → ')}</td>
+					<td class="cost">
+						{log > 0 && <span>{log}<img src="/icons/items/log.webp" alt={text.log} width="24" height="24" /></span>}
+						{stone > 0 && <span>{stone}<img src="/icons/items/stone.webp" alt={text.stone} width="24" height="24" /></span>}
+						{log + stone === 0 && text.free}
+					</td>
+				</tr>
+			))}
+		</tbody>
+	</table>
+</div>
+
+<style>
+	.paths {
+		margin: 1.25rem 0 1.5rem;
+		overflow-x: auto;
+		border: 2px solid var(--pv-ink);
+		border-radius: 14px;
+		background: #fffaf0;
+		box-shadow: 0 3px 0 var(--pv-ink);
+	}
+
+	table {
+		width: 100%;
+		min-width: 460px;
+		border-collapse: collapse;
+		line-height: 1.35;
+		color: var(--pv-ink);
+	}
+
+	th {
+		padding: 10px 12px;
+		text-align: left;
+		color: var(--pv-parchment-light);
+		background: var(--pv-wood);
+	}
+
+	td {
+		padding: 6px 12px;
+		text-align: left;
+		border-top: 1px solid #ead9b5;
+	}
+
+	.paths .goal {
+		text-align: left;
+		white-space: nowrap;
+	}
+
+	.goal img {
+		display: inline-block;
+		width: 38px;
+		height: auto;
+		margin: 0 10px 0 0;
+		vertical-align: middle;
+	}
+
+	.cost span {
+		display: inline-flex;
+		align-items: center;
+		gap: 3px;
+		margin-right: 8px;
+		font-weight: 800;
+		white-space: nowrap;
+	}
+
+	.cost img {
+		width: 22px;
+		height: 22px;
+		margin: 0;
+		object-fit: contain;
+	}
+
+	@media (max-width: 40rem) {
+		.goal {
+			white-space: normal;
+		}
+	}
+</style>

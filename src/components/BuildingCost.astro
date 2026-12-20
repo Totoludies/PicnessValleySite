@@ -1,0 +1,50 @@
+---
+// Coût d'un bâtiment en petites images de ressources (src/data/buildings.ts). Usage : <BuildingCost lang="fr" id="simple-house" />
+import type { Lang } from '../i18n';
+import { building } from '../data/buildings';
+
+interface Props {
+	lang: Lang;
+	id: string;
+}
+
+const { lang, id } = Astro.props;
+const b = building(id);
+const text = {
+	fr: { free: 'gratuit', stone: ['pierre', 'pierres'], log: ['bûche', 'bûches'], cell: 'par case' },
+	en: { free: 'free', stone: ['stone', 'stones'], log: ['log', 'logs'], cell: 'per tile' },
+}[lang];
+const items = (['stone', 'log'] as const).filter((item) => b[item]).map((item) => ({ item, count: b[item]!, name: text[item][b[item]! > 1 ? 1 : 0] }));
+---
+
+<span class="cost">{items.length === 0 ? text.free : items.map(({ item, count, name }) => (
+	<span class="item">{count}<img src={`/icons/items/${item}.webp`} alt={name} title={name} width="24" height="24" /></span>
+))}{items.length > 0 && b.perCell && <span class="cell">{text.cell}</span>}</span>
+
+<style>
+	.cost {
+		display: inline-flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 2px 8px;
+	}
+
+	.item {
+		display: inline-flex;
+		align-items: center;
+		gap: 3px;
+		font-weight: 800;
+		white-space: nowrap;
+	}
+
+	.item img {
+		width: 24px;
+		height: 24px;
+		margin: 0;
+		object-fit: contain;
+	}
+
+	.cell {
+		white-space: nowrap;
+	}
+</style>

@@ -1,19 +1,36 @@
 ---
 title: Zebor, the dragon
-description: The invincible dragon guarding the valley of Picness, with its 3D model and animations.
+description: The dragon guarding the valley of Picness, his temper, his meals, his rages, his 3D model and animations.
 sidebar:
   order: 2
 ---
 
 import Model3D from '../../../../components/Model3D.astro';
+import ZeborVoices from '../../../../components/ZeborVoices.astro';
 
-The valley of Picness is guarded by **Zebor, the invincible dragon**. In exchange for the right to settle here, he demands to be fed human lives. If he is not satisfied, he will raze your village. It is up to you to organise your society so that your villagers agree to the ultimate sacrifice: that is what the [schools of thought](/en/wiki/factions/) are all about.
+The valley of Picness is guarded by **Zebor the dragon**. In exchange for the right to settle here, he demands to be fed human lives. If he is not satisfied, he will raze your village. It is up to you to organise your society so that your villagers agree to the ultimate sacrifice: that is what the [schools of thought](/en/wiki/factions/) are all about.
 
 <Model3D
 	title="Zebor"
 	src="dragon"
-	caption="Idle, nap, take-off, flight and landing: the dragon's five animations."
+	caption="Pick an animation: idle, nap, take-off, flight, landing, or his fall if he loses all his health."
 />
+
+## What he expects from you
+| When | What he wants | Otherwise |
+|---|---|---|
+| When you arrive | That you listen: he welcomes you | |
+| Start of year 2 | A finished [sacrifice square](/en/wiki/batiments/#general-buildings) | He [attacks](/en/wiki/evenements/#the-dragon-attack) |
+| One year later, then every year | A [meal](/en/wiki/evenements/#zebors-meal): 6, 12 or 20 % of the population depending on difficulty | He attacks |
+
+In return, he drives off [bandits](/en/wiki/evenements/#the-bandit-raid): he is the only one who can hurt them. All the rules and figures are on the [Events](/en/wiki/evenements/) page.
+
+## He talks!
+Zebor comments on village life, with his voice and his bubbles. A sample, while he enjoys his meal:
+
+<ZeborVoices lang="en" moments={['tastes']} titles={false} />
+
+All his lines are on the [Zebor's speech bubbles](/en/wiki/bulles-de-zebor/) page.
 
 ## His life in the valley
 Zebor has his own spot on the map, sometimes on top of a plateau. There he switches between:
@@ -26,12 +43,13 @@ Zebor has his own spot on the map, sometimes on top of a plateau. There he switc
 
 His flight always passes **over your villagers' starting point**. He follows the game speed: he stops when paused and races at ×20.
 
+## His card and health
+A **left click** on Zebor opens his card, with his portrait, what he is doing and his **1000 health points**, ten times a villager's.
+
+He can die, but not yet in a normal game: only the developer mode (F12) hurts him. What happens next is described in [Zebor's death](/en/wiki/evenements/#zebors-death).
+
 ## His size
 - Sitting, the top of his head is **11.7 m** high, two and a half times a house's height; 13.1 m with the horns and the top of the wings.
 - In flight, his wings span about **25 m**.
 
-A young stone [Zebor Statue](/en/wiki/batiments/#general-buildings) can decorate your village.
-
-:::note[In development]
-For now, Zebor is scenery: he blocks neither buildings nor villagers, he cannot be selected, and he does not claim his tribute yet.
-:::
+A young stone [Zebor Statue](/en/wiki/batiments/#sculptures) can decorate your village: it turns those who walk past it into **Deists**, hence willing to be his meal.

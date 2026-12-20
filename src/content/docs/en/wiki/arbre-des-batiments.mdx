@@ -1,0 +1,42 @@
+---
+title: Building tree
+description: The complete building tree of Picness Valley, what each building unlocks, its cost, its building time and the order to get there.
+sidebar:
+  order: 4
+---
+
+import BuildingTree from '../../../../components/BuildingTree.astro';
+import BuildingPaths from '../../../../components/BuildingPaths.astro';
+
+A game starts with **three buildings**. All the others are unlocked by building: **finish a building for the first time**, and those that depend on it join the building bar.
+
+Read the tree **from the bottom up** (from the top down on a phone). Under each name: its cost and its [building time](/en/wiki/batiments/#all-buildings-at-a-glance) for one villager. Click one to open its description.
+
+<BuildingTree lang="en" />
+
+## The rules
+- A building counts once its **construction is finished**; a building site unlocks nothing. For a road, the **first tile laid** is enough.
+- Unlocking is **permanent**: destroying the building, or losing it in a fire, takes nothing back. It is kept in the save.
+- Each time, a message with a sound announces it, and a **"New!"** badge marks the buttons concerned.
+- The **seven categories** of the building bar are visible from the start; a category that is still empty says so when hovered.
+- The **town hall** and the **sacrifice square** are unique: only one of each per village.
+- **Upgrading** a simple house into a stone house comes with the stone house.
+
+## What to build first?
+The shortest way to the buildings at the top of the tree:
+
+<BuildingPaths lang="en" ids={['sacrifice-square', 'stone-house', 'stone-mine', 'zebor-statue', 'fountain', 'fence', 'square', 'stone-bridge', 'logistics-center', 'berry-hut']} />
+
+:::tip[Where to start?]
+The **simple house** first: it opens the town hall, hence half of the tree, and the sacrifice square that [Zebor](/en/wiki/evenements/#zebors-visit) expects by year 2. The **small storage area** alone opens all the food, firewood and logistics.
+:::
+
+## In the game
+The **Building tree** button <img class="pv-icon" src="/icons/events/building-tree.webp" alt="" /> is at the very bottom of the building bar, next to **Destroy**. The window shows a tree that follows the seasons: leaves and blossom, autumn colours, snow.
+
+- An **unlocked** building is in colour, among the leaves: click it to build it.
+- A **locked** building is an ink sketch with a padlock, at the end of a bare branch.
+- A **golden ring** surrounds those that opened new branches.
+- A gauge counts the unlocked buildings, **out of 21**: decorations are two groups there, and the four sculptures a single one.
+
+![The Building tree window at the start of a game](/ui/screens/building-tree.webp)

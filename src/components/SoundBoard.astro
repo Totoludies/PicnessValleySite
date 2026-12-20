@@ -8,7 +8,7 @@ import sounds from '../data/sounds.json';
 
 interface Props {
 	lang: Lang;
-	group: 'music' | 'ambience' | 'weather' | 'villagers' | 'interface';
+	group: 'music' | 'ambience' | 'weather' | 'villagers' | 'danger' | 'interface';
 }
 
 type Entry = { from: string; id: string; fr: string; en: string; loop?: boolean };
@@ -25,10 +25,13 @@ const GROUPS: Record<Props['group'], Entry[]> = {
 		{ from: 'music', id: 'Winter1', fr: 'Hiver, morceau 1', en: 'Winter, track 1' },
 		{ from: 'music', id: 'Winter2', fr: 'Hiver, morceau 2', en: 'Winter, track 2' },
 		{ from: 'music', id: 'Night', fr: 'La nuit', en: 'Night' },
+		{ from: 'music', id: 'Dragon', fr: "L'attaque du dragon et des bandits", en: 'Dragon and bandit attack' },
 	],
 	ambience: [
 		{ from: 'files', id: 'Birds', fr: 'Oiseaux', en: 'Birds', loop: true },
 		{ from: 'recorded', id: 'BirdCall', fr: "Cris d'oiseaux", en: 'Bird calls' },
+		{ from: 'recorded', id: 'BirdFlap', fr: "Oiseau qui s'envole", en: 'Bird taking off' },
+		{ from: 'recorded', id: 'GooseHonk', fr: "Cris des oies, à l'automne", en: 'Geese honking in autumn' },
 		{ from: 'bank', id: 'Crickets', fr: 'Grillons, la nuit', en: 'Crickets at night', loop: true },
 		{ from: 'recorded', id: 'River', fr: 'Rivière', en: 'River', loop: true },
 		{ from: 'bank', id: 'Fire', fr: 'Feu qui crépite', en: 'Crackling fire', loop: true },
@@ -64,17 +67,29 @@ const GROUPS: Record<Props['group'], Entry[]> = {
 		{ from: 'recorded', id: 'ChildLaugh', fr: 'Rires d\'enfants', en: 'Children\'s laughter' },
 		{ from: 'recorded', id: 'Splash', fr: 'Baignade des enfants', en: 'Children bathing' },
 		{ from: 'recorded', id: 'LeafKick', fr: 'Coups de pied dans les feuilles', en: 'Kicking fallen leaves' },
+		{ from: 'recorded', id: 'Clap', fr: 'Applaudissements pour les sacrifiés', en: 'Applause for the sacrificed' },
 		{ from: 'recorded', id: 'Birth', fr: 'Pleurs de naissance', en: 'Newborn crying' },
 		{ from: 'bank', id: 'Death', fr: "Mort d'un habitant", en: "A villager's death" },
 	],
+	danger: [
+		{ from: 'recorded', id: 'TownBell', fr: "La cloche d'alarme de l'hôtel de ville", en: 'The alarm bell of the town hall' },
+		{ from: 'recorded', id: 'DragonFire', fr: 'Zebor crache le feu', en: 'Zebor breathes fire' },
+		{ from: 'recorded', id: 'BuildingFire', fr: 'Bâtiment en flammes', en: 'Building on fire', loop: true },
+		{ from: 'recorded', id: 'BuildingFall', fr: "Bâtiment qui s'effondre", en: 'Collapsing building' },
+		{ from: 'recorded', id: 'ScreamMan', fr: 'Cris d\'un homme en feu', en: 'Screams of a burning man' },
+		{ from: 'recorded', id: 'ScreamWoman', fr: 'Cris d\'une femme en feu', en: 'Screams of a burning woman' },
+		{ from: 'bank', id: 'ClubHit', fr: 'Coup de gourdin des bandits', en: "Bandits' club hit" },
+		{ from: 'recorded', id: 'DragonFall', fr: 'Zebor tombe du ciel', en: 'Zebor falls from the sky' },
+		{ from: 'recorded', id: 'DragonDeath', fr: 'Mort de Zebor', en: "Zebor's death" },
+	],
 	interface: [
 		{ from: 'bank', id: 'UiClick', fr: 'Clic', en: 'Click' },
-		{ from: 'bank', id: 'UiHover', fr: 'Survol d\'un bouton', en: 'Button hover' },
 		{ from: 'bank', id: 'UiOpen', fr: 'Ouverture de fenêtre', en: 'Window opens' },
 		{ from: 'bank', id: 'UiClose', fr: 'Fermeture de fenêtre', en: 'Window closes' },
 		{ from: 'bank', id: 'Place', fr: "Pose d'un bâtiment", en: 'Placing a building' },
 		{ from: 'bank', id: 'Rotate', fr: 'Rotation (touche R)', en: 'Turning (R key)' },
 		{ from: 'bank', id: 'BuildingDone', fr: 'Construction terminée', en: 'Construction finished' },
+		{ from: 'bank', id: 'Unlock', fr: 'Nouveau bâtiment débloqué', en: 'New building unlocked' },
 		{ from: 'bank', id: 'Error', fr: 'Erreur', en: 'Error' },
 		{ from: 'bank', id: 'Pause', fr: 'Pause', en: 'Pause' },
 		{ from: 'bank', id: 'Resume', fr: 'Reprise', en: 'Resume' },
@@ -246,6 +261,7 @@ const fileName = (name: string, file: string) =>
 	.sound--autumn { --tint: #fbe3c2; }
 	.sound--winter { --tint: #e7f1fa; }
 	.sound--night { --tint: #d9def0; }
+	.sound--dragon { --tint: #f6cfc0; }
 
 	.sound__main {
 		display: flex;

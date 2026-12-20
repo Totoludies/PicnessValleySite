@@ -7,9 +7,9 @@ import { OutlineEffect } from 'three/addons/effects/OutlineEffect.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
 /** Clips joués une seule fois (le personnage reste sur la dernière pose). */
-const ONCE_CLIPS = new Set(['Death', 'TakeOff', 'Land']);
+const ONCE_CLIPS = new Set(['Death', 'TakeOff', 'Land', 'Crash', 'Collapse', 'Dive']);
 /** Ordre d'affichage des boutons ; les clips inconnus suivent, par ordre alphabétique. */
-const CLIP_ORDER = ['Idle', 'Walk', 'Run', 'Carry', 'Push', 'Work', 'Hammer', 'HammerGround', 'Chop', 'Fell', 'Split', 'Mine', 'Dig', 'Uproot', 'Rake', 'Forage', 'Pick', 'Plant', 'PlantTree', 'TakeTool', 'Kiss', 'Sit', 'SitBench', 'WarmHands', 'SleepGround', 'Cheer', 'NetSwing', 'Splash', 'Kick', 'PatSnow', 'Throw', 'Death', 'Sleep', 'TakeOff', 'Fly', 'Land'];
+const CLIP_ORDER = ['Idle', 'Walk', 'Run', 'Carry', 'Push', 'Work', 'Hammer', 'HammerGround', 'Chop', 'Fell', 'Split', 'Mine', 'Dig', 'Uproot', 'Rake', 'Forage', 'Pick', 'Plant', 'PlantTree', 'TakeTool', 'Pave', 'Kiss', 'Sit', 'SitBench', 'WarmHands', 'SleepGround', 'Cheer', 'NetSwing', 'Splash', 'Kick', 'PatSnow', 'Throw', 'Pray', 'Clap', 'Sermon', 'Nod', 'BurnRun', 'Dive', 'BanditIdle', 'BanditWalk', 'BanditRun', 'BanditAttack', 'Death', 'Sleep', 'TakeOff', 'Fly', 'Land', 'Struck', 'Fall', 'Crash', 'Collapse'];
 /** Matériaux sans contour (feuilles fines : le contour de la face arrière traverserait la face avant). */
 const NO_OUTLINE = new Set(['TownToonDragonWing']);
 /** Villager growth, as in the game (TownWalker, ADR 0133): 1/3 of the adult size at birth, adult at 1 year (TownWalker.ADULT_YEARS). */
@@ -332,7 +332,8 @@ class Viewer {
 		cam.updateProjectionMatrix();
 
 		const fov = THREE.MathUtils.degToRad(this.camera.fov);
-		const dist = (Math.hypot(size.x, size.z) * 0.5 + height * 0.5) / Math.tan(fov / 2) * 0.72;
+		// The second distance keeps tall, thin models whole, hat included.
+		const dist = Math.max((Math.hypot(size.x, size.z) * 0.5 + height * 0.5) * 0.72, height * 0.6) / Math.tan(fov / 2);
 		this.home.target.set(0, height * 0.45, 0);
 		this.home.pos.set(dist * 0.62, height * 0.45 + dist * 0.42, dist * 0.68);
 		this.controls.minDistance = dist * 0.35;

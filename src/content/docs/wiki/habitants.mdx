@@ -8,7 +8,7 @@ sidebar:
 import IconCards from '../../../components/IconCards.astro';
 import Model3D from '../../../components/Model3D.astro';
 
-Chaque habitant a un nom, une taille et un caractère qui lui sont propres. Il vit sa vie tout seul : vous lui donnez un métier ou un ordre, il s'occupe du reste. Sa tenue dépend de son [courant de pensée](/wiki/factions/), tiré au hasard à sa naissance.
+Chaque habitant a un nom, une taille, un poids et un caractère qui lui sont propres. Un enfant prend le **nom de famille** de son père ou de sa mère, une chance sur deux. Il vit sa vie tout seul : vous lui donnez un métier ou un ordre, il s'occupe du reste. Sa tenue dépend de son [courant de pensée](/wiki/factions/), tiré au hasard à sa naissance, et peut changer si son opinion change.
 
 Un habitant sur deux est une femme : elle porte la même tenue, avec une poitrine. Chacun a aussi sa coiffure (cheveux courts, courts avec raie sur le côté, mi-longs ou queue de cheval pour un homme ; cheveux longs à frange, tresses, carré ou chignon pour une femme), sa couleur de cheveux (noirs, bruns, blonds ou bleus) et d'yeux (noirs, marron, bleus ou verts), tirées au hasard quel que soit son courant. Choisissez le courant, le sexe, la coiffure et les couleurs dans le lecteur.
 
@@ -18,7 +18,7 @@ Les **4 habitants du départ**, deux femmes et deux hommes, ont entre 18 et 30 a
 	title="Un habitant"
 	variants={[
 		{ src: 'villager-blue', label: 'Déistes', icon: '/icons/factions/deists.webp' },
-		{ src: 'villager-yellow', label: 'Libéraux', icon: '/icons/factions/liberals.webp' },
+		{ src: 'villager-yellow', label: 'Capitalistes', icon: '/icons/factions/liberals.webp' },
 		{ src: 'villager-green', label: 'Bayésiens', icon: '/icons/factions/bayesians.webp' },
 		{ src: 'villager-red', label: 'Révoltés', icon: '/icons/factions/rebels.webp' },
 	]}
@@ -42,27 +42,29 @@ Les enfants libres jouent près de chez eux, jusqu'à trois ou quatre ensemble. 
 | Printemps | Papillons au filet, chat |
 | Été | Baignade près de la berge, chat |
 | Automne | Coups de pied dans les feuilles mortes, chat |
-| Hiver | Bonshommes de neige (ils fondent au printemps) et boules de neige |
+| Hiver | Bonshommes de neige (ils fondent à la toute fin de l'hiver) et boules de neige |
 
-Ces jeux sont purement visuels : ni danger, ni effet sur les jauges. L'heure du coucher ou un besoin pressant les arrête.
+Ces jeux sont purement visuels : ni danger, ni effet sur les jauges. L'heure du coucher, un besoin pressant ou une attaque les arrête.
 
 ## Les jauges
 | | Jauge | Ce qu'il faut savoir |
 |---|---|---|
-| <img class="pv-icon" src="/icons/needs/health.webp" alt="" /> | **Points de vie** | 100 par habitant. Arriver à 0 est la seule cause de mort. |
+| <img class="pv-icon" src="/icons/needs/health.webp" alt="" /> | **Points de vie** | 100 par habitant. À 0, il meurt : de faim, de froid, brûlé ou sous les coups d'un bandit. |
 | <img class="pv-icon" src="/icons/needs/food.webp" alt="" /> | **Faim** | Baisse moins vite en dormant, plus vite au travail. Sous 50 %, il va manger ; sous 30 %, il perd des points de vie. |
 | <img class="pv-icon" src="/icons/needs/cold.webp" alt="" /> | **Chaleur** | Suit la température qu'il ressent. Sous 30 %, il va se réchauffer et perd des points de vie. |
 | <img class="pv-icon" src="/icons/needs/energy.webp" alt="" /> | **Énergie** | Le travail fatigue. Sous 10 %, il s'arrête pour se reposer ; seul le sommeil la remplit. |
 
 :::caution[Les habitants peuvent mourir]
-Affamé **ou** gelé (jauge sous 30 %), un habitant perd 0,5 point de vie par seconde ; affamé **et** gelé, trois fois plus vite. Il les regagne quand sa faim et sa chaleur sont toutes les deux au moins à 50 %. Le détail est sur la page [Mécaniques de jeu](/wiki/mecaniques/).
+Affamé **ou** gelé (jauge sous 30 %), un habitant perd 0,5 point de vie par seconde ; affamé **et** gelé, trois fois plus vite. En feu, il en perd 5 par seconde jusqu'à ce qu'il plonge dans l'eau. Il les regagne quand sa faim et sa chaleur sont toutes les deux au moins à 50 %. Le détail est sur la page [Mécaniques de jeu](/wiki/mecaniques/).
 :::
 
 ## Une journée d'habitant
 - Le jour, il travaille, mange quand il a faim et rentre se réchauffer quand il a froid.
 - Fatigué, il se repose chez lui ou sur un **banc**.
-- Le soir, entre 22 h 30 et 23 h 30, il **va se coucher** et dort 7 heures ; les enfants dorment de 21 h à 7 h. Sans maison, il dort par terre.
+- Le soir, entre 22 h 30 et 23 h 30, il **va se coucher** et dort 7 heures ; les enfants dorment de 21 h à 7 h. Sans maison, il va se coucher **autour du feu de camp**, une place chacun, ou par terre s'il n'y en a pas.
 - Sous la pluie, il se **mouille** et a plus froid jusqu'à ce qu'il sèche.
+- S'il croise le **maire** et ne pense pas comme lui, il s'arrête écouter son sermon. S'il croise un **cortège de sacrifiés**, il applaudit.
+- Devant un **bandit** à moins de 18 m, il lâche tout et court se cacher chez lui (voir [Évènements](/wiki/evenements/#lattaque-des-bandits)).
 
 ### Les bulles
 Une bulle au-dessus de sa tête montre ce qui se passe, ou ce qui lui manque :
@@ -84,12 +86,18 @@ Une bulle au-dessus de sa tête montre ce qui se passe, ou ce qui lui manque :
 		{ icon: '/icons/bubbles/love.webp', title: 'Amour', text: 'Un nouveau couple.' },
 		{ icon: '/icons/bubbles/pregnant.webp', title: 'Enceinte', text: 'Un bébé arrive dans 3 jours.' },
 		{ icon: '/icons/bubbles/newborn.webp', title: 'Naissance', text: 'Bienvenue au bébé !' },
+		{ icon: '/icons/bubbles/mayor.webp', title: 'Maire', text: 'Il part devenir maire.' },
+		{ icon: '/icons/bubbles/prayer.webp', title: 'Prière', text: 'Il marche vers la place du sacrifice.' },
+		{ icon: '/icons/bubbles/applause.webp', title: 'Applaudissements', text: 'Il salue les sacrifiés.' },
+		{ icon: '/icons/bubbles/banditflag.webp', title: 'Bandits !', text: 'Il fuit les bandits.' },
+		{ icon: '/icons/bubbles/burning.webp', title: 'En feu', text: "Il court vers l'eau." },
 		{ icon: '/icons/bubbles/death.webp', title: 'Mort', text: 'Un habitant nous a quittés.' },
 	]}
 />
 
 ## Comment un habitant choisit quoi faire
 Dans l'ordre :
+1. **Le danger** : éteindre le feu qui le brûle, sonner l'alarme s'il est maire, fuir les bandits.
 1. **Votre ordre**, sauf s'il a très faim (s'il peut trouver à manger), très froid ou s'il est fatigué.
 2. S'il porte des objets, il les **dépose** dans un stockage.
 3. Faim sous 50 % : il **va manger**, chez lui, dans un stockage, sinon la nourriture laissée au sol. S'il a les mains pleines, il mange d'abord la nourriture qu'il porte, puis range ou pose le reste.
@@ -102,10 +110,11 @@ Dans l'ordre :
 
 ## Couples et familles
 - **Se mettre en couple** : un homme et une femme adultes et libres, à 5 cases ou moins l'un de l'autre, peuvent s'arrêter et **s'embrasser**. Ils sont alors en couple. Le couple s'installe dans la même maison, quitte à échanger sa place avec un célibataire.
-- **Grossesse** : quand la femme dort dans la même maison que son conjoint, le couple a une nuit d'amour une fois sur trois (la maison tremble !), et une fois sur deux elle tombe enceinte : une chance sur six par nuit en tout. La grossesse dure **3 jours**, pendant lesquels elle se fatigue plus vite.
+- **Grossesse** : quand la femme dort dans la même maison que son conjoint, le couple a une nuit d'amour une fois sur deux (la maison tremble !), et 6 fois sur 10 elle tombe enceinte : **30 % de chance par nuit** en tout. La grossesse dure **3 jours**, pendant lesquels elle se fatigue plus vite.
 - **Naissance** : le bébé naît près de sa mère et habite chez elle s'il reste de la place. **Une fois sur trois, ce sont des jumeaux.** Le sexe des bébés tend à équilibrer filles et garçons du village.
+- **Majorité** : à 1 an, l'enfant devient adulte. Un message l'annonce : il peut travailler, se mettre en couple… et être choisi par Zebor.
 - Une femme a au plus **7 enfants**, et se repose quelques jours après chaque accouchement (3 jours, puis un de plus à chaque fois).
-- Des messages annoncent chaque couple, grossesse, naissance et mort ; un clic dessus montre l'habitant.
+- Des messages annoncent chaque couple, grossesse, naissance, majorité et mort ; un clic dessus montre l'habitant.
 
 ## La fiche d'un habitant
 Un clic sur un habitant ouvre sa fiche, avec une **photo** de sa tête filmée en direct, son nom, son métier, son activité, sa maison et quatre onglets :
@@ -113,18 +122,22 @@ Un clic sur un habitant ouvre sa fiche, avec une **photo** de sa tête filmée e
 | Onglet | Ce qu'il montre |
 |---|---|
 | **Personnage** | Ses jauges (points de vie, énergie, faim, chaleur), avec des flèches qui montrent si elles montent ou baissent, et la température qu'il ressent. |
-| **Inventaire** | Sa photo en pied, l'**outil** qu'il a en main et ce qu'il porte dans sa **sacoche** ou sa brouette (voir [Mécaniques](/wiki/mecaniques/#capacité-de-port)). |
-| **Statistiques** | Ses traits tirés à la naissance : taille, corpulence, réserves, récupération, appétit, sensibilité au froid… |
-| **Social** | Son conjoint, son père, sa mère et ses enfants, et la maison où il va emménager. |
+| **Inventaire** | Sa photo en pied, l'**outil** qu'il a en main et ce qu'il porte dans sa **sacoche**, tenue par une ceinture, ou sa brouette (voir [Mécaniques](/wiki/mecaniques/#capacité-de-port)). |
+| **Statistiques** | Sa **taille** en centimètres, son **poids** en kilos, et ses traits tirés à la naissance : réserve de nourriture, appétit, réserve de chaleur, sensibilité au froid… Un homme mesure 174 cm en moyenne, une femme 164 cm. L'énergie est la même pour tous. |
+| **Social** | Son **opinion** : une boussole et quatre jauges montrent ses 100 points, partagés entre les [courants de pensée](/wiki/factions/). Puis son conjoint, son père, sa mère et ses enfants, et la maison où il va emménager. |
 
-La **plume** après son nom permet de changer son prénom et son nom. La fiche se ferme s'il meurt.
+La **plume** après son nom permet de changer son prénom et son nom. La fiche se ferme s'il meurt. Le **maire** a un statut à part, et porte une **écharpe violette** qu'on reconnaît de loin.
 
 Sous la jauge de chaleur (onglet Personnage), deux boutons changent la caméra :
 - **Suivre le villageois** : la caméra l'accompagne ; elle attend à la porte quand il entre chez lui. Le suivi s'arrête dès que vous déplacez la caméra (le zoom et la rotation ne l'arrêtent pas), ou en fermant la fiche.
 - **Vue à la première personne** : le village vu par ses yeux. Les flèches de la fiche passent aux yeux du villageois suivant ; une touche de déplacement, la fermeture de la fiche ou son entrée dans une maison ramène la vue de dessus.
 
 ## Choisir la maison d'un habitant
-Les habitants trouvent seuls une maison, mais vous pouvez la choisir pour eux. Sur la fiche d'une maison, le bouton **« … »** à côté d'un habitant ouvre la **fenêtre des maisons** :
+Les habitants trouvent seuls une maison, mais vous pouvez la choisir pour eux, de deux façons.
+
+**Depuis l'onglet Habitations** de la fenêtre de la population, glissez un habitant d'une maison à l'autre. S'il reste de la place, il emménage ; si la maison est pleine, déposez-le sur un habitant pour échanger leurs places. La maison visée devient verte ou rouge, et l'étiquette sous la souris dit ce qui va se passer. Les habitants sans maison sont en bas de la liste.
+
+**Depuis une maison** : sur sa fiche, le bouton **« … »** à côté d'un habitant ouvre la **fenêtre des maisons** :
 - toutes les maisons du village, triées par nom, avec leur occupation et la mention « Actuelle » (la sienne) ou « Suspendue » ;
 - un clic sur une maison la déplie : photo, nom et situation de chaque occupant (« Enfant de … », « En couple avec … », « Célibataire ») ;
 - **Emménager** l'y envoie s'il reste de la place ; **Échanger** lui fait prendre la place d'un occupant, qui part dans sa maison à lui.
@@ -134,7 +147,8 @@ Un habitant qui vit avec son conjoint **déménage avec lui** (il faut alors deu
 **Emménager prend un trajet** : un habitant qui reçoit une maison, qu'il l'ait trouvée seul ou que vous l'ayez choisie, s'y rend avec une **bulle maison** au-dessus de la tête et n'y habite qu'une fois entré. Sa place lui est gardée en chemin et il n'est pas compté « Sans habitation ». Un ordre de déménagement passe avant vos autres ordres, sauf faim, froid ou fatigue pressants. Si la maison est détruite ou suspendue en route, il en cherche une autre. Un nouveau-né, lui, habite d'office chez sa mère s'il y a de la place.
 
 ## La fenêtre de la population
-La barre à droite de la frise des saisons compte les habitants vivants et ouvre une fenêtre à trois onglets (une barre de défilement apparaît quand une liste déborde) :
+La barre en haut à droite, sous la barre du temps, compte les habitants vivants et ouvre une fenêtre à quatre onglets (une barre de défilement apparaît quand une liste déborde) :
 - **Villageois** (F2) : la liste de tous les habitants, avec leur métier ; un clic sur un nom le montre.
 - **Métiers** (F3) : le nombre d'habitants par métier, avec des flèches pour en ajouter ou en retirer et un cadenas pour bloquer un métier (voir [Métiers](/wiki/metiers/)).
 - **Statistiques** (F4) : temps de jeu, nombre de morts, répartition par courant de pensée, hommes et femmes, adultes et enfants, et un graphique de l'**évolution de la population** (1 an, 5 ans, 10 ans ou depuis le début).
+- <img class="pv-res" src="/icons/events/hud-homes.webp" alt="" /> **Habitations** : toutes les maisons et leurs habitants, avec leur photo, leur situation et leur métier, à déplacer d'une maison à l'autre.

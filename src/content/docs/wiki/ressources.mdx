@@ -1,6 +1,6 @@
 ---
 title: Ressources
-description: Bois, pierre, nourriture, champignons et souches dans Picness Valley.
+description: Bois, pierre, fer, cristaux, nourriture et souches dans Picness Valley, et où les trouver.
 sidebar:
   order: 4
 ---
@@ -14,7 +14,9 @@ Le compteur en haut à gauche de l'écran montre ce que contient le village : pi
 |---|---|---|---|
 | <img class="pv-icon" src="/icons/items/log.webp" alt="" /> | **Bûches** | Arbres abattus par les bûcherons et les gardes forestiers | Construire ; se fendent en bois de chauffe |
 | <img class="pv-icon" src="/icons/items/wood.webp" alt="" /> | **Bois de chauffe** | Atelier de coupe de bois (1 bûche = 2 bois de chauffe) | Chauffer les maisons, alimenter les feux de camp |
-| <img class="pv-icon" src="/icons/items/stone.webp" alt="" /> | **Pierre** | Rochers cassés par les mineurs | Construire, paver les routes, ponts de pierre |
+| <img class="pv-icon" src="/icons/items/stone.webp" alt="" /> | **Pierre** | Rochers cassés par les ramasseurs de pierre, mines sur une carrière de pierre | Construire, paver les routes, ponts de pierre, sculptures |
+| <img class="pv-icon" src="/icons/items/iron.webp" alt="" /> | **Fer** | Mines sur une carrière de fer | Rien pour l'instant : mettez-en de côté |
+| <img class="pv-icon" src="/icons/items/crystals.webp" alt="" /> | **Cristaux** | Mines sur une carrière de cristaux | Rien pour l'instant : mettez-en de côté |
 | <img class="pv-icon" src="/icons/items/berry.webp" alt="" /> | **Baies** | Buissons, cueillis par les cueilleurs et les maraîchers | Nourriture : **50 calories** |
 | <img class="pv-icon" src="/icons/items/mushroom.webp" alt="" /> | **Champignons** | Touffes qui poussent près des arbres en automne | Nourriture : **40 calories** |
 | <img class="pv-icon" src="/icons/items/potato.webp" alt="" /> | **Pommes de terre** | Champs, récoltés toute l'année | Nourriture : **30 calories** |
@@ -23,7 +25,7 @@ Le compteur en haut à gauche de l'écran montre ce que contient le village : pi
 Une jauge de faim pleine vaut **100 calories**. Au survol de l'icône d'un aliment, dans une fiche, ses calories s'affichent.
 
 :::caution[Récolter sans stockage]
-Sans stockage ni chantier qui ait de la place, baies, pierres et bûches sont **laissées au sol** là où elles sont récoltées, tant qu'il y en a moins de **20** du même objet par terre. Au-delà, la récolte s'arrête : construisez vite un stockage.
+Sans stockage ni chantier qui ait de la place, baies, pierres et bûches sont **laissées au sol** là où elles sont récoltées, tant qu'il y en a moins de **100** du même objet par terre. Au-delà, la récolte s'arrête : construisez vite un stockage.
 :::
 
 ## Sur la carte
@@ -49,6 +51,33 @@ Un arbre adulte abattu donne **5 bûches**, laissées au sol dans le sens de sa 
 | Petit | 1 |
 
 Chaque récolte donne 1 pierre, et le rocher **rapetisse** à mesure qu'on le casse. Il disparaît quand il est vide.
+
+### Carrières
+<Model3D
+	title="Les carrières"
+	variants={[
+		{ src: 'quarry-stone', label: 'Pierre', icon: '/icons/items/stone.webp' },
+		{ src: 'quarry-iron', label: 'Fer', icon: '/icons/items/iron.webp' },
+		{ src: 'quarry-crystal', label: 'Cristaux', icon: '/icons/items/crystals.webp' },
+	]}
+	caption="De gros affleurements au pied des reliefs : on y pose une mine."
+/>
+
+| | Carrière | Sur la carte Classique | Ce qu'elle donne |
+|---|---|---|---|
+| <img class="pv-icon" src="/icons/quarries/quarry.webp" alt="" /> | **Pierre** | 3 | 1 pierre par trajet |
+| <img class="pv-icon" src="/icons/quarries/iron-quarry.webp" alt="" /> | **Fer** | 3 | 1 fer par trajet |
+| <img class="pv-icon" src="/icons/quarries/crystal-quarry.webp" alt="" /> | **Cristaux** | 2 | 1 cristal par trajet |
+
+Une carrière ne se casse pas à la pioche : il faut y construire une [mine](/wiki/batiments/#ressources), débloquée par l'hôtel de ville, puis y attacher **deux mineurs**. Elle ne s'épuise **jamais**. Le fer et les cristaux se rangent dans la petite aire de stockage ; ils n'ont pas encore d'usage.
+
+<Model3D
+	title="Fer et cristaux"
+	variants={[
+		{ src: 'iron', label: 'Fer', icon: '/icons/items/iron.webp' },
+		{ src: 'crystals', label: 'Cristaux', icon: '/icons/items/crystals.webp' },
+	]}
+/>
 
 ### Buissons à baies
 <Model3D
@@ -78,6 +107,6 @@ Chaque récolte donne 1 pierre, et le rocher **rapetisse** à mesure qu'on le ca
 Des touffes d'herbe haute décorent la carte. Elles bougent avec le vent et suivent les saisons, sans se récolter.
 
 ### Rivières et lacs
-Des rivières et des lacs traversent certaines cartes. On les franchit par des [ponts](/wiki/batiments/#voiries). En plein hiver, une rivière entièrement gelée se traverse à pied.
+Des rivières et des lacs traversent certaines cartes. On les franchit par des [ponts](/wiki/batiments/#voiries). En plein hiver, une rivière entièrement gelée se traverse à pied. Un habitant en feu y plonge pour s'éteindre.
 
 Un clic sur un arbre, un rocher, un buisson ou des champignons ouvre sa fenêtre, avec ce qu'il lui reste. Le clic vise ce qu'on voit : un arbre par son tronc et son feuillage, et un cercle au sol montre ce qui est visé.

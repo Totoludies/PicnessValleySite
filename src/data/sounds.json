@@ -10,6 +10,11 @@
 				"file": "/sounds/music/Autumn2.mp3"
 			}
 		],
+		"Dragon": [
+			{
+				"file": "/sounds/music/Dragon.mp3"
+			}
+		],
 		"Intro": [
 			{
 				"file": "/sounds/music/Intro.mp3"
@@ -104,6 +109,11 @@
 				"seconds": 2.5
 			}
 		],
+		"BirdFlap": [
+			{
+				"file": "/sounds/recorded/BirdFlap1.mp3"
+			}
+		],
 		"Birth": [
 			{
 				"file": "/sounds/recorded/Birth1.mp3",
@@ -112,6 +122,18 @@
 			{
 				"file": "/sounds/recorded/Birth2.mp3",
 				"seconds": 2.6
+			}
+		],
+		"BuildingFall": [
+			{
+				"file": "/sounds/recorded/BuildingFall1.mp3",
+				"seconds": 4.7
+			}
+		],
+		"BuildingFire": [
+			{
+				"file": "/sounds/recorded/BuildingFire1.mp3",
+				"seconds": 21.2
 			}
 		],
 		"ChildLaugh": [
@@ -154,6 +176,68 @@
 			{
 				"file": "/sounds/recorded/ChildLaugh10.mp3",
 				"seconds": 2.1
+			}
+		],
+		"Clap": [
+			{
+				"file": "/sounds/recorded/Clap1.mp3",
+				"seconds": 0.3
+			},
+			{
+				"file": "/sounds/recorded/Clap2.mp3",
+				"seconds": 0.3
+			},
+			{
+				"file": "/sounds/recorded/Clap3.mp3",
+				"seconds": 0.3
+			},
+			{
+				"file": "/sounds/recorded/Clap4.mp3",
+				"seconds": 0.3
+			},
+			{
+				"file": "/sounds/recorded/Clap5.mp3",
+				"seconds": 0.3
+			},
+			{
+				"file": "/sounds/recorded/Clap6.mp3",
+				"seconds": 0.3
+			},
+			{
+				"file": "/sounds/recorded/Clap7.mp3",
+				"seconds": 0.3
+			},
+			{
+				"file": "/sounds/recorded/Clap8.mp3",
+				"seconds": 0.3
+			},
+			{
+				"file": "/sounds/recorded/Clap9.mp3",
+				"seconds": 0.3
+			},
+			{
+				"file": "/sounds/recorded/Clap10.mp3",
+				"seconds": 0.3
+			},
+			{
+				"file": "/sounds/recorded/Clap11.mp3",
+				"seconds": 0.3
+			},
+			{
+				"file": "/sounds/recorded/Clap12.mp3",
+				"seconds": 0.3
+			},
+			{
+				"file": "/sounds/recorded/Clap13.mp3",
+				"seconds": 0.3
+			},
+			{
+				"file": "/sounds/recorded/Clap14.mp3",
+				"seconds": 0.3
+			},
+			{
+				"file": "/sounds/recorded/Clap15.mp3",
+				"seconds": 0.3
 			}
 		],
 		"Coit": [
@@ -202,6 +286,28 @@
 				"seconds": 0.4
 			}
 		],
+		"DragonDeath": [
+			{
+				"file": "/sounds/recorded/DragonDeath1.mp3",
+				"seconds": 2.1
+			}
+		],
+		"DragonFall": [
+			{
+				"file": "/sounds/recorded/DragonFall1.mp3",
+				"seconds": 2.4
+			}
+		],
+		"DragonFire": [
+			{
+				"file": "/sounds/recorded/DragonFire1.mp3",
+				"seconds": 2.4
+			},
+			{
+				"file": "/sounds/recorded/DragonFire2.mp3",
+				"seconds": 2.4
+			}
+		],
 		"FirewoodFall": [
 			{
 				"file": "/sounds/recorded/FirewoodFall1.mp3",
@@ -218,6 +324,44 @@
 			{
 				"file": "/sounds/recorded/FirewoodFall4.mp3",
 				"seconds": 0.4
+			}
+		],
+		"GooseHonk": [
+			{
+				"file": "/sounds/recorded/GooseHonk1.mp3",
+				"seconds": 0.6
+			},
+			{
+				"file": "/sounds/recorded/GooseHonk2.mp3",
+				"seconds": 0.3
+			},
+			{
+				"file": "/sounds/recorded/GooseHonk3.mp3",
+				"seconds": 0.2
+			},
+			{
+				"file": "/sounds/recorded/GooseHonk4.mp3",
+				"seconds": 0.5
+			},
+			{
+				"file": "/sounds/recorded/GooseHonk5.mp3",
+				"seconds": 0.2
+			},
+			{
+				"file": "/sounds/recorded/GooseHonk6.mp3",
+				"seconds": 0.8
+			},
+			{
+				"file": "/sounds/recorded/GooseHonk7.mp3",
+				"seconds": 0.4
+			},
+			{
+				"file": "/sounds/recorded/GooseHonk8.mp3",
+				"seconds": 0.3
+			},
+			{
+				"file": "/sounds/recorded/GooseHonk9.mp3",
+				"seconds": 0.9
 			}
 		],
 		"GroundTap": [
@@ -354,6 +498,30 @@
 				"file": "/sounds/recorded/River1.mp3"
 			}
 		],
+		"ScreamMan": [
+			{
+				"file": "/sounds/recorded/ScreamMan1.mp3",
+				"seconds": 2
+			},
+			{
+				"file": "/sounds/recorded/ScreamMan2.mp3",
+				"seconds": 1.9
+			}
+		],
+		"ScreamWoman": [
+			{
+				"file": "/sounds/recorded/ScreamWoman1.mp3",
+				"seconds": 1.9
+			},
+			{
+				"file": "/sounds/recorded/ScreamWoman2.mp3",
+				"seconds": 2.1
+			},
+			{
+				"file": "/sounds/recorded/ScreamWoman3.mp3",
+				"seconds": 0.9
+			}
+		],
 		"Splash": [
 			{
 				"file": "/sounds/recorded/Splash1.mp3",
@@ -387,10 +555,216 @@
 				"file": "/sounds/recorded/Thunder1.mp3"
 			}
 		],
+		"TownBell": [
+			{
+				"file": "/sounds/recorded/TownBell1.mp3",
+				"seconds": 3
+			}
+		],
 		"TreeFall": [
 			{
 				"file": "/sounds/recorded/TreeFall1.mp3",
 				"seconds": 4.6
+			}
+		]
+	},
+	"zebor": {
+		"AtTable1": [
+			{
+				"file": "/sounds/zebor/AtTable1.mp3",
+				"seconds": 0.8
+			}
+		],
+		"Coming1": [
+			{
+				"file": "/sounds/zebor/Coming1.mp3",
+				"seconds": 2.3
+			}
+		],
+		"Delicious1": [
+			{
+				"file": "/sounds/zebor/Delicious1.mp3",
+				"seconds": 1.5
+			}
+		],
+		"Feast1": [
+			{
+				"file": "/sounds/zebor/Feast1.mp3",
+				"seconds": 5.7
+			}
+		],
+		"Flee1": [
+			{
+				"file": "/sounds/zebor/Flee1.mp3",
+				"seconds": 2.8
+			}
+		],
+		"FoodTime1": [
+			{
+				"file": "/sounds/zebor/FoodTime1.mp3",
+				"seconds": 2.2
+			}
+		],
+		"Full1": [
+			{
+				"file": "/sounds/zebor/Full1.mp3",
+				"seconds": 6.3
+			}
+		],
+		"LetsEat1": [
+			{
+				"file": "/sounds/zebor/LetsEat1.mp3",
+				"seconds": 3.8
+			}
+		],
+		"MyValley1": [
+			{
+				"file": "/sounds/zebor/MyValley1.mp3",
+				"seconds": 3
+			}
+		],
+		"NextMeal1": [
+			{
+				"file": "/sounds/zebor/NextMeal1.mp3",
+				"seconds": 1.8
+			}
+		],
+		"NextMeal2": [
+			{
+				"file": "/sounds/zebor/NextMeal2.mp3",
+				"seconds": 1.5
+			}
+		],
+		"NextMeal3": [
+			{
+				"file": "/sounds/zebor/NextMeal3.mp3",
+				"seconds": 5.3
+			}
+		],
+		"NoWay1": [
+			{
+				"file": "/sounds/zebor/NoWay1.mp3",
+				"seconds": 2.4
+			}
+		],
+		"Perfect1": [
+			{
+				"file": "/sounds/zebor/Perfect1.mp3",
+				"seconds": 6.6
+			}
+		],
+		"SquareDestroyed1": [
+			{
+				"file": "/sounds/zebor/SquareDestroyed1.mp3",
+				"seconds": 4.8
+			}
+		],
+		"SquareMissing1": [
+			{
+				"file": "/sounds/zebor/SquareMissing1.mp3",
+				"seconds": 8
+			}
+		],
+		"SquareReady1": [
+			{
+				"file": "/sounds/zebor/SquareReady1.mp3",
+				"seconds": 3.8
+			}
+		],
+		"Succulent1": [
+			{
+				"file": "/sounds/zebor/Succulent1.mp3",
+				"seconds": 2.9
+			}
+		],
+		"Voice1": [
+			{
+				"file": "/sounds/zebor/Voice1.mp3",
+				"seconds": 1.4
+			}
+		],
+		"Voice2": [
+			{
+				"file": "/sounds/zebor/Voice2.mp3",
+				"seconds": 4.7
+			}
+		],
+		"Voice3": [
+			{
+				"file": "/sounds/zebor/Voice3.mp3",
+				"seconds": 0.6
+			}
+		],
+		"Voice4": [
+			{
+				"file": "/sounds/zebor/Voice4.mp3",
+				"seconds": 2.4
+			}
+		],
+		"Voice5": [
+			{
+				"file": "/sounds/zebor/Voice5.mp3",
+				"seconds": 4.4
+			}
+		],
+		"Voice6": [
+			{
+				"file": "/sounds/zebor/Voice6.mp3",
+				"seconds": 5.9
+			}
+		],
+		"Voice7": [
+			{
+				"file": "/sounds/zebor/Voice7.mp3",
+				"seconds": 1.4
+			}
+		],
+		"Voice8": [
+			{
+				"file": "/sounds/zebor/Voice8.mp3",
+				"seconds": 1.1
+			}
+		],
+		"Voice9": [
+			{
+				"file": "/sounds/zebor/Voice9.mp3",
+				"seconds": 3.4
+			}
+		],
+		"Voice10": [
+			{
+				"file": "/sounds/zebor/Voice10.mp3",
+				"seconds": 1.3
+			}
+		],
+		"Voice11": [
+			{
+				"file": "/sounds/zebor/Voice11.mp3",
+				"seconds": 4.3
+			}
+		],
+		"Voice12": [
+			{
+				"file": "/sounds/zebor/Voice12.mp3",
+				"seconds": 5.9
+			}
+		],
+		"Voice13": [
+			{
+				"file": "/sounds/zebor/Voice13.mp3",
+				"seconds": 1
+			}
+		],
+		"Yum1": [
+			{
+				"file": "/sounds/zebor/Yum1.mp3",
+				"seconds": 1.1
+			}
+		],
+		"Yummy1": [
+			{
+				"file": "/sounds/zebor/Yummy1.mp3",
+				"seconds": 2.2
 			}
 		]
 	},
@@ -651,20 +1025,6 @@
 				"seconds": 0.4
 			}
 		],
-		"UiHover": [
-			{
-				"file": "/sounds/bank/UiHover1.mp3",
-				"seconds": 0.1
-			},
-			{
-				"file": "/sounds/bank/UiHover2.mp3",
-				"seconds": 0.1
-			},
-			{
-				"file": "/sounds/bank/UiHover3.mp3",
-				"seconds": 0.1
-			}
-		],
 		"UiOpen": [
 			{
 				"file": "/sounds/bank/UiOpen1.mp3",
@@ -679,6 +1039,26 @@
 			{
 				"file": "/sounds/bank/Victory1.mp3",
 				"seconds": 2.2
+			}
+		],
+		"Unlock": [
+			{
+				"file": "/sounds/bank/Unlock1.mp3",
+				"seconds": 2.4
+			}
+		],
+		"ClubHit": [
+			{
+				"file": "/sounds/bank/ClubHit1.mp3",
+				"seconds": 0.4
+			},
+			{
+				"file": "/sounds/bank/ClubHit2.mp3",
+				"seconds": 0.4
+			},
+			{
+				"file": "/sounds/bank/ClubHit3.mp3",
+				"seconds": 0.4
 			}
 		]
 	},

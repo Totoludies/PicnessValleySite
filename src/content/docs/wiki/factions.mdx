@@ -1,13 +1,15 @@
 ---
 title: Les courants de pensée
-description: Déistes, libéraux, bayésiens et révoltés, les quatre communautés des habitants de Picness Valley.
+description: Déistes, capitalistes, bayésiens et révoltés, les quatre communautés de Picness Valley, comment les opinions changent et le rôle du maire.
 sidebar:
   order: 2
 ---
 
+import Model3D from '../../../components/Model3D.astro';
+
 Lors de votre développement, vous devez vous assurer qu'un nombre suffisant de vos habitants soient prêts à se sacrifier pour apaiser le dragon [Zebor](/wiki/dragon/). Mais chacun voit le monde à sa façon : vos habitants se rangent en **quatre courants de pensée**.
 
-Chaque courant a sa **couleur**, son **emblème** et sa **tenue**. Un habitant naît dans l'un des quatre, tiré au hasard. En jeu, la page **Statistiques** de la fenêtre de la population (**F4**) montre la part des habitants vivants de chaque courant.
+Chaque courant a sa **couleur**, son **emblème** et sa **tenue**. Un habitant naît dans l'un des quatre, tiré au hasard, puis son opinion **peut changer**. Les capitalistes sont les « libéraux » de la page d’accueil. La page **Statistiques** de la fenêtre de la population (**F4**) montre la part des habitants vivants de chaque courant.
 
 <div class="pv-factions">
 	<div class="pv-faction pv-faction--deists">
@@ -21,7 +23,7 @@ Chaque courant a sa **couleur**, son **emblème** et sa **tenue**. Un habitant n
 	<div class="pv-faction pv-faction--liberals">
 		<img src="/icons/factions/liberals.webp" alt="" />
 		<div>
-			<p class="pv-faction__name">Les libéraux</p>
+			<p class="pv-faction__name">Les capitalistes</p>
 			<p class="pv-faction__tag">Flamme jaune</p>
 			<p>Ils veulent développer l'économie et s'enrichir. Selon eux, tout est monnayable dans ce monde, même la vie.</p>
 		</div>
@@ -51,17 +53,66 @@ Chaque courant a sa tenue, que l'on reconnaît de loin dans le village. Pour les
 | Courant | Tenue |
 |---|---|
 | Déistes (bleu) | Grand chapeau pointu penché en arrière, capuche rabattue, pèlerine et robe plissée à ceinture. Le chapeau est souple et suit les mouvements. |
-| Libéraux (jaune) | Chapeau en croissant à deux cornes sur une calotte, col montant, cape en pointe dans le dos et manches à revers. |
+| Capitalistes (jaune) | Chapeau en croissant à deux cornes sur une calotte, col montant, cape en pointe dans le dos et manches à revers. |
 | Bayésiens (vert) | Chapeau melon au bord roulé, col large ouvert, robe ample et très grandes manches à revers. |
 | Révoltés (rouge) | Cheveux ébouriffés, large bandeau noué derrière la tête, chemise à col pointu et pantalon à ceinture. |
 
-## Avantages et stratégies
-Chaque communauté a ses avantages et ses inconvénients. Des synergies existent entre les bâtiments, et plusieurs stratégies sont possibles : se spécialiser dans une faction ou favoriser des associations de communautés.
+## Qui accepte le sacrifice ?
+C'est ce qui change tout : au [repas de Zebor](/wiki/evenements/#le-repas-de-zebor), vous ne pouvez choisir que des adultes volontaires.
+
+| | Courant | Chance d'accepter |
+|---|---|---|
+| <img class="pv-icon" src="/icons/factions/deists.webp" alt="" /> | **Déiste** | 100 % |
+| <img class="pv-icon" src="/icons/factions/bayesians.webp" alt="" /> | **Bayésien** | 50 % |
+| <img class="pv-icon" src="/icons/factions/liberals.webp" alt="" /> | **Capitaliste** | 30 % |
+| <img class="pv-icon" src="/icons/factions/rebels.webp" alt="" /> | **Révolté** | 0 % |
 
 Trop de révoltés vous condamnera à coup sûr.
 
-:::note[En développement]
-Pour l'instant, le courant d'un habitant change sa tenue et les statistiques, mais pas encore son comportement. Les avantages de chaque courant arrivent dans une prochaine version ; ce wiki sera complété à ce moment-là.
+## Comment une opinion change
+Chaque habitant a **100 points d'opinion**, partagés entre les quatre courants. Le plus fort lui donne sa **couleur** et sa tenue ; à égalité, il garde l'ancienne. L'onglet **Social** de sa fiche montre ses points sur une boussole et quatre jauges.
+
+### Les sculptures
+Débloquées par l'hôtel de ville, quatre [sculptures](/wiki/batiments/#sculptures) répandent chacune un courant dans un cercle de **4 cases** de rayon. Un habitant qui y entre gagne **1 point** de ce courant.
+
+| | Sculpture | Courant |
+|---|---|---|
+| <img class="pv-icon" src="/icons/buildings/ZeborStatue.webp" alt="" /> | **Statue de Zebor** | Déiste |
+| <img class="pv-icon" src="/icons/buildings/LibertyStatue.webp" alt="" /> | **Statue de la Liberté** | Révolté |
+| <img class="pv-icon" src="/icons/buildings/ScholarStatue.webp" alt="" /> | **Statue de Solomonoff** | Bayésien |
+| <img class="pv-icon" src="/icons/buildings/ThumbStatue.webp" alt="" /> | **Statue de Mr Truth** | Capitaliste |
+
+Ces points sont pris à un autre courant, au hasard. Une bulle « +3 % » ou « +1 % », avec l'emblème du courant, montre chaque gain.
+
+## Le maire
+<Model3D
+	title="Le maire"
+	variants={[
+		{ src: 'mayor', label: 'Homme', icon: '/icons/sex/male.webp' },
+		{ src: 'mayor-female', label: 'Femme', icon: '/icons/sex/female.webp' },
+	]}
+	caption="L'écharpe violette du maire se voit de loin."
+/>
+
+Le village peut avoir **un maire**, choisi parmi les adultes. Il faut un [hôtel de ville](/wiki/batiments/#bâtiments-généraux) terminé :
+
+- sur la fiche de l'hôtel de ville, le bouton **« Choisir un maire »** <img class="pv-icon" src="/icons/events/order-mayor.webp" alt="" /> ouvre la liste des adultes, avec leur courant, leur âge et leur métier ;
+- ou sélectionnez un adulte et faites un **clic droit** sur l'hôtel de ville.
+
+L'élu marche jusqu'à la porte, et devient maire en y arrivant. Il garde son métier et porte une écharpe violette. En choisir un autre le remplace.
+
+### Ses sermons
+Quand le maire passe à moins de **2,5 m** d'un habitant **d'un autre courant**, il s'arrête et lui fait un sermon de 3 secondes : l'habitant gagne **3 points** du courant du maire. Le maire se repose ensuite 10 secondes, et ne reprend pas le même habitant avant 60 secondes.
+
+:::tip[Bien choisir]
+Un maire déiste prépare le prochain repas de Zebor. Un maire révolté vous en éloigne… jusqu'à ce que le dragon ait faim.
 :::
+
+### Ses autres rôles
+- **L'alarme** : quand le dragon ou des bandits attaquent, il court sonner la cloche de l'hôtel de ville (voir [Évènements](/wiki/evenements/#lalarme-du-maire)).
+- **Les drapeaux** du village prennent la couleur de son courant ; ils sont blancs sans maire.
+
+## Stratégies
+Chaque communauté a ses avantages et ses inconvénients. Plusieurs stratégies sont possibles : se spécialiser dans une faction ou favoriser des associations de communautés. En dehors du sacrifice, le courant d'un habitant ne change pas encore sa façon de travailler.
 
 Et si un revirement opportun vous permettait de vous libérer définitivement du coût du sang ?

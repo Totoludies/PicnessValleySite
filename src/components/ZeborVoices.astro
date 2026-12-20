@@ -1,0 +1,391 @@
+---
+// Bulles de Zebor : toutes ses phrases, avec sa voix, pour la page Dialogues de Zebor du wiki.
+// Textes et occasions dans src/data/zebor.ts ; un extrait absent de sounds.json n'a pas de bouton d'écoute.
+// Sa tête ouvre et ferme la gueule pendant qu'il parle, comme dans le jeu (public/ui/zebor/*.webp).
+// Usage dans une page .mdx : <ZeborVoices lang="fr" /> (toutes les occasions), ou moments={['bandits']} pour quelques-unes.
+import type { Lang } from '../i18n';
+import sounds from '../data/sounds.json';
+import { ZEBOR_MOMENTS } from '../data/zebor';
+
+interface Props {
+	lang: Lang;
+	/** Ids of the moments to show; all of them by default. */
+	moments?: string[];
+	/** Level of the titles of the moments; none on a page that has its own titles. */
+	titles?: boolean;
+}
+
+const { lang, moments, titles = true } = Astro.props;
+const shown = moments ? moments.map((id) => ZEBOR_MOMENTS.find((m) => m.id === id)!) : ZEBOR_MOMENTS;
+const clips = (sounds as Record<string, Record<string, { file: string; seconds?: number }[]>>).zebor ?? {};
+const text = {
+	fr: {
+		play: 'Écouter',
+		all: 'Écouter tout le discours',
+		stop: 'Arrêter',
+		window: 'Grande fenêtre',
+		bubble: 'Petite bulle sous la frise des saisons',
+		random: 'Une phrase au hasard',
+		seconds: 's',
+	},
+	en: {
+		play: 'Listen',
+		all: 'Listen to the whole speech',
+		stop: 'Stop',
+		window: 'Large window',
+		bubble: 'Small bubble under the season strip',
+		random: 'One line at random',
+		seconds: 's',
+	},
+}[lang];
+const duration = (seconds: number) => (lang === 'fr' ? String(seconds).replace('.', ',') : String(seconds));
+---
+
+<div class="zebor not-content" data-zebor>
+	{shown.map((moment) => (
+		<section class={`moment moment--${moment.mode}`} id={titles ? moment.id : undefined} data-moment>
+			<header class="moment__head">
+				<span class="moment__face" aria-hidden="true">
+					<img class="is-closed" src="/ui/zebor/closed.webp" alt="" width="360" height="360" loading="lazy" />
+					<img class="is-half" src="/ui/zebor/half.webp" alt="" width="360" height="360" loading="lazy" />
+					<img class="is-open" src="/ui/zebor/open.webp" alt="" width="360" height="360" loading="lazy" />
+				</span>
+				<div>
+					{titles && <h3 class="moment__title">{moment.title[lang]}</h3>}
+					<p class="moment__when">{moment.when[lang]}</p>
+					<p class="moment__tags">
+						<span>{text[moment.place]}</span>
+						{moment.mode === 'random' && <span>{text.random}</span>}
+					</p>
+				</div>
+			</header>
+			<ul class="moment__lines">
+				{moment.lines.map((line) => {
+					const clip = clips[line.clip]?.[0];
+					return (
+						<li class="line">
+							{clip && (
+								<button type="button" class="line__play" data-src={clip.file} aria-label={`${text.play} : ${line[lang]}`} title={text.play}>
+									<svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z" /><path class="i-stop" d="M7 7h10v10H7z" /></svg>
+								</button>
+							)}
+							<p class="line__bubble">
+								<span class="line__text">{line[lang]}</span>
+								{lang === 'en' && <span class="line__spoken" lang="fr">« {line.fr} »</span>}
+							</p>
+							{clip?.seconds && <span class="line__time">{duration(clip.seconds)} {text.seconds}</span>}
+						</li>
+					);
+				})}
+			</ul>
+			{moment.mode === 'sequence' && (
+				<button type="button" class="moment__all" data-all data-play={text.all} data-stop={text.stop}>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z" /><path class="i-stop" d="M7 7h10v10H7z" /></svg>
+					<span>{text.all}</span>
+				</button>
+			)}
+		</section>
+	))}
+</div>
+
+<script>
+	// One audio element for the whole page: a new line stops the one playing. The mouth follows the volume of the voice.
+	const audio = new Audio();
+	let queue: HTMLButtonElement[] = [];
+	let current: HTMLButtonElement | null = null;
+	let moment: HTMLElement | null = null;
+	let context: AudioContext | null = null;
+	let analyser: AnalyserNode | null = null;
+	let frame = 0;
+
+	function listen() {
+		if (!context) {
+			context = new AudioContext();
+			analyser = context.createAnalyser();
+			analyser.fftSize = 512;
+			const source = context.createMediaElementSource(audio);
+			source.connect(analyser);
+			analyser.connect(context.destination);
+		}
+		void context.resume();
+	}
+
+	const samples = new Uint8Array(512);
+	function speak() {
+		if (!moment || !analyser) return;
+		analyser.getByteTimeDomainData(samples);
+		let sum = 0;
+		for (const sample of samples) sum += ((sample - 128) / 128) ** 2;
+		const volume = Math.sqrt(sum / samples.length);
+		moment.dataset.mouth = volume > 0.12 ? 'open' : volume > 0.035 ? 'half' : 'closed';
+		frame = requestAnimationFrame(speak);
+	}
+
+	function label(all: Element | null | undefined, isPlaying: boolean) {
+		const button = all as HTMLElement | null | undefined;
+		if (!button) return;
+		button.classList.toggle('is-playing', isPlaying);
+		button.querySelector('span')!.textContent = isPlaying ? button.dataset.stop! : button.dataset.play!;
+	}
+
+	function stop() {
+		audio.pause();
+		cancelAnimationFrame(frame);
+		current?.classList.remove('is-playing');
+		current?.closest('.line')?.classList.remove('is-playing');
+		label(moment?.querySelector('[data-all]'), false);
+		if (moment) delete moment.dataset.mouth;
+		current = null;
+		moment = null;
+		queue = [];
+	}
+
+	function play(button: HTMLButtonElement) {
+		current?.classList.remove('is-playing');
+		current?.closest('.line')?.classList.remove('is-playing');
+		cancelAnimationFrame(frame);
+		current = button;
+		moment = button.closest('[data-moment]');
+		listen();
+		audio.src = button.dataset.src!;
+		button.classList.add('is-playing');
+		button.closest('.line')?.classList.add('is-playing');
+		audio.play().then(speak, stop);
+	}
+
+	audio.addEventListener('ended', () => {
+		const next = queue.shift();
+		if (next) play(next);
+		else stop();
+	});
+
+	document.querySelectorAll<HTMLElement>('[data-zebor]').forEach((root) => {
+		root.addEventListener('click', (event) => {
+			const target = event.target as HTMLElement;
+			const all = target.closest<HTMLButtonElement>('[data-all]');
+			if (all) {
+				const isPlaying = all.classList.contains('is-playing');
+				stop();
+				if (isPlaying) return;
+				queue = [...all.closest('[data-moment]')!.querySelectorAll<HTMLButtonElement>('button[data-src]')];
+				play(queue.shift()!);
+				label(all, true);
+				return;
+			}
+			const button = target.closest<HTMLButtonElement>('button[data-src]');
+			if (!button) return;
+			const isPlaying = current === button;
+			stop();
+			if (!isPlaying) play(button);
+		});
+	});
+</script>
+
+<style>
+	.zebor {
+		display: grid;
+		gap: 20px;
+		margin: 1.5rem 0;
+	}
+
+	.moment {
+		padding: 14px 16px 16px;
+		color: var(--pv-ink);
+		background: linear-gradient(180deg, #d8edf8, #eef6e2 55%, #fffaf0);
+		border: 3px solid var(--pv-ink);
+		border-radius: 18px;
+		box-shadow: 0 5px 0 rgba(43, 29, 20, 0.35);
+		scroll-margin-top: 6rem;
+	}
+
+	.moment__head {
+		display: flex;
+		gap: 14px;
+		align-items: center;
+	}
+
+	.moment__face {
+		position: relative;
+		flex: none;
+		width: 92px;
+		height: 92px;
+		overflow: hidden;
+		background: radial-gradient(circle at 50% 35%, #fff, #a9d8ef);
+		border: 3px solid var(--pv-ink);
+		border-radius: 50%;
+		box-shadow: 0 3px 0 var(--pv-ink);
+	}
+
+	.moment__face img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		visibility: hidden;
+	}
+
+	.moment:not([data-mouth]) .is-closed,
+	.moment[data-mouth='closed'] .is-closed,
+	.moment[data-mouth='half'] .is-half,
+	.moment[data-mouth='open'] .is-open {
+		visibility: visible;
+	}
+
+	.moment__title {
+		margin: 0;
+		font-family: var(--pv-font-title);
+		font-size: 1.5rem;
+		font-weight: normal;
+		line-height: 1.15;
+		color: var(--pv-ink);
+	}
+
+	.moment__when {
+		margin: 4px 0 6px;
+		line-height: 1.4;
+		color: var(--pv-ink-soft);
+	}
+
+	.moment__tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		margin: 0;
+	}
+
+	.moment__tags span {
+		padding: 1px 10px;
+		font-size: 0.78rem;
+		font-weight: 800;
+		color: var(--pv-wood-dark);
+		background: var(--pv-parchment-light);
+		border: 1px solid var(--pv-wood-light);
+		border-radius: 999px;
+	}
+
+	.moment__lines {
+		display: grid;
+		gap: 10px;
+		margin: 14px 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.line {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		margin: 0;
+	}
+
+	.line__play,
+	.moment__all {
+		color: #fff;
+		background: linear-gradient(#7fb34a, #4f8a2a);
+		border: 2px solid var(--pv-ink);
+		box-shadow: 0 2px 0 var(--pv-ink);
+		cursor: pointer;
+	}
+
+	.line__play {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 42px;
+		height: 42px;
+		padding: 0;
+		border-radius: 50%;
+	}
+
+	.line__play:hover,
+	.moment__all:hover {
+		filter: brightness(1.08);
+	}
+
+	svg {
+		width: 20px;
+		height: 20px;
+		fill: currentColor;
+	}
+
+	.i-stop,
+	.is-playing .i-play {
+		display: none;
+	}
+
+	.is-playing > svg .i-stop {
+		display: inline;
+	}
+
+	/* Speech bubble of the game: white, inked, its tail toward the button. */
+	.line__bubble {
+		position: relative;
+		margin: 0;
+		padding: 10px 18px;
+		line-height: 1.4;
+		background: #fffdf7;
+		border: 2px solid var(--pv-ink);
+		border-radius: 18px;
+	}
+
+	.line__bubble::before {
+		content: '';
+		position: absolute;
+		top: 50%;
+		left: -9px;
+		width: 14px;
+		height: 14px;
+		background: inherit;
+		border: solid var(--pv-ink);
+		border-width: 0 0 2px 2px;
+		transform: translateY(-50%) rotate(45deg);
+	}
+
+	.line__text {
+		font-family: var(--pv-font-title);
+		font-size: 1.15rem;
+	}
+
+	.line__spoken {
+		display: block;
+		font-size: 0.88rem;
+		color: var(--pv-ink-soft);
+	}
+
+	.line.is-playing .line__bubble {
+		background: #fdf0c8;
+	}
+
+	.line__time {
+		flex: none;
+		margin-left: auto;
+		font-size: 0.82rem;
+		font-weight: 700;
+		color: var(--pv-ink-soft);
+		white-space: nowrap;
+	}
+
+	.moment__all {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		margin-top: 14px;
+		padding: 7px 18px 7px 14px;
+		font: inherit;
+		font-weight: 800;
+		border-radius: 999px;
+	}
+
+	@media (max-width: 34rem) {
+		.moment__face {
+			width: 68px;
+			height: 68px;
+			align-self: flex-start;
+		}
+
+		.line__time {
+			display: none;
+		}
+	}
+</style>

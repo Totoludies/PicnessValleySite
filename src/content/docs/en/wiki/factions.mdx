@@ -1,13 +1,15 @@
 ---
 title: Schools of thought
-description: Deists, Liberals, Bayesians and Rebels, the four communities of Picness Valley's villagers.
+description: Deists, Capitalists, Bayesians and Rebels, the four communities of Picness Valley, how opinions change and what the mayor does.
 sidebar:
   order: 2
 ---
 
+import Model3D from '../../../../components/Model3D.astro';
+
 As your village grows, you must make sure that enough of your villagers are ready to sacrifice themselves to appease the dragon [Zebor](/en/wiki/dragon/). But everyone sees the world their own way: your villagers belong to **four schools of thought**.
 
-Each school has its **colour**, its **emblem** and its **outfit**. A villager is born into one of the four, at random. In the game, the **Statistics** page of the population window (**F4**) shows the share of living villagers in each school.
+Each school has its **colour**, its **emblem** and its **outfit**. A villager is born into one of the four, at random, then their opinion **can change**. Capitalists are the "Liberals" of the home page. The **Statistics** page of the population window (**F4**) shows the share of living villagers in each school.
 
 <div class="pv-factions">
 	<div class="pv-faction pv-faction--deists">
@@ -21,7 +23,7 @@ Each school has its **colour**, its **emblem** and its **outfit**. A villager is
 	<div class="pv-faction pv-faction--liberals">
 		<img src="/icons/factions/liberals.webp" alt="" />
 		<div>
-			<p class="pv-faction__name">The Liberals</p>
+			<p class="pv-faction__name">The Capitalists</p>
 			<p class="pv-faction__tag">Yellow flame</p>
 			<p>They want to grow the economy and get rich. To them, everything in this world has a price, even life.</p>
 		</div>
@@ -51,17 +53,66 @@ Each school has its own outfit, easy to spot from afar in the village. To see th
 | School | Outfit |
 |---|---|
 | Deists (blue) | Tall pointed hat tilted back, lowered hood, cape and pleated belted robe. The hat is soft and follows every move. |
-| Liberals (yellow) | Two-horned crescent hat on a skullcap, high collar, pointed cape at the back and turned-up sleeves. |
+| Capitalists (yellow) | Two-horned crescent hat on a skullcap, high collar, pointed cape at the back and turned-up sleeves. |
 | Bayesians (green) | Bowler hat with a rolled brim, wide open collar, loose robe and very large turned-up sleeves. |
 | Rebels (red) | Tousled hair, wide headband tied at the back, shirt with a pointed collar and belted trousers. |
 
-## Strengths and strategies
-Each community has its strengths and weaknesses. Buildings have synergies with each other, and several strategies are possible: specialise in one faction or combine communities.
+## Who accepts the sacrifice?
+This is what changes everything: at [Zebor's meal](/en/wiki/evenements/#zebors-meal), you can only choose willing adults.
+
+| | School | Chance to accept |
+|---|---|---|
+| <img class="pv-icon" src="/icons/factions/deists.webp" alt="" /> | **Deist** | 100 % |
+| <img class="pv-icon" src="/icons/factions/bayesians.webp" alt="" /> | **Bayesian** | 50 % |
+| <img class="pv-icon" src="/icons/factions/liberals.webp" alt="" /> | **Capitalist** | 30 % |
+| <img class="pv-icon" src="/icons/factions/rebels.webp" alt="" /> | **Rebel** | 0 % |
 
 Too many Rebels will doom you for sure.
 
-:::note[In development]
-For now, a villager's school changes their outfit and the statistics, but not yet their behaviour. Each school's strengths are coming in a future version; this wiki will be completed then.
+## How an opinion changes
+Each villager has **100 opinion points**, shared between the four schools. The strongest one gives them their **colour** and outfit; in a tie, they keep the old one. The **Social** tab of their card shows their points on a compass and four gauges.
+
+### Sculptures
+Unlocked by the town hall, four [sculptures](/en/wiki/batiments/#sculptures) each spread one school within a circle of **4 tiles** in radius. A villager who enters it gains **1 point** of that school.
+
+| | Sculpture | School |
+|---|---|---|
+| <img class="pv-icon" src="/icons/buildings/ZeborStatue.webp" alt="" /> | **Zebor Statue** | Deist |
+| <img class="pv-icon" src="/icons/buildings/LibertyStatue.webp" alt="" /> | **Liberty Statue** | Rebel |
+| <img class="pv-icon" src="/icons/buildings/ScholarStatue.webp" alt="" /> | **Solomonoff Statue** | Bayesian |
+| <img class="pv-icon" src="/icons/buildings/ThumbStatue.webp" alt="" /> | **Mr Truth Statue** | Capitalist |
+
+These points are taken from another school, at random. A "+3 %" or "+1 %" bubble, with the school's emblem, shows each gain.
+
+## The mayor
+<Model3D
+	title="The mayor"
+	variants={[
+		{ src: 'mayor', label: 'Man', icon: '/icons/sex/male.webp' },
+		{ src: 'mayor-female', label: 'Woman', icon: '/icons/sex/female.webp' },
+	]}
+	caption="The mayor's purple sash can be seen from afar."
+/>
+
+The village can have **one mayor**, chosen among the adults. You need a finished [town hall](/en/wiki/batiments/#general-buildings):
+
+- on the town hall's card, the **"Choose a mayor"** button <img class="pv-icon" src="/icons/events/order-mayor.webp" alt="" /> opens the list of adults, with their school, age and job;
+- or select an adult and **right-click** the town hall.
+
+The chosen villager walks to the door and becomes mayor on arrival. They keep their job and wear a purple sash. Choosing someone else replaces them.
+
+### Sermons
+When the mayor passes within **2.5 m** of a villager **from another school**, they stop and give them a 3-second sermon: the villager gains **3 points** of the mayor's school. The mayor then rests for 10 seconds, and does not preach to the same villager again for 60 seconds.
+
+:::tip[Choose well]
+A Deist mayor prepares Zebor's next meal. A Rebel mayor takes you away from it… until the dragon gets hungry.
 :::
+
+### Other duties
+- **The alarm**: when the dragon or bandits attack, the mayor runs to ring the town hall's bell (see [Events](/en/wiki/evenements/#the-mayors-alarm)).
+- **The flags** of the village take the colour of the mayor's school; they are white without a mayor.
+
+## Strategies
+Each community has its strengths and weaknesses. Several strategies are possible: specialise in one faction or combine communities. Apart from the sacrifice, a villager's school does not change the way they work yet.
 
 Unless a timely change of course could free you from the blood price for good?

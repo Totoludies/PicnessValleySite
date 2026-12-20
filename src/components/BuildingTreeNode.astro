@@ -1,0 +1,343 @@
+---
+// Un bâtiment de l'arbre et, au-dessus de lui, ceux qu'il débloque (composant récursif, utilisé par BuildingTree.astro).
+// Sur un écran large l'arbre pousse du sol vers le haut ; sur un écran étroit, c'est une liste en retrait, de haut en bas.
+import type { Lang } from '../i18n';
+import { building, buildingLink, workText, type TreeNode } from '../data/buildings';
+import BuildingCost from './BuildingCost.astro';
+
+interface Props {
+	lang: Lang;
+	node: TreeNode;
+	root?: boolean;
+}
+
+const { lang, node, root = false } = Astro.props;
+const { building: b, group } = node;
+const icon = b?.icon ?? group!.icon;
+const name = (b?.name ?? group!.name)[lang];
+const unique = { fr: 'un seul par village', en: 'one per village' }[lang];
+const Tag = b ? 'a' : 'div';
+/** Buildings at the ends of its branches: it takes as much width as they need. */
+const width = (n: TreeNode): number => n.children.reduce((sum, child) => sum + width(child), 0) || 1;
+---
+
+<li class:list={['branch', { 'branch--root': root }]} style={`--width: ${width(node)}`}>
+	<Tag class:list={['leaf', { 'leaf--root': root }]} href={b && buildingLink(b, lang)}>
+		<span class="art">
+			<img class="art__icon" src={`/icons/buildings/${icon}.webp`} alt="" width="192" height="198" loading="lazy" />
+			<img class="art__ring" src={`/ui/tree/${node.children.length > 0 ? 'ring-gold' : 'ring'}.webp`} alt="" width="256" height="256" loading="lazy" />
+			{!root && <img class="art__lock" src="/ui/tree/lock.webp" alt="" width="128" height="128" loading="lazy" />}
+		</span>
+		<span class="text">
+			<span class="name">{name}</span>
+			{b && <span class="facts"><BuildingCost lang={lang} id={b.id} /><span class="time">{workText(b, lang)}</span></span>}
+			{b?.unique && <span class="unique">{unique}</span>}
+			{group && (
+				<span class="members">
+					{group.ids.map((id) => (
+						<a href={buildingLink(building(id), lang)} title={building(id).name[lang]}>
+							<img src={`/icons/buildings/${building(id).icon}.webp`} alt={building(id).name[lang]} width="192" height="198" loading="lazy" />
+						</a>
+					))}
+				</span>
+			)}
+		</span>
+	</Tag>
+	{node.children.length > 0 && (
+		<ul class="level">
+			{node.children.map((child) => <Astro.self lang={lang} node={child} />)}
+		</ul>
+	)}
+</li>
+
+<style>
+	.branch {
+		--wood: #7a5230;
+		--lane: 22px;
+		position: relative;
+		margin: 0;
+	}
+
+	img {
+		margin: 0;
+	}
+
+	.leaf {
+		position: relative;
+		z-index: 1;
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		color: var(--pv-ink);
+		text-decoration: none;
+	}
+
+	.art {
+		position: relative;
+		flex: none;
+		display: block;
+		width: 72px;
+		height: 72px;
+		border-radius: 50%;
+		background: #f2d99f;
+		transition: transform 0.15s ease;
+	}
+
+	.art__icon {
+		position: absolute;
+		inset: 8px;
+		width: calc(100% - 16px);
+		height: calc(100% - 16px);
+		object-fit: cover;
+		border-radius: 50%;
+	}
+
+	.art__ring {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+	}
+
+	.art__lock {
+		position: absolute;
+		top: -4px;
+		right: -6px;
+		width: 26px;
+		height: 26px;
+	}
+
+	/* The three buildings there from the start: a crown of leaves instead of a padlock. */
+	.leaf--root .art {
+		box-shadow: 0 0 0 5px #6fa53c, 0 0 0 8px #3f7a1f, 0 0 22px 8px rgba(160, 220, 90, 0.75);
+	}
+
+	a.leaf:hover .art,
+	a.leaf:focus-visible .art {
+		transform: scale(1.08);
+	}
+
+	.text {
+		display: grid;
+		gap: 2px;
+		justify-items: start;
+		min-width: 0;
+	}
+
+	.name {
+		padding: 1px 9px 2px;
+		font-family: var(--pv-font-title);
+		font-size: 0.98rem;
+		line-height: 1.15;
+		background: #fff3cf;
+		border: 2px solid #4a2f1b;
+		border-radius: 8px;
+	}
+
+	a.leaf:hover .name,
+	a.leaf:focus-visible .name {
+		background: #fff;
+	}
+
+	.facts {
+		display: inline-flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0 8px;
+		font-size: 0.86rem;
+	}
+
+	.time {
+		font-weight: 700;
+		white-space: nowrap;
+	}
+
+	.unique {
+		font-size: 0.76rem;
+		font-weight: 800;
+		color: #a8352c;
+	}
+
+	.members {
+		display: inline-flex;
+		gap: 2px;
+	}
+
+	.members img {
+		display: block;
+		width: 30px;
+		height: auto;
+		transition: transform 0.12s ease;
+	}
+
+	.members a:hover img {
+		transform: scale(1.2);
+	}
+
+	/* Narrow screen: a list, each level further to the right, hung on a branch. */
+	.level {
+		margin: 0;
+		padding: 0 0 0 36px;
+		list-style: none;
+	}
+
+	.branch:not(.branch--root) {
+		padding: 16px 0 0 26px;
+	}
+
+	/* Trunk down to the next building; it stops at the last one. */
+	.branch:not(.branch--root)::before {
+		content: '';
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: -4px;
+		width: 8px;
+		background: var(--wood);
+	}
+
+	.branch:not(.branch--root):last-child::before {
+		bottom: auto;
+		height: 56px;
+		border-radius: 0 0 0 8px;
+	}
+
+	.branch:not(.branch--root)::after {
+		content: '';
+		position: absolute;
+		top: 48px;
+		left: -4px;
+		width: 34px;
+		height: 8px;
+		background: var(--wood);
+		border-radius: 0 0 0 8px;
+	}
+
+	/* Phone: smaller medallions and shorter branches, so the deepest level fits. */
+	@container (max-width: 26rem) {
+		.leaf {
+			gap: 10px;
+		}
+
+		.art {
+			width: 56px;
+			height: 56px;
+		}
+
+		.art__lock {
+			width: 22px;
+			height: 22px;
+		}
+
+		.members {
+			flex-wrap: wrap;
+		}
+
+		.members img {
+			width: 27px;
+		}
+
+		.level {
+			padding-left: 28px;
+		}
+
+		.branch:not(.branch--root) {
+			padding-left: 14px;
+		}
+
+		.branch:not(.branch--root):last-child::before {
+			height: 48px;
+		}
+
+		.branch:not(.branch--root)::after {
+			top: 40px;
+			width: 22px;
+		}
+	}
+
+	/* Wide enough: a real tree, growing up from the ground. */
+	@container (min-width: 39rem) {
+		.branch {
+			flex: var(--width) 1 0;
+			min-width: 0;
+			display: flex;
+			flex-direction: column-reverse;
+			align-items: center;
+		}
+
+		.leaf {
+			flex-direction: column;
+			gap: 4px;
+			padding-inline: 3px;
+			text-align: center;
+		}
+
+		.text {
+			justify-items: center;
+		}
+
+		.facts {
+			justify-content: center;
+		}
+
+		.level {
+			position: relative;
+			display: flex;
+			align-items: flex-end;
+			width: 100%;
+			padding: 0 0 var(--lane);
+		}
+
+		.branch:not(.branch--root) {
+			padding: 0 0 var(--lane);
+		}
+
+		/* From the branch up to the building… */
+		.branch:not(.branch--root)::before,
+		.branch:not(.branch--root):last-child::before {
+			top: auto;
+			bottom: 0;
+			left: calc(50% - 4px);
+			width: 8px;
+			height: var(--lane);
+			border-radius: 0;
+		}
+
+		/* …the branch itself, from the first building to the last… */
+		.branch:not(.branch--root)::after {
+			top: auto;
+			bottom: -4px;
+			left: 0;
+			width: 100%;
+			height: 8px;
+			border-radius: 0;
+		}
+
+		.branch:not(.branch--root):first-child::after {
+			left: calc(50% - 4px);
+			width: calc(50% + 4px);
+			border-radius: 0 0 0 8px;
+		}
+
+		.branch:not(.branch--root):last-child::after {
+			left: 0;
+			width: calc(50% + 4px);
+			border-radius: 0 0 8px 0;
+		}
+
+		.branch:not(.branch--root):only-child::after {
+			display: none;
+		}
+
+		/* …and down to the building that opens it. */
+		.level::after {
+			content: '';
+			position: absolute;
+			bottom: 0;
+			left: calc(50% - 5px);
+			width: 10px;
+			height: var(--lane);
+			background: var(--wood);
+		}
+	}
+</style>

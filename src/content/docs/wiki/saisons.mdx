@@ -17,7 +17,7 @@ import SeasonCards from '../../../components/SeasonCards.astro';
 | Une saison | 3 jours (15 minutes) |
 | Une année | 4 saisons (1 heure) |
 
-Une partie commence à **6 h**, au premier jour du printemps. La frise en haut de l'écran défile au fil de l'année, et un message illustré annonce chaque nouvelle saison.
+Une partie commence à **6 h**, au premier jour du printemps. Les années et les jours se comptent à partir de **0** : « Année 0 · Jour 0 ». La frise en haut de l'écran défile au fil de l'année, et un message illustré annonce chaque nouvelle saison. Des barres y marquent la [visite et les repas de Zebor](/wiki/evenements/).
 
 La **barre du temps**, en haut à droite, met le jeu en pause ou le relance (**Espace**) et règle la vitesse : ×0,5, ×1, ×2, ×5, ×10 ou ×20 (**+** et **-**). Dans **Menu > Réglages**, onglet Général, la **vitesse des nuits** fait passer le jeu à la vitesse choisie tant que tous les habitants dorment, puis il reprend la vôtre au premier réveil.
 
@@ -30,7 +30,7 @@ La **barre du temps**, en haut à droite, met le jeu en pause ou le relance (**E
 <WeatherGuide lang="fr" part="day" />
 
 ## La température
-Un **thermomètre**, à gauche de la frise des saisons, montre la température, avec l'icône de la météo et l'heure. Elle dépend :
+Un **thermomètre**, en haut à gauche sous les ressources, montre la température, avec l'icône de la météo et l'heure. Elle dépend :
 
 | De quoi | Effet |
 |---|---|
@@ -65,10 +65,10 @@ Sous la pluie et la tempête de neige, les habitants **se mouillent** et ont plu
 ## Ce qui change au fil de l'année
 <SeasonCards
 	items={[
-		{ key: 'spring', title: 'Printemps', text: "La neige fond par plaques, les arbres retrouvent leurs feuilles puis fleurissent, des fleurs blanches, jaunes et roses parsèment l'herbe et des papillons volent au-dessus. Chaque buisson regagne 4 baies." },
+		{ key: 'spring', title: 'Printemps', text: "La neige fond par plaques, les arbres retrouvent leurs feuilles puis fleurissent, des fleurs blanches, jaunes et roses parsèment l'herbe et des papillons volent au-dessus. Des oiseaux se posent dans les arbres. Chaque buisson regagne 4 baies." },
 		{ key: 'summer', title: 'Été', text: "Un jeune arbre pousse, et parfois un nouveau buisson. C'est la saison la plus chaude : pas besoin de chauffage le jour, et des lucioles la nuit." },
-		{ key: 'autumn', title: 'Automne', text: "Les arbres jaunissent ou rougissent et perdent leurs feuilles, l'herbe haute jaunit. Des champignons poussent au pied des arbres." },
-		{ key: 'winter', title: 'Hiver', text: 'La neige recouvre tout et garde la trace des pas, les enfants font des bonshommes de neige. Les champignons pourrissent, les buissons regagnent 2 baies, les rivières gèlent. Le bois de chauffe compte plus que jamais.' },
+		{ key: 'autumn', title: 'Automne', text: "Les arbres jaunissent ou rougissent et perdent leurs feuilles, l'herbe haute jaunit. Des vols d'oies traversent le ciel, des champignons poussent au pied des arbres." },
+		{ key: 'winter', title: 'Hiver', text: 'La neige recouvre tout et garde la trace des pas, les enfants font des bonshommes de neige, qui fondent juste avant le printemps. Les champignons pourrissent, les buissons regagnent 2 baies, les rivières gèlent. Le bois de chauffe compte plus que jamais.' },
 	]}
 />
 

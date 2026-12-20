@@ -1,69 +1,116 @@
 ---
 title: Buildings
-description: All of Picness Valley's buildings, with their cost, size, shortcut and role, and their 3D models.
+description: All of Picness Valley's buildings, with their cost, building time, what unlocks them, their shortcut and role, and their 3D models.
 sidebar:
   order: 3
 ---
 
 import Model3D from '../../../../components/Model3D.astro';
+import BuildingTable from '../../../../components/BuildingTable.astro';
+import BuildingFacts from '../../../../components/BuildingFacts.astro';
 
 Buildings are placed from the **building bar**, in the middle of the left edge of the screen: hover a category to see its buildings, or press the building's **key** (the same key puts the tool away). The 3D models on this page are the game's own: drag them with the mouse to turn them.
 
-## All costs at a glance
+A game starts with **three buildings**: the dirt road, the simple house and the small storage area. Each finished building **unlocks** others: see the [Building tree](/en/wiki/arbre-des-batiments/).
 
-| | Building | Key | Cost | Size |
-|---|---|---|---|---|
-| <img class="pv-icon" src="/icons/buildings/DirtRoad.webp" alt="" /> | **Dirt Road** | T | Free | 1 tile |
-| <img class="pv-icon" src="/icons/buildings/PavedRoad.webp" alt="" /> | **Paved Road** | P | <span class="pv-cost">1 <img class="pv-res" src="/icons/items/stone.webp" alt="stone" /></span> per tile | 1 tile |
-| <img class="pv-icon" src="/icons/buildings/Bridge.webp" alt="" /> | **Bridge** | O | <span class="pv-cost">2 <img class="pv-res" src="/icons/items/log.webp" alt="logs" /></span> per tile | up to 10 water tiles |
-| <img class="pv-icon" src="/icons/buildings/StoneBridge.webp" alt="" /> | **Stone bridge** | I | <span class="pv-cost">2 <img class="pv-res" src="/icons/items/stone.webp" alt="stones" /></span> per tile | up to 10 water tiles |
-| <img class="pv-icon" src="/icons/buildings/SimpleHouse.webp" alt="" /> | **Simple House** | H | <span class="pv-cost">15 <img class="pv-res" src="/icons/items/log.webp" alt="logs" /></span> | 5 × 5 |
-| <img class="pv-icon" src="/icons/buildings/SmallStorageArea.webp" alt="" /> | **Small Storage Area** | K | <span class="pv-cost">5 <img class="pv-res" src="/icons/items/log.webp" alt="logs" /></span> | 3 × 3 |
-| <img class="pv-icon" src="/icons/buildings/BarnBuilding.webp" alt="" /> | **Small Cellar** | C | <span class="pv-cost">10 <img class="pv-res" src="/icons/items/log.webp" alt="logs" /></span> <span class="pv-cost">5 <img class="pv-res" src="/icons/items/stone.webp" alt="stones" /></span> | 3 × 6 |
-| <img class="pv-icon" src="/icons/buildings/LogisticsCenter.webp" alt="" /> | **Logistics Center** | L | <span class="pv-cost">5 <img class="pv-res" src="/icons/items/log.webp" alt="logs" /></span> <span class="pv-cost">5 <img class="pv-res" src="/icons/items/stone.webp" alt="stones" /></span> | 5 × 5 |
-| <img class="pv-icon" src="/icons/buildings/Bench.webp" alt="" /> | **Bench** | N | <span class="pv-cost">2 <img class="pv-res" src="/icons/items/log.webp" alt="logs" /></span> | 2 × 1 |
-| <img class="pv-icon" src="/icons/buildings/FlowerBox.webp" alt="" /> | **Flower Box** | F | <span class="pv-cost">3 <img class="pv-res" src="/icons/items/log.webp" alt="logs" /></span> | 1 × 1 |
-| <img class="pv-icon" src="/icons/buildings/ZeborStatue.webp" alt="" /> | **Zebor Statue** | U | <span class="pv-cost">5 <img class="pv-res" src="/icons/items/stone.webp" alt="stones" /></span> | 2 × 2 |
-| <img class="pv-icon" src="/icons/buildings/Campfire.webp" alt="" /> | **Campfire** | V | <span class="pv-cost">5 <img class="pv-res" src="/icons/items/stone.webp" alt="stones" /></span> | 2 × 2 |
-| <img class="pv-icon" src="/icons/buildings/LampPost.webp" alt="" /> | **Lamp Post** | Y | <span class="pv-cost">1 <img class="pv-res" src="/icons/items/stone.webp" alt="stone" /></span> <span class="pv-cost">3 <img class="pv-res" src="/icons/items/log.webp" alt="logs" /></span> | 1 × 1 |
-| <img class="pv-icon" src="/icons/buildings/SacrificeSquare.webp" alt="" /> | **Sacrifice Square** | none | <span class="pv-cost">10 <img class="pv-res" src="/icons/items/stone.webp" alt="stones" /></span> | 12 × 12 |
-| <img class="pv-icon" src="/icons/buildings/PotatoField.webp" alt="" /> | **Potato Field** | J | Free | from 2 × 2 to 10 × 10 |
-| <img class="pv-icon" src="/icons/buildings/BerryHut.webp" alt="" /> | **Market Gardener's Hut** | B | <span class="pv-cost">10 <img class="pv-res" src="/icons/items/log.webp" alt="logs" /></span> <span class="pv-cost">5 <img class="pv-res" src="/icons/items/stone.webp" alt="stones" /></span> | 4 × 4 |
-| <img class="pv-icon" src="/icons/buildings/RangerCabin.webp" alt="" /> | **Ranger's Cabin** | G | <span class="pv-cost">20 <img class="pv-res" src="/icons/items/log.webp" alt="logs" /></span> | 4 × 4 |
-| <img class="pv-icon" src="/icons/buildings/WoodcuttingWorkshop.webp" alt="" /> | **Woodcutting Workshop** | X | <span class="pv-cost">10 <img class="pv-res" src="/icons/items/log.webp" alt="logs" /></span> | 4 × 4 |
+## All buildings at a glance
+
+<BuildingTable lang="en" />
+
+:::note[How to read the building times]
+These are the work times the game shows when you hover the button, for **one villager** at **speed ×1**, once on site:
+- **1.75 s per tile** to prepare the ground with a shovel, plus **10 s** to raise the building;
+- several villagers can prepare the ground together, and up to **two carpenters** raise the building: the site then goes faster;
+- walking, bringing the materials, and clearing trees, rocks or bushes come on top.
+
+**Demolition** takes half the time and gives back half of the materials.
+:::
 
 ## From building site to building
 A placed building becomes a **building site**, which goes through three stages. Its card shows the progress ("Construction: N %") and one gauge per material to bring. The building's transparent ghost stays visible during clearing and delivery, then disappears when construction starts: only the rising building is shown.
 
 | Stage | What happens | Share of progress |
 |---|---|---|
-| 1. Clearing | Trees, rocks and bushes in the footprint are removed, then each tile is cleared. | 20 % |
+| 1. Clearing | Trees, rocks and bushes in the footprint are removed, then each tile is turned over with a shovel. | 20 % |
 | 2. Delivery | Villagers bring the materials. | 30 % |
 | 3. Construction | Carpenters raise the building piece by piece, in 10 stages (a field instead rises tile by tile as soon as it is cleared). | 50 % |
 
 - Jobless villagers handle clearing and delivery; construction needs a **carpenter**: right-click the site with villagers selected.
 - Hovering a build button shows a tooltip that details the building: **cost**, building site **work**, **size**, **job and places**, work radius, then its description.
-- While placing, the **R key** turns the building; it starts with its door facing the camera. Each placement puts down **a single building**, where you release the click. Hold **Shift** when releasing the click to place several in a row.
+- While placing, the **R key** turns the building; it starts with its door facing the camera. Each placement puts down **a single building**, where you release the click. Hold **Shift** when releasing the click to place several in a row. **Hedges** and **fences** are drawn by dragging, like a road.
 - The placement area is **green** where the building can go; as soon as one tile is **red**, the others turn **yellow**. An **arrow** on the ground marks each entrance: blue, or **green** when a road runs in front.
 - Nothing can be placed on an ordered road that has not been laid yet.
 - A building site's card has a **"Cancel construction"** button: the site disappears at once. Same button for an ordered road, which cancels the whole connected stretch.
-- Each building can be **suspended** (its tasks stop, its residents lose their home) or **destroyed** from its card, or over an area with the **Destroy button** at the bottom left of the screen. **Carpenters** come to demolish it, in half the time it takes to build: it comes down **piece by piece** and leaves **half of its materials** on the ground, rounded up. Its contents are lost. Fields, building sites, roads and bridges vanish at once and give nothing back.
+- **Unique buildings** (town hall, sacrifice square) can only be built once: their button leaves the menu as soon as the site is placed, and comes back if the building is destroyed.
 
-When a site is finished, a "Construction finished" message shows the building's icon; clicking it takes the camera there.
+When a site is finished, a "Construction finished" message shows the building's icon; clicking it takes the camera there. A second message announces the buildings it unlocked.
+
+### Suspend, destroy, burn
+- Each building can be **suspended** from its card (green tick or red cross): its tasks stop and its residents lose their home. A parchment marked with a cross then floats above it.
+- It can be **destroyed** from its card, or over an area with the **Destroy** button, at the bottom of the building bar. **Carpenters** come to take it down **piece by piece**; it leaves **half of its materials** on the ground, rounded up. Its contents are lost. Fields, building sites, roads and bridges vanish at once and give nothing back.
+- A building on **fire** collapses after 25 seconds and gives nothing back (see [Events](/en/wiki/evenements/#fires)). These **never** burn: the campfire, the field, the fountain, the flower bed, the sacrifice square and the four sculptures.
 
 ## Roads
-| | Road | Cost | Effect |
-|---|---|---|---|
-| <img class="pv-icon" src="/icons/buildings/DirtRoad.webp" alt="" /> | **Dirt Road** | Free | Villagers walk **20 % faster** on it. |
-| <img class="pv-icon" src="/icons/buildings/PavedRoad.webp" alt="" /> | **Paved Road** | 1 stone per tile | Villagers walk **35 % faster** on it. |
-| <img class="pv-icon" src="/icons/buildings/Bridge.webp" alt="" /> | **Bridge** | 2 logs per tile | Crosses a river or lake; 20 % faster walking. |
-| <img class="pv-icon" src="/icons/buildings/StoneBridge.webp" alt="" /> | **Stone bridge** | 2 stones per tile | Crosses a river or lake; 35 % faster walking. |
+| | Road | Cost | Time | Effect |
+|---|---|---|---|---|
+| <img class="pv-icon" src="/icons/buildings/DirtRoad.webp" alt="" /> | **Dirt Road** | Free | 5 s per tile | Villagers walk **20 % faster** on it. |
+| <img class="pv-icon" src="/icons/buildings/PavedRoad.webp" alt="" /> | **Paved Road** | 1 stone per tile | 10 s per tile | Villagers walk **35 % faster** on it. |
+| <img class="pv-icon" src="/icons/buildings/Bridge.webp" alt="" /> | **Bridge** | 2 logs per tile | 2 s per tile | Crosses a river or lake; 20 % faster walking. |
+| <img class="pv-icon" src="/icons/buildings/StoneBridge.webp" alt="" /> | **Stone bridge** | 2 stones per tile | 2 s per tile | Crosses a river or lake; 35 % faster walking. |
 
-Villagers follow roads when it saves them time. A road reaching the front of a door extends up to it. Each road tile is destroyed from its own card.
+Villagers follow roads when it saves them time. A road reaching the front of a door extends up to it. Each road tile is destroyed from its own card. On a paved road, the carpenter kneels and lays the **paving stones one by one**.
 
 **Bridges** are drawn from one bank to the other by dragging the mouse, in **8 directions**, over **10 water tiles** at most. Each bridge has two entrances, one at each end, and roads widen out to meet it. Right-clicking a bridge or road under construction sends the selected villagers there as carpenters. A bridge's materials, which logisticians can bring, are laid in a pile on the bank, then the bridge grows log by log; a carpenter whose storage is much closer to the other bank builds from there, and the bridge meets in the middle.
 
-The **bench**, the **flower box** and the **lamp post** are also in the game's Roads menu; they are described further down.
+### Decorations
+The **bench** is in the Roads menu; the other decorations are behind its **Decorations** button. The bench unlocks the first set, the stone house the second.
+
+<Model3D title="Bench" src="bench" />
+<BuildingFacts lang="en" id="bench" />
+
+- A **resting place**: two tired villagers can sit on it and recover energy **twice as fast** as elsewhere.
+- Each seat has its own entrance, in front of it.
+
+<Model3D title="Town Square" src="town-square" caption="Four benches around a tall fir tree." />
+<BuildingFacts lang="en" id="square" />
+
+- **Eight seats** on four benches: energy recovers **twice as fast** there, as on a bench.
+- The fir in the middle follows the seasons and the wind, and birds land on it.
+
+<Model3D title="Flower Box" src="flower-box" caption="Flowers open in spring and drop one by one in autumn." />
+<BuildingFacts lang="en" id="flower-box" />
+
+- **Decorative.** Its flowers follow the seasons: in bloom in spring, withered at the end of autumn, flattened under the snow in winter.
+
+<Model3D title="Trimmed Hedge" src="hedge" />
+<BuildingFacts lang="en" id="hedge" />
+
+- **Decorative.** It is drawn by dragging the mouse, and hedges placed side by side **join up**.
+
+<Model3D title="Lamp Post" src="lamp-post" />
+<BuildingFacts lang="en" id="lamp-post" />
+
+- A tall log post with a lantern that **sways in the wind** and **lights up at night**, lighting the ground around it.
+
+<Model3D title="Flag" src="flag" />
+<BuildingFacts lang="en" id="flag" />
+
+- It flies with the wind. **White** while the village has no mayor, it then takes the **colour of the mayor's opinion**, like the one on the town hall.
+
+<Model3D title="Flower Bed" src="flower-bed" />
+<BuildingFacts lang="en" id="flower-bed" />
+
+- **Decorative.** Flowers inside a ring of stones that follow the seasons. It does not burn.
+
+<Model3D title="Fountain" src="fountain" />
+<BuildingFacts lang="en" id="fountain" />
+
+- **Decorative.** A great fountain in the middle of a paved square. Its water flows, and **freezes in winter** together with the rivers. It does not burn.
+
+<Model3D title="Fence" src="fence" />
+<BuildingFacts lang="en" id="fence" />
+
+- It is drawn in a line, like the hedge. **Neither bandits nor villagers can cross it**: a way to buy time during a [raid](/en/wiki/evenements/#the-bandit-raid). Leave a gap for your villagers, and beware, it burns.
 
 ## Housing
 
@@ -76,99 +123,107 @@ The **bench**, the **flower box** and the **lamp post** are also in the game's R
 	]}
 	caption="Three cottage variants, picked at random when placed."
 />
+<BuildingFacts lang="en" id="simple-house" />
 
 ![Inside a Simple House: beds, a table and the fireplace](/ui/house-interior.webp)
 
-**Simple House** · <span class="pv-cost">15 <img class="pv-res" src="/icons/items/log.webp" alt="logs" /></span> · 5 × 5 tiles
-
 - Houses up to **5 villagers**. This is where they eat, warm up, rest and sleep, and where babies are born.
 - Holds **5 firewood and 5 food** in total.
-- **Heating**: when it is below **9 °C** outside, the house lights one firewood, which burns for **12 hours** and warms it by **10 °C**. The chimney smokes and the windows glow at night. The lighting temperature is set on the card, from −30 to 40 °C.
+- **Heating**: its walls always keep it **5 °C** warmer than outside. When it is below **9 °C**, the house lights one firewood, which burns for **12 hours** and warms it by another **10 °C**. The chimney smokes and the windows glow at night. The lighting temperature is set on the card, from −30 to 40 °C.
 - Each house has a **name** ("Simple House #1"…), changed with a click on the quill. Its card lists its residents, with a cross to **evict** one and a **"…"** button that opens the [Houses window](/en/wiki/habitants/#choosing-a-villagers-house) to move them.
 - In winter, snow covers the thatch in patches, with icicles along the roof.
 
-## Storage
+<Model3D title="Stone House" src="stone-house" />
+<BuildingFacts lang="en" id="stone-house" />
 
-<Model3D title="Small Storage Area" src="small-storage" />
-
-**Small Storage Area** · <span class="pv-cost">5 <img class="pv-res" src="/icons/items/log.webp" alt="logs" /></span> · 3 × 3 tiles
-
-- Holds **stone, logs and firewood**: one stack of 4 items per tile, 9 stacks in all, visible on their tile.
-- No construction stage: once the ground is cleared and the logs delivered, it is ready. Villagers can walk inside.
-
-<Model3D title="Small Cellar" src="small-cellar" />
-
-**Small Cellar** · <span class="pv-cost">10 <img class="pv-res" src="/icons/items/log.webp" alt="logs" /></span> <span class="pv-cost">5 <img class="pv-res" src="/icons/items/stone.webp" alt="stones" /></span> · 3 × 6 tiles
-
-- Holds **100 food** in total, berries, mushrooms and potatoes alike.
-- A stone cellar under a plank vault, with its door on a short side.
-
-## General buildings
-
-<Model3D title="Logistics Center" src="logistics-center" />
-
-**Logistics Center** · <span class="pv-cost">5 <img class="pv-res" src="/icons/items/log.webp" alt="logs" /></span> <span class="pv-cost">5 <img class="pv-res" src="/icons/items/stone.webp" alt="stones" /></span> · 5 × 5 tiles
-
-- **Stores nothing**: it is the home of the **logisticians**, **two at most**, one per wheelbarrow. Right-clicking it assigns the selected villagers there; its panel lists them.
-- Logisticians supply **building sites first**, bridges and paved roads included, then put away items left on the ground and supply workshops, then fill half-empty houses with firewood and food. They do the [carriers'](/en/wiki/metiers/) work, but with a **wheelbarrow**, fetched in the morning and brought back in the evening: they walk **50 % faster** and carry **8 kg** instead of 2 kg.
-- A paved square with an entrance in the middle of each side and a signpost.
-
-<Model3D title="Bench" src="bench" />
-
-**Bench** · <span class="pv-cost">2 <img class="pv-res" src="/icons/items/log.webp" alt="logs" /></span> · 2 × 1 tiles
-
-- A **resting place**: two tired villagers can sit on it and recover energy **twice as fast** as elsewhere.
-- Each seat has its own entrance, in front of it.
+- Like the simple house (5 villagers, 5 firewood, 5 food), but its stone walls keep **8 °C** instead of 5 °C: it cools down less and stays comfortable longer without a fire.
+- **Upgrading a simple house**: once the stone house is unlocked, the card of a simple house has an arrow button. Carpenters turn it into a stone house, piece by piece, for **10 stones** and **10 s** of work, with no ground to prepare. Its residents stay elsewhere during the works; clicking the button again cancels.
 
 <Model3D
 	title="Campfire"
 	src="campfire"
 	caption="When full, its five firewood logs form a tipi."
 />
-
-**Campfire** · <span class="pv-cost">5 <img class="pv-res" src="/icons/items/stone.webp" alt="stones" /></span> · 2 × 2 tiles
+<BuildingFacts lang="en" id="campfire" />
 
 - Its hearth holds **5 firewood**, brought by villagers within 30 tiles. One log shows per firewood.
 - It burns like a chimney, below the temperature set on its card (9 °C by default), 12 hours per firewood.
 - While it burns, it warms villagers within **8 tiles** by **10 °C**. A cold villager comes to warm up there, hands held out to the flames.
+- At night, villagers **without a house come to sleep around it**, each in their own spot.
 - It has four entrances, one per side, and can be walked across once finished.
 
-<Model3D title="Flower Box" src="flower-box" caption="Flowers open in spring and drop one by one in autumn." />
+## Storage
 
-**Flower Box** · <span class="pv-cost">3 <img class="pv-res" src="/icons/items/log.webp" alt="logs" /></span> · 1 × 1 tile
+<Model3D title="Small Storage Area" src="small-storage" />
+<BuildingFacts lang="en" id="small-storage" />
 
-- **Decorative.** Its flowers follow the seasons: in bloom in spring, withered at the end of autumn, flattened under the snow in winter.
+- Holds **stone, iron, crystals, logs and firewood**: one stack of 4 items per tile, 9 stacks in all, visible on their tile.
+- Villagers can walk inside.
 
-<Model3D title="Zebor Statue" src="zebor-statue" caption="The young stone dragon, sitting on its rock." />
+<Model3D title="Small Cellar" src="small-cellar" />
+<BuildingFacts lang="en" id="small-cellar" />
 
-**Zebor Statue** · <span class="pv-cost">5 <img class="pv-res" src="/icons/items/stone.webp" alt="stones" /></span> · 2 × 2 tiles
+- Holds **100 food** in total, berries, mushrooms and potatoes alike.
+- A stone cellar under a plank vault, with its door on a short side.
 
-- **Decorative.** A statue of a young [Zebor](/en/wiki/dragon/), smiling, wings raised. Snow settles on it in winter.
+## General buildings
 
-<Model3D title="Lamp Post" src="lamp-post" />
+<Model3D title="Town Hall" src="city-hall" caption="Its tower holds a clock that tells the time of the game, a bell and a flag." />
+<BuildingFacts lang="en" id="city-hall" />
 
-**Lamp Post** · <span class="pv-cost">1 <img class="pv-res" src="/icons/items/stone.webp" alt="stone" /></span> <span class="pv-cost">3 <img class="pv-res" src="/icons/items/log.webp" alt="logs" /></span> · 1 × 1 tile
-
-- A tall log post with a lantern that **sways in the wind** and **lights up at night**, lighting the ground around it.
+- This is where you **choose the mayor**: "Choose a mayor" button on its card, or right-click it with an adult selected. The chosen villager walks there and takes the sash on arrival (see [Schools of thought](/en/wiki/factions/#the-mayor)).
+- When the dragon or bandits attack, the mayor runs to **ring the bell**, ten strokes.
+- The **clock** on its tower tells the time, and its flag takes the colour of the mayor's opinion.
+- It unlocks the stone house, the four sculptures and the mine. It is T-shaped: two small squares stay free on either side of its door.
 
 <Model3D title="Sacrifice Square" src="sacrifice-square" caption="A dragon mosaic on the ground, surrounded by stone dragons." />
+<BuildingFacts lang="en" id="sacrifice-square" />
 
-**Sacrifice Square** · <span class="pv-cost">10 <img class="pv-res" src="/icons/items/stone.webp" alt="stones" /></span> · 12 × 12 tiles
+- **The most important building of your village**: [Zebor](/en/wiki/dragon/) gives you **two years** to build it. Without it, he attacks the village (see [Events](/en/wiki/evenements/#zebors-visit)).
+- This is where he lands every year for his meal. If you destroy it, he lets you know.
+- With its 144 tiles, it is by far the longest building site: put several villagers on it. Its **two lanterns** light up at night.
 
-- **Decorative.** A great paved square guarded by stone dragons. Its **two lanterns** light up at night.
-- It has no key: pick it from the construction bar.
+<Model3D title="Logistics Center" src="logistics-center" />
+<BuildingFacts lang="en" id="logistics-center" />
+
+- **Stores nothing**: it is the home of the **logisticians**, **two at most**, one per wheelbarrow. Right-clicking it assigns the selected villagers there; its card lists them.
+- They do the [carriers'](/en/wiki/metiers/) work, but with a **wheelbarrow**, fetched in the morning and brought back in the evening: they walk **50 % faster** and carry **8 kg** instead of 2 kg.
+- **Priorities**: the card has five labels to drag and drop in the order you want, for this centre only: supply building sites, pick up items on the ground, supply workshops, bring food to houses, bring firewood to houses.
+- A paved square with an entrance in the middle of each side and a signpost.
+
+### Sculptures
+Four stone statues, behind the **Sculptures** button of the General Buildings menu. Each one spreads a [school of thought](/en/wiki/factions/): clicking it shows its **circle of influence**, with a **4-tile** radius. A villager who enters it gains **1 point** of that school, taken from another one at random; the same statue then has no effect on them for 5 seconds. Place them along the busiest paths.
+
+<Model3D
+	title="The sculptures"
+	variants={[
+		{ src: 'zebor-statue', label: 'Zebor', icon: '/icons/factions/deists.webp' },
+		{ src: 'thumb-statue', label: 'Mr Truth', icon: '/icons/factions/liberals.webp' },
+		{ src: 'scholar-statue', label: 'Solomonoff', icon: '/icons/factions/bayesians.webp' },
+		{ src: 'liberty-statue', label: 'Liberty', icon: '/icons/factions/rebels.webp' },
+	]}
+	caption="Snow settles on them in winter."
+/>
+
+| | Statue | Makes villagers a bit more… |
+|---|---|---|
+| <img class="pv-icon" src="/icons/buildings/ZeborStatue.webp" alt="" /> | **Zebor Statue** (U key) | deist |
+| <img class="pv-icon" src="/icons/buildings/ThumbStatue.webp" alt="" /> | **Mr Truth Statue** | capitalist |
+| <img class="pv-icon" src="/icons/buildings/ScholarStatue.webp" alt="" /> | **Solomonoff Statue** | Bayesian |
+| <img class="pv-icon" src="/icons/buildings/LibertyStatue.webp" alt="" /> | **Liberty Statue** | rebellious |
+
+Each one costs **5 stones**, takes up 2 × 2 tiles, needs **17 s** of work and is unlocked by the **town hall**. They do not burn.
 
 ## Food
 
-**Potato Field** · free · from 2 × 2 to 10 × 10 tiles
+<BuildingFacts lang="en" id="potato-field" />
 
-- Drawn as a rectangle, at the size you want.
+- Drawn as a rectangle, at the size you want. It has no construction stage: each prepared tile is a furrow at once.
 - **Farmers** plough each tile; the potatoes then grow on their own in **6 days**, in any season, and each harvested tile gives **1 potato** and can be ploughed again.
 - Only farmers walk into it: other villagers go around.
 
 <Model3D title="Market Gardener's Hut" src="berry-hut" />
-
-**Market Gardener's Hut** · <span class="pv-cost">10 <img class="pv-res" src="/icons/items/log.webp" alt="logs" /></span> <span class="pv-cost">5 <img class="pv-res" src="/icons/items/stone.webp" alt="stones" /></span> · 4 × 4 tiles
+<BuildingFacts lang="en" id="berry-hut" />
 
 - **2 market gardeners** assigned at most; its work circle has a **25-tile** radius.
 - Holds **12 berries**, one per basket on its porch, and separately **20 stumps**. Villagers come here to eat.
@@ -176,9 +231,15 @@ The **bench**, the **flower box** and the **lamp post** are also in the game's R
 
 ## Resources
 
-<Model3D title="Ranger's Cabin" src="ranger-cabin" />
+<Model3D title="Mine" src="stone-mine" caption="The mine entrance, placed against a quarry." />
+<BuildingFacts lang="en" id="stone-mine" />
 
-**Ranger's Cabin** · <span class="pv-cost">20 <img class="pv-res" src="/icons/items/log.webp" alt="logs" /></span> · 4 × 4 tiles
+- It can **only be placed on the entrance of a [quarry](/en/wiki/ressources/#quarries)** of stone, iron or crystals, and takes its name.
+- **2 miners** assigned at most. They go down into the tunnel, which glows while someone is inside, and come out of each trip with **1 stone, 1 iron or 1 crystal**. A quarry never runs out.
+- A miner who has gone down always finishes the trip, even when hungry, cold or sleepy.
+
+<Model3D title="Ranger's Cabin" src="ranger-cabin" />
+<BuildingFacts lang="en" id="ranger-cabin" />
 
 - **3 rangers** assigned at most. Its card counts the trees in the circle.
 - A **"Target trees"** slider on its card, from **50 to 150** (150 by default), sets the size of the forest: the work circle grows or shrinks with it to keep the same density (**30-tile** radius at 150 trees, about 24 at 100, 17 at 50).
@@ -195,8 +256,7 @@ The **bench**, the **flower box** and the **lamp post** are also in the game's R
 ## Crafting
 
 <Model3D title="Woodcutting Workshop" src="woodcutting-workshop" />
-
-**Woodcutting Workshop** · <span class="pv-cost">10 <img class="pv-res" src="/icons/items/log.webp" alt="logs" /></span> · 4 × 4 tiles
+<BuildingFacts lang="en" id="woodcutting-workshop" />
 
 - A **woodcutter** at the chopping block turns **1 log into 2 firewood**.
 - They come in through the door, take the **axe from its rack**, opposite the block, then get going: they lean the axe against the block, take a log from the stock, lay it on the block, split it with **a single blow**, pick up the two pieces of firewood that fell and put them away. When the work is over, they put the axe back on the rack.

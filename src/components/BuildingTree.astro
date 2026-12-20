@@ -1,0 +1,110 @@
+---
+// Arbre des bâtiments, comme la fenêtre du jeu : trois souches au départ, et chaque bâtiment terminé ouvre les suivants.
+// Tout vient de src/data/buildings.ts (champ `needs`) ; les décorations et les sculptures y sont groupées, comme dans le jeu.
+// Usage dans une page .mdx : <BuildingTree lang="fr" />
+import type { Lang } from '../i18n';
+import { BUILDINGS, unlockedBy, type TreeNode } from '../data/buildings';
+import BuildingTreeNode from './BuildingTreeNode.astro';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const GROUPS: NonNullable<TreeNode['group']>[] = [
+	{ name: { fr: 'Décoration I', en: 'Decoration I' }, icon: 'Decoration', ids: ['flower-box', 'hedge', 'lamp-post', 'square'] },
+	{ name: { fr: 'Décoration II', en: 'Decoration II' }, icon: 'Decoration2', ids: ['flag', 'flower-bed', 'fountain', 'fence'] },
+	{ name: { fr: 'Sculptures', en: 'Sculptures' }, icon: 'Sculpture', ids: ['zebor-statue', 'liberty-statue', 'scholar-statue', 'thumb-statue'] },
+];
+
+/** Buildings opened by this one; those of a group are shown as one node. */
+function children(id: string): TreeNode[] {
+	const nodes: TreeNode[] = [];
+	for (const b of unlockedBy(id)) {
+		const group = GROUPS.find((g) => g.ids.includes(b.id));
+		if (!group) nodes.push({ building: b, children: children(b.id) });
+		else if (!nodes.some((n) => n.group === group)) nodes.push({ group, children: [] });
+	}
+	return nodes;
+}
+
+const roots = BUILDINGS.filter((b) => !b.needs).map((b) => ({ building: b, children: children(b.id) }));
+const text = {
+	fr: { start: 'Dès le départ', locked: 'À débloquer', opens: 'Ouvre de nouvelles branches', tree: 'Branche : ' },
+	en: { start: 'From the start', locked: 'To unlock', opens: 'Opens new branches', tree: 'Branch: ' },
+}[lang];
+---
+
+<div class="trees not-content">
+	<ul class="legend">
+		<li><span class="legend__start"></span>{text.start}</li>
+		<li><img src="/ui/tree/lock.webp" alt="" width="128" height="128" />{text.locked}</li>
+		<li><img src="/ui/tree/ring-gold.webp" alt="" width="256" height="256" />{text.opens}</li>
+	</ul>
+	{roots.map((root) => (
+		<section class="tree" aria-label={text.tree + root.building.name[lang]}>
+			<ul class="tree__root">
+				<BuildingTreeNode lang={lang} node={root} root />
+			</ul>
+		</section>
+	))}
+</div>
+
+<style>
+	.trees {
+		display: grid;
+		gap: 22px;
+		margin: 1.5rem 0;
+	}
+
+	.legend {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px 22px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		font-weight: 700;
+	}
+
+	.legend li {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		margin: 0;
+	}
+
+	.legend img {
+		width: 26px;
+		height: 26px;
+		margin: 0;
+	}
+
+	.legend__start {
+		width: 22px;
+		height: 22px;
+		border: 3px solid #3f7a1f;
+		border-radius: 50%;
+		background: #b9e08a;
+	}
+
+	.tree {
+		container-type: inline-size;
+		padding: 18px 10px 64px;
+		color: var(--pv-ink);
+		background:
+			url('/ui/tree/ground.webp') bottom -6px center / 100% 84px no-repeat,
+			url('/ui/tree/backdrop.webp') bottom 20px center / 100% auto no-repeat,
+			#f7e3b4;
+		border: 3px solid var(--pv-ink);
+		border-radius: 18px;
+		box-shadow: 0 5px 0 rgba(43, 29, 20, 0.35);
+	}
+
+	.tree__root {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+</style>

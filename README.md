@@ -24,8 +24,12 @@ Le site s'ouvre sur http://localhost:4321. `npm run build` produit le site final
 | Pages du wiki | `src/content/docs/wiki/` (FR) et `src/content/docs/en/wiki/` (EN, mêmes noms de fichiers) |
 | Menu du wiki | `sidebar` dans `astro.config.mjs` |
 | Images du jeu (icônes, cadres, parchemin, illustration) | `node scripts/import-art.mjs` les recopie depuis le dépôt `Picness-Valley` voisin |
+| Captures du jeu (évènements, arbre, fenêtres) | `public/ui/screens/*.webp`, faites à la main dans la version navigateur |
+| Bâtiments : coûts, temps de construction, déblocages (tableau, fiches et Arbre des bâtiments) | `src/data/buildings.ts`, à tenir à jour avec `TownBuildingUnlocks` du jeu ; affichage : `BuildingTable`, `BuildingFacts`, `BuildingTree` et `BuildingPaths` dans `src/components/` |
+| Phrases de Zebor (textes FR et EN, moment, extrait) | `src/data/zebor.ts` ; lecteur : `src/components/ZeborVoices.astro` |
+| Fiche en tête d'un évènement | `src/components/EventFacts.astro` |
 | Modèles 3D du wiki (`public/models/*.glb`) | `bash scripts/export-models.sh` les réexporte depuis les `.blend` du dépôt `Picness-Valley` (Blender 5.2, animations comprises) ; `Objet@x:y:z` y place une pièce que le jeu positionne par code (lanterne du lampadaire) |
-| Sons et musiques de la page Sons et musique (`public/sounds/`, liste dans `src/data/sounds.json`) | Dans Unity, *Picness Valley > Sons > Exporter la banque de sons*, puis `node scripts/import-sounds.mjs` : copie les musiques, encode les `.wav` en MP3 (lamejs) ; noms et groupes dans `src/components/SoundBoard.astro` |
+| Sons et musiques de la page Sons et musique (`public/sounds/`, liste dans `src/data/sounds.json`) | Dans Unity, *Picness Valley > Sons > Exporter la banque de sons*, puis `node scripts/import-sounds.mjs` : copie les musiques, encode les `.wav` en MP3 (lamejs), et recrée avec `scripts/game-synth.mjs` les deux sons que le jeu fabrique par code (`Unlock`, `ClubHit`) ; noms et groupes dans `src/components/SoundBoard.astro` |
 | Lecteur 3D (rotation, animations, rendu cartoon) | `src/components/Model3D.astro` et `src/scripts/model-viewer.ts` ; dans une page `.mdx` : `<Model3D title="…" src="house-a" />` |
 
 ## Ajouter une note de version
@@ -39,8 +43,8 @@ Le site s'ouvre sur http://localhost:4321. `npm run build` produit le site final
 ## Mettre en ligne la version navigateur
 
 1. Dans Unity, faire une build WebGL du jeu.
-2. Copier le contenu du dossier de build dans `public/play/` (on doit avoir `public/play/index.html` et `public/play/Build/`).
-3. Dans `src/site.config.ts`, mettre `PLAY_URL = '/play/index.html'`.
+2. `node scripts/import-build.mjs` copie la build dans `public/play/` et recompresse ses données en Brotli (`WebGL.data.br`) : telles quelles, elles dépassent la limite de 100 Mo par fichier de GitHub.
+3. Dans `src/site.config.ts`, mettre `GAME_VERSION` à la version de la build (`PLAY_URL` reste `/play/index.html`).
 
 Les boutons « Jouer » du site et du wiki mènent à la page **Jouer** (`/jouer/`, `/en/play/`, `src/components/Play.astro`) : le jeu (`PLAY_URL`) se charge dans un cadre 16:9 caché derrière l'illustration et un grand bouton **« Jouer en plein écran »**. Le jeu se charge derrière l'image **son coupé** (script en tête de `public/play/index.html`, venu du modèle WebGL du jeu) : ce clic lui envoie le message `pv-play`, qui rend le son. Ce clic met aussi le cadre en plein écran (un navigateur refuse le plein écran sans geste du joueur) et donne le clavier au jeu ; « Jouer dans la page » le lance sans plein écran, et un petit bouton « Plein écran » en coin permet d'y revenir. Ouverte seule (nouvel onglet), la page du jeu passe en plein écran au premier clic ou à la première touche ; dans le cadre, elle laisse faire le bouton de la page.
 

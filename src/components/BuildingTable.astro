@@ -1,0 +1,147 @@
+---
+// Tableau de tous les bâtiments : coût, taille, temps de construction et ce qui les débloque (src/data/buildings.ts).
+// Usage dans une page .mdx : <BuildingTable lang="fr" />
+import type { Lang } from '../i18n';
+import { BUILDINGS, CATEGORIES, building, buildingLink, workText } from '../data/buildings';
+import BuildingCost from './BuildingCost.astro';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const text = {
+	fr: { name: 'Bâtiment', key: 'Touche', cost: 'Coût', size: 'Taille', time: 'Construction', needs: 'Débloqué par', start: 'Dès le départ', unique: 'un seul par village' },
+	en: { name: 'Building', key: 'Key', cost: 'Cost', size: 'Size', time: 'Building time', needs: 'Unlocked by', start: 'From the start', unique: 'one per village' },
+}[lang];
+---
+
+<div class="table not-content">
+	<table>
+		<thead>
+			<tr>
+				<th colspan="2">{text.name}</th>
+				<th>{text.key}</th>
+				<th>{text.cost}</th>
+				<th>{text.size}</th>
+				<th>{text.time}</th>
+				<th>{text.needs}</th>
+			</tr>
+		</thead>
+		{CATEGORIES.map((category) => (
+			<tbody>
+				<tr class="category"><th colspan="7" scope="rowgroup">{category.name[lang]}</th></tr>
+				{BUILDINGS.filter((b) => b.category === category.id).map((b) => (
+					<tr>
+						<td class="icon"><img src={`/icons/buildings/${b.icon}.webp`} alt="" width="192" height="198" loading="lazy" /></td>
+						<td class="name">
+							<a href={buildingLink(b, lang)}>{b.name[lang]}</a>
+							{b.unique && <small>{text.unique}</small>}
+						</td>
+						<td>{b.hotkey ? <kbd>{b.hotkey}</kbd> : <span class="none">–</span>}</td>
+						<td><BuildingCost lang={lang} id={b.id} /></td>
+						<td>{b.size[lang]}</td>
+						<td class="time">{workText(b, lang)}</td>
+						<td>{b.needs ? building(b.needs).name[lang] : <span class="start">{text.start}</span>}</td>
+					</tr>
+				))}
+			</tbody>
+		))}
+	</table>
+</div>
+
+<style>
+	.table {
+		margin: 1.25rem 0 1.5rem;
+		overflow-x: auto;
+		border: 2px solid var(--pv-ink);
+		border-radius: 14px;
+		background: #fffaf0;
+		box-shadow: 0 3px 0 var(--pv-ink);
+	}
+
+	table {
+		width: 100%;
+		min-width: 680px;
+		border-collapse: collapse;
+		font-size: 0.94rem;
+		line-height: 1.3;
+		color: var(--pv-ink);
+	}
+
+	thead th {
+		padding: 10px;
+		text-align: left;
+		color: var(--pv-parchment-light);
+		background: var(--pv-wood);
+	}
+
+	thead th:first-child {
+		padding-left: 14px;
+	}
+
+	.category th {
+		padding: 8px 14px;
+		text-align: left;
+		font-family: var(--pv-font-title);
+		font-size: 1.15rem;
+		font-weight: normal;
+		background: var(--pv-parchment);
+		border-top: 2px solid var(--pv-ink);
+	}
+
+	td {
+		padding: 5px 10px;
+		border-top: 1px solid #ead9b5;
+		vertical-align: middle;
+	}
+
+	.icon {
+		width: 56px;
+		padding: 5px 0 5px 12px;
+	}
+
+	.icon img {
+		display: block;
+		width: 44px;
+		height: auto;
+	}
+
+	.name a {
+		font-weight: 800;
+		color: var(--pv-ink);
+	}
+
+	.name small {
+		display: block;
+		font-size: 0.8rem;
+		color: var(--pv-ink-soft);
+	}
+
+	.time {
+		font-weight: 700;
+		white-space: nowrap;
+	}
+
+	.start {
+		font-weight: 700;
+		color: #3f7a1f;
+	}
+
+	.none {
+		opacity: 0.5;
+	}
+
+	kbd {
+		display: inline-block;
+		min-width: 1.7em;
+		padding: 1px 6px;
+		text-align: center;
+		font: inherit;
+		font-weight: 800;
+		background: linear-gradient(#fff, var(--pv-parchment));
+		border: 1px solid var(--pv-ink);
+		border-bottom-width: 3px;
+		border-radius: 6px;
+	}
+</style>

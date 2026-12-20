@@ -148,6 +148,27 @@ const latest = (await getNotes(lang)).slice(0, 2);
 		</div>
 	</section>
 
+	<section class="section" aria-labelledby="threats-title">
+		<div class="wrap">
+			<div class="section__head">
+				<h2 id="threats-title">{s.threatsTitle}</h2>
+				<p>{s.threatsIntro}</p>
+			</div>
+			<ul class="threats">
+				{s.threats.map((c) => (
+					<li>
+						<a class="threat" href={`${r.wiki}${c.path}`}>
+							<img src={`/ui/screens/${c.image}.webp`} alt="" width={c.width} height={c.height} loading="lazy" />
+							<h3>{c.name}</h3>
+							<p>{c.text}</p>
+						</a>
+					</li>
+				))}
+			</ul>
+			<p class="sky__more"><a href={`${r.wiki}evenements/`}>{s.threatsMore} →</a></p>
+		</div>
+	</section>
+
 	<section class="section section--sky">
 		<div class="wrap">
 			<div class="section__head">
@@ -972,6 +993,50 @@ const latest = (await getNotes(lang)).slice(0, 2);
 	/* ---------- Jour, nuit et météo : trois cartes illustrées ---------- */
 	.sky {
 		background: linear-gradient(#cfe7f7, #f6e2c4 75%, #f1d3b0);
+	}
+
+	.threats {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+		gap: 22px;
+	}
+
+	.threat {
+		display: block;
+		height: 100%;
+		overflow: hidden;
+		color: var(--pv-ink);
+		text-decoration: none;
+		background: #fffaf0;
+		border: 3px solid var(--pv-ink);
+		border-radius: var(--pv-radius);
+		box-shadow: 0 5px 0 var(--pv-ink);
+		transition: transform 0.12s ease;
+	}
+
+	.threat:hover {
+		transform: translateY(-3px);
+	}
+
+	.threat img {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 16 / 9;
+		object-fit: cover;
+		object-position: top;
+		border-bottom: 3px solid var(--pv-ink);
+	}
+
+	.threat h3 {
+		margin: 16px 20px 6px;
+	}
+
+	.threat p {
+		margin: 0 20px 20px;
 	}
 
 	.sky-cards {

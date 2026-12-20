@@ -1,6 +1,6 @@
 ---
 title: Mécaniques de jeu
-description: Santé, faim, froid, fatigue, sommeil, chauffage, stockage, récolte, routes et difficulté dans Picness Valley, avec les chiffres du jeu.
+description: Santé, faim, froid, fatigue, sommeil, chauffage, stockage, récolte, routes, opinions et difficulté dans Picness Valley, avec les chiffres du jeu.
 sidebar:
   order: 0
 ---
@@ -8,7 +8,7 @@ sidebar:
 Cette page réunit les règles qui font vivre (ou mourir) votre village. Les durées sont données à la vitesse ×1 : une **journée dure 5 minutes** et une **année 1 heure** (voir [Saisons](/wiki/saisons/)).
 
 ## Santé et mort
-Chaque habitant a **100 points de vie**. Tomber à 0 est la **seule cause de mort**.
+Chaque habitant a **100 points de vie**. Il meurt quand il tombe à 0, ou quand [Zebor](/wiki/evenements/#le-repas-de-zebor) le dévore.
 
 | Situation | Effet sur les points de vie | En pratique |
 |---|---|---|
@@ -16,8 +16,10 @@ Chaque habitant a **100 points de vie**. Tomber à 0 est la **seule cause de mor
 | Faim **et** chaleur sous 30 % | −1,5 PV par seconde (3 fois plus vite) | mort en un peu plus d'une minute |
 | Faim et chaleur **au moins à 50 %** | +0,25 PV par seconde | santé pleine en moins de 7 min |
 | Entre les deux | rien ne change | |
+| **En feu** | −20 PV, puis −5 PV par seconde | environ 16 s pour atteindre l'eau |
+| **Coup d'un bandit** | −20 PV | mort au cinquième coup |
 
-À la mort, un message avec un crâne dit pourquoi : « … est mort de faim ! », « … de froid ! » ou « … de faim et de froid ! », et une bulle crâne reste quelques secondes au-dessus du corps. L'habitant lâche ce qu'il portait, s'effondre et son corps reste au sol un quart d'année avant de s'effacer.
+À la mort, un message avec un crâne dit pourquoi : « … est mort de faim ! », « … de froid ! », « … a été brûlé par le dragon ! », « … a été tué par un bandit ! » ou « … a été dévoré par Zebor ! », et une bulle crâne reste quelques secondes au-dessus du corps. L'habitant lâche ce qu'il portait, s'effondre et son corps reste au sol un quart d'année avant de s'effacer.
 
 ## Les besoins
 | | Jauge | Baisse | Ce que fait l'habitant |
@@ -47,7 +49,7 @@ La chaleur suit la **température** que ressent l'habitant :
 | −10 à −5 °C | baisse ×2 |
 | Moins de −10 °C | baisse ×3 |
 
-- Dans sa maison, il ressent la température de la maison : celle du dehors, plus 10 °C quand le feu brûle.
+- Dans sa maison, il ressent la température de la maison : celle du dehors, plus **5 °C** dans une maison simple ou **8 °C** dans une [maison de pierre](/wiki/batiments/#habitation), plus 10 °C quand le feu brûle.
 - Près d'un **feu de camp** allumé (8 cases), il gagne aussi 10 °C ; un habitant qui a froid vient s'y réchauffer, mains tendues.
 - **Mouillé** par la pluie, il ressent jusqu'à 4 °C de moins et perd sa chaleur plus vite. Il sèche à la maison, plus vite si le feu brûle, ou dehors par temps sec.
 
@@ -58,11 +60,11 @@ La chaleur suit la **température** que ressent l'habitant :
 | Au travail | −2 |
 | Au travail à 28 °C ou plus, ou à −6 °C ou moins | −3 |
 | Au repos | +1 (deux fois plus vite sur un banc) |
-| En dormant | remonte jusqu'au plein |
+| En dormant | remonte jusqu'au plein à la maison, jusqu'à 80 % dehors |
 
-- Fatigué (sous 10 %), il arrête de travailler et **ignore vos ordres** jusqu'à 60 %. Il se repose chez lui ou sur un [banc](/wiki/batiments/#bâtiments-généraux) à 30 cases ou moins, sinon par terre.
+- Fatigué (sous 10 %), il arrête de travailler et **ignore vos ordres** jusqu'à 60 %. Il se repose chez lui ou sur un [banc](/wiki/batiments/#décorations) à 30 cases ou moins, sinon par terre.
 - Le repos ne dépasse pas **60 %** ; seul le **sommeil** remplit la jauge.
-- Chaque soir, les adultes vont **se coucher** entre 22 h 30 et 23 h 30 et dorment 7 heures ; les enfants dorment de 21 h à 7 h. Sans maison atteignable, ils dorment par terre, là où ils sont.
+- Chaque soir, les adultes vont **se coucher** entre 22 h 30 et 23 h 30 et dorment 7 heures ; les enfants dorment de 21 h à 7 h. Sans maison atteignable, ils vont se coucher **autour du feu de camp**, d'abord un feu allumé, sinon par terre, là où ils sont.
 
 ## Se chauffer
 1. Les **bûcherons** et les **gardes forestiers** abattent les arbres : chaque arbre adulte donne **5 bûches**.
@@ -79,11 +81,11 @@ Sans stockage ni chantier qui ait de la place, ce qui est récolté reste **au s
 
 | Stockage | Ce qu'il garde |
 |---|---|
-| Petite aire de stockage | Pierre, bûches, bois de chauffe : 9 piles de 4 |
+| Petite aire de stockage | Pierre, fer, cristaux, bûches, bois de chauffe : 9 piles de 4 |
 | Petit cellier | 100 nourritures |
 | Cabane du maraîcher | 12 baies et 20 souches |
 | Atelier de coupe de bois | 10 bûches et 40 bois de chauffe |
-| Maison simple | 5 bois de chauffe et 5 nourritures |
+| Maison simple, maison de pierre | 5 bois de chauffe et 5 nourritures |
 | Feu de camp | 5 bois de chauffe (pour lui seul) |
 
 Une étiquette sur parchemin, au-dessus des bâtiments, montre la quantité de chaque objet.
@@ -93,6 +95,7 @@ Toutes les ressources de la carte se récoltent sans les marquer : un **clic dro
 
 - **Arbres** : abattus, ils laissent **5 bûches** au sol, alignées dans le sens de la chute. Ramasser les bûches au sol est la première mission des bûcherons. Un jeune arbre met **un an** à devenir coupable.
 - **Rochers** : 10, 5 ou 1 pierre selon leur taille, 1 par coup. Le rocher rapetisse, puis disparaît.
+- **[Carrières](/wiki/ressources/#carrières)** : une mine posée dessus donne 1 pierre, 1 fer ou 1 cristal par trajet, sans jamais s'épuiser.
 - **Buissons à baies** : 5 baies, 1 par cueillette. +4 au printemps, +2 en hiver.
 - **Champignons** : 1 par touffe, en automne seulement.
 - **Champs** : 1 pomme de terre par case, 6 jours après le labour, en toute saison.
@@ -105,7 +108,7 @@ Chaque objet a un poids, et chaque habitant une capacité de port :
 
 | Objet | Poids |
 |---|---|
-| Bûche, pierre, souche | 2 kg |
+| Bûche, pierre, fer, cristal, souche | 2 kg |
 | Pomme de terre, baie, champignon, bois de chauffe | 1 kg |
 
 | Habitant | Capacité |
@@ -117,7 +120,7 @@ Chaque objet a un poids, et chaque habitant une capacité de port :
 Un tas trop lourd est pris en plusieurs fois. Avant d'aller déposer, un habitant qui a encore de la place ramasse le **tas du même objet le plus proche** (ou cueille un autre buisson s'il est maraîcher), à 12 cases au plus. Le poids s'affiche au survol des objets et des compteurs de ressources.
 
 ## Construire
-Un bâtiment posé devient un chantier : **défrichage** (20 % de l'avancement), **livraison** des matériaux (30 %), **construction** par un bâtisseur (50 %). Les coûts de chaque bâtiment sont sur la page [Bâtiments](/wiki/batiments/). Un bâtiment détruit laisse au sol la moitié de ses matériaux ; le champ, les routes et les ponts ne rendent rien.
+Un bâtiment posé devient un chantier : **défrichage** (20 % de l'avancement), **livraison** des matériaux (30 %), **construction** par un bâtisseur (50 %). Le coût et le **temps de construction** de chaque bâtiment sont sur la page [Bâtiments](/wiki/batiments/#tous-les-bâtiments-en-un-coup-dœil), l'ordre pour les débloquer sur l'[Arbre des bâtiments](/wiki/arbre-des-batiments/). Un bâtiment détruit laisse au sol la moitié de ses matériaux ; le champ, les routes et les ponts ne rendent rien. Un bâtiment **brûlé** ne laisse que des cendres.
 
 ## Se déplacer
 | Sol | Vitesse de marche |
@@ -132,17 +135,27 @@ Les habitants font un détour par les routes dès que le trajet y gagne un peu d
 ## Couples et naissances
 Les habitants se mettent en couple, partagent une maison et ont des enfants : le détail est sur la page [Habitants](/wiki/habitants/#couples-et-familles).
 
+## Les opinions
+Chaque habitant a **100 points d'opinion**, partagés entre les quatre [courants de pensée](/wiki/factions/). Le courant le plus fort lui donne sa couleur ; à égalité, il garde l'ancienne.
+
+| Ce qui change une opinion | Effet |
+|---|---|
+| Entrer dans le cercle d'une [sculpture](/wiki/batiments/#sculptures) | +1 point pour le courant de la sculpture |
+| Écouter un [sermon du maire](/wiki/factions/#le-maire) | +3 points pour le courant du maire |
+
+Ces points sont pris à un autre courant, au hasard. Une bulle « +3 % » avec l'emblème du courant les montre pendant 3 secondes. C'est l'opinion qui décide si un adulte [accepte d'être sacrifié](/wiki/evenements/#qui-accepte-).
+
 ## Difficulté
-Choisie à l'écran **Nouvelle partie**, elle règle trois sensibilités. 100 % correspond à la vitesse d'origine du jeu.
+Choisie à l'écran **Nouvelle partie**, elle règle trois sensibilités et deux menaces. Pour les sensibilités, 100 % correspond à la vitesse d'origine du jeu.
 
-| Niveau | Froid | Faim | Fatigue |
-|---|---|---|---|
-| Facile | 20 % | 20 % | 20 % |
-| Normal (par défaut) | 50 % | 50 % | 50 % |
-| Difficile | 100 % | 100 % | 100 % |
-| Paramétrable | à votre goût | à votre goût | à votre goût |
+| Niveau | Froid | Faim | Fatigue | Appétit du dragon | Bandits |
+|---|---|---|---|---|---|
+| Facile | 20 % | 20 % | 20 % | 6 % | 20 % |
+| Normal (par défaut) | 50 % | 50 % | 50 % | 12 % | 50 % |
+| Difficile | 100 % | 100 % | 100 % | 20 % | 100 % |
+| Paramétrable | à votre goût | à votre goût | à votre goût | à votre goût | à votre goût |
 
-La sensibilité au froid ralentit la perte de chaleur, celle à la faim la perte de nourriture, celle à la fatigue l'énergie dépensée. Le repos, lui, ne change pas.
+La sensibilité au froid ralentit la perte de chaleur, celle à la faim la perte de nourriture, celle à la fatigue l'énergie dépensée. Le repos, lui, ne change pas. L'**appétit du dragon** est la part de la population que Zebor demande à chaque repas, arrondie au-dessus ; les **bandits**, la taille de leur bande par rapport à votre population, arrondie au-dessous.
 
 ## Le prix du sang
-La vallée est gardée par le dragon **[Zebor](/wiki/dragon/)**, et vos habitants appartiennent à quatre **[courants de pensée](/wiki/factions/)**. Pour l'instant, le dragon est un décor : il ne s'en prend encore à personne.
+La vallée est gardée par le dragon **[Zebor](/wiki/dragon/)**, et vos habitants appartiennent à quatre **[courants de pensée](/wiki/factions/)**. Il vous protège des bandits, mais demande une place du sacrifice, puis un repas **chaque année** : des adultes volontaires, que vous choisissez. Sans place ou sans repas, il brûle le village. Toutes les règles sont sur la page [Évènements](/wiki/evenements/).

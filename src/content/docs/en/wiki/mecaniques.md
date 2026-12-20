@@ -1,6 +1,6 @@
 ---
 title: Game mechanics
-description: Health, hunger, cold, fatigue, sleep, heating, storage, harvesting, roads and difficulty in Picness Valley, with the game's numbers.
+description: Health, hunger, cold, fatigue, sleep, heating, storage, harvesting, roads, opinions and difficulty in Picness Valley, with the game's numbers.
 sidebar:
   order: 0
 ---
@@ -8,7 +8,7 @@ sidebar:
 This page gathers the rules that keep your village alive (or not). Durations are given at ×1 speed: a **day lasts 5 minutes** and a **year 1 hour** (see [Seasons](/en/wiki/saisons/)).
 
 ## Health and death
-Each villager has **100 health points**. Reaching 0 is the **only cause of death**.
+Each villager has **100 health points**. They die when they reach 0, or when [Zebor](/en/wiki/evenements/#zebors-meal) devours them.
 
 | Situation | Effect on health | In practice |
 |---|---|---|
@@ -16,8 +16,10 @@ Each villager has **100 health points**. Reaching 0 is the **only cause of death
 | Food **and** warmth below 30 % | −1.5 HP per second (3 times faster) | dead in just over a minute |
 | Food and warmth **at least 50 %** | +0.25 HP per second | full health in under 7 min |
 | In between | nothing changes | |
+| **On fire** | −20 HP, then −5 HP per second | about 16 s to reach water |
+| **Hit by a bandit** | −20 HP | dead on the fifth hit |
 
-On death, a message with a skull says why: "… has starved to death!", "… has frozen to death!" or "… has died of hunger and cold!", and a skull bubble stays a few seconds above the body. The villager drops what they carried, collapses, and their body stays on the ground for a quarter of a year before fading away.
+On death, a message with a skull says why: "… has starved to death!", "… has frozen to death!", "… has been burned by the dragon!", "… was killed by a bandit!" or "… was devoured by Zebor!", and a skull bubble stays a few seconds above the body. The villager drops what they carried, collapses, and their body stays on the ground for a quarter of a year before fading away.
 
 ## Needs
 | | Gauge | Goes down | What the villager does |
@@ -47,7 +49,7 @@ Warmth follows the **temperature** the villager feels:
 | −10 to −5 °C | goes down ×2 |
 | Below −10 °C | goes down ×3 |
 
-- In their house, they feel the house's temperature: the outdoor one, plus 10 °C while the fire burns.
+- In their house, they feel the house's temperature: the outdoor one, plus **5 °C** in a simple house or **8 °C** in a [stone house](/en/wiki/batiments/#housing), plus 10 °C while the fire burns.
 - Near a lit **campfire** (8 tiles), they also gain 10 °C; a cold villager comes to warm up there, hands held out.
 - **Wet** from the rain, they feel up to 4 °C colder and lose warmth faster. They dry at home, faster if the fire burns, or outdoors in dry weather.
 
@@ -58,11 +60,11 @@ Warmth follows the **temperature** the villager feels:
 | At work | −2 |
 | At work at 28 °C or more, or −6 °C or less | −3 |
 | Resting | +1 (twice as fast on a bench) |
-| Sleeping | rises to full |
+| Sleeping | rises to full at home, to 80 % outdoors |
 
-- Tired (below 10 %), they stop working and **ignore your orders** until 60 %. They rest at home or on a [bench](/en/wiki/batiments/#general-buildings) within 30 tiles, otherwise on the ground.
+- Tired (below 10 %), they stop working and **ignore your orders** until 60 %. They rest at home or on a [bench](/en/wiki/batiments/#decorations) within 30 tiles, otherwise on the ground.
 - Resting never goes above **60 %**; only **sleep** fills the gauge.
-- Every evening, adults **go to bed** between 10:30 and 11:30 pm and sleep for 7 hours; children sleep from 9 pm to 7 am. With no reachable house, they sleep on the ground where they are.
+- Every evening, adults **go to bed** between 10:30 and 11:30 pm and sleep for 7 hours; children sleep from 9 pm to 7 am. With no reachable house, they go and lie down **around the campfire**, a lit one first, otherwise on the ground where they are.
 
 ## Heating
 1. **Lumberjacks** and **rangers** cut down trees: each grown tree gives **5 logs**.
@@ -79,11 +81,11 @@ With no storage or building site that has room, harvested items stay **on the gr
 
 | Storage | What it holds |
 |---|---|
-| Small Storage Area | Stone, logs, firewood: 9 stacks of 4 |
+| Small Storage Area | Stone, iron, crystals, logs, firewood: 9 stacks of 4 |
 | Small Cellar | 100 food |
 | Market Gardener's Hut | 12 berries and 20 stumps |
 | Woodcutting Workshop | 10 logs and 40 firewood |
-| Simple House | 5 firewood and 5 food |
+| Simple House, Stone House | 5 firewood and 5 food |
 | Campfire | 5 firewood (for itself only) |
 
 A parchment label above buildings shows the quantity of each item.
@@ -93,6 +95,7 @@ Every resource on the map can be harvested without marking it: a **right-click**
 
 - **Trees**: once cut, they leave **5 logs** on the ground, lined up along the fall. Picking up logs on the ground is the lumberjacks' first task. A young tree takes **one year** to become cuttable.
 - **Rocks**: 10, 5 or 1 stone depending on size, 1 per strike. The rock shrinks, then disappears.
+- **[Quarries](/en/wiki/ressources/#quarries)**: a mine placed on one gives 1 stone, 1 iron or 1 crystal per trip, and never runs out.
 - **Berry bushes**: 5 berries, 1 per picking. +4 in spring, +2 in winter.
 - **Mushrooms**: 1 per cluster, in autumn only.
 - **Fields**: 1 potato per tile, 6 days after ploughing, in any season.
@@ -105,7 +108,7 @@ Every item has a weight, and every villager a carrying capacity:
 
 | Item | Weight |
 |---|---|
-| Log, stone, stump | 2 kg |
+| Log, stone, iron, crystal, stump | 2 kg |
 | Potato, berry, mushroom, firewood | 1 kg |
 
 | Villager | Capacity |
@@ -117,7 +120,7 @@ Every item has a weight, and every villager a carrying capacity:
 A pile that is too heavy is taken in several trips. Before dropping off, a villager with room left picks up the **nearest pile of the same item** (or picks another bush if they are a market gardener), up to 12 tiles away. The weight shows when hovering items and resource counters.
 
 ## Building
-A placed building becomes a building site: **clearing** (20 % of progress), **delivery** of materials (30 %), **construction** by a carpenter (50 %). Each building's costs are on the [Buildings](/en/wiki/batiments/) page. A destroyed building leaves half of its materials on the ground; fields, roads and bridges give nothing back.
+A placed building becomes a building site: **clearing** (20 % of progress), **delivery** of materials (30 %), **construction** by a carpenter (50 %). Each building's cost and **building time** are on the [Buildings](/en/wiki/batiments/#all-buildings-at-a-glance) page, and the order to unlock them on the [Building tree](/en/wiki/arbre-des-batiments/). A destroyed building leaves half of its materials on the ground; fields, roads and bridges give nothing back. A **burnt** building only leaves ashes.
 
 ## Moving around
 | Ground | Walking speed |
@@ -132,17 +135,27 @@ Villagers take a detour along roads as soon as it saves a little time, walk down
 ## Couples and births
 Villagers become couples, share a house and have children: details are on the [Villagers](/en/wiki/habitants/#couples-and-families) page.
 
+## Opinions
+Each villager has **100 opinion points**, shared between the four [schools of thought](/en/wiki/factions/). The strongest school gives them their colour; in a tie, they keep the old one.
+
+| What changes an opinion | Effect |
+|---|---|
+| Entering the circle of a [sculpture](/en/wiki/batiments/#sculptures) | +1 point for the sculpture's school |
+| Listening to a [sermon from the mayor](/en/wiki/factions/#the-mayor) | +3 points for the mayor's school |
+
+These points are taken from another school, at random. A "+3 %" bubble with the school's emblem shows them for 3 seconds. Opinion decides whether an adult [accepts to be sacrificed](/en/wiki/evenements/#who-accepts).
+
 ## Difficulty
-Picked on the **New game** screen, it sets three sensitivities. 100 % is the game's original speed.
+Picked on the **New game** screen, it sets three sensitivities and two threats. For sensitivities, 100 % is the game's original speed.
 
-| Level | Cold | Hunger | Fatigue |
-|---|---|---|---|
-| Easy | 20 % | 20 % | 20 % |
-| Normal (default) | 50 % | 50 % | 50 % |
-| Hard | 100 % | 100 % | 100 % |
-| Custom | your choice | your choice | your choice |
+| Level | Cold | Hunger | Fatigue | Dragon's appetite | Bandits |
+|---|---|---|---|---|---|
+| Easy | 20 % | 20 % | 20 % | 6 % | 20 % |
+| Normal (default) | 50 % | 50 % | 50 % | 12 % | 50 % |
+| Hard | 100 % | 100 % | 100 % | 20 % | 100 % |
+| Custom | your choice | your choice | your choice | your choice | your choice |
 
-Cold sensitivity slows warmth loss, hunger sensitivity food loss, fatigue sensitivity energy spent. Resting does not change.
+Cold sensitivity slows warmth loss, hunger sensitivity food loss, fatigue sensitivity energy spent. Resting does not change. The **dragon's appetite** is the share of the population Zebor asks for at each meal, rounded up; **bandits** is the size of their band compared with your population, rounded down.
 
 ## The blood price
-The valley is guarded by the dragon **[Zebor](/en/wiki/dragon/)**, and your villagers belong to four **[schools of thought](/en/wiki/factions/)**. For now, the dragon is part of the scenery: it does not attack anyone yet.
+The valley is guarded by the dragon **[Zebor](/en/wiki/dragon/)**, and your villagers belong to four **[schools of thought](/en/wiki/factions/)**. He protects you from bandits, but demands a sacrifice square, then a meal **every year**: willing adults, chosen by you. With no square or no meal, he burns the village. All the rules are on the [Events](/en/wiki/evenements/) page.

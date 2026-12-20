@@ -1,0 +1,121 @@
+---
+// Carte d'identité d'un bâtiment, au-dessus de sa description : nom, coût, taille, temps de construction, touche,
+// ce qui le débloque et ce qu'il débloque (src/data/buildings.ts). Usage : <BuildingFacts lang="fr" id="simple-house" />
+import type { Lang } from '../i18n';
+import { building, buildingLink, unlockedBy, workText } from '../data/buildings';
+import BuildingCost from './BuildingCost.astro';
+
+interface Props {
+	lang: Lang;
+	id: string;
+}
+
+const { lang, id } = Astro.props;
+const b = building(id);
+const opens = unlockedBy(id);
+const text = {
+	fr: { cost: 'Coût', size: 'Taille', cells: 'cases', time: 'Construction', key: 'Touche', needs: 'Débloqué par', start: 'disponible dès le départ', opens: 'Débloque', unique: 'un seul par village' },
+	en: { cost: 'Cost', size: 'Size', cells: 'tiles', time: 'Building time', key: 'Key', needs: 'Unlocked by', start: 'available from the start', opens: 'Unlocks', unique: 'one per village' },
+}[lang];
+const size = /\d$/.test(b.size[lang]) ? `${b.size[lang]} ${text.cells}` : b.size[lang];
+---
+
+<div class="facts not-content">
+	<img class="facts__icon" src={`/icons/buildings/${b.icon}.webp`} alt="" width="192" height="198" loading="lazy" />
+	<div class="facts__body">
+		<p class="facts__name">{b.name[lang]}{b.unique && <small>{text.unique}</small>}</p>
+		<dl>
+			<div><dt>{text.cost}</dt><dd><BuildingCost lang={lang} id={id} /></dd></div>
+			<div><dt>{text.size}</dt><dd>{size}</dd></div>
+			<div><dt>{text.time}</dt><dd>{workText(b, lang)}</dd></div>
+			{b.hotkey && <div><dt>{text.key}</dt><dd><kbd>{b.hotkey}</kbd></dd></div>}
+			<div><dt>{text.needs}</dt><dd>{b.needs ? <a href={buildingLink(building(b.needs), lang)}>{building(b.needs).name[lang]}</a> : text.start}</dd></div>
+			{opens.length > 0 && <div class="wide"><dt>{text.opens}</dt><dd>{opens.map((o) => o.name[lang]).join(', ')}</dd></div>}
+		</dl>
+	</div>
+</div>
+
+<style>
+	.facts {
+		display: flex;
+		gap: 14px;
+		margin: 1.25rem 0 0.75rem;
+		padding: 10px 14px;
+		color: var(--pv-ink);
+		background: #fffaf0;
+		border: 2px solid var(--pv-ink);
+		border-radius: 14px;
+		box-shadow: 0 3px 0 var(--pv-ink);
+	}
+
+	.facts__icon {
+		flex: none;
+		width: 64px;
+		height: auto;
+		align-self: flex-start;
+	}
+
+	.facts__body {
+		flex: 1;
+		min-width: 0;
+	}
+
+	.facts__name {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0 10px;
+		margin: 0 0 4px;
+		font-family: var(--pv-font-title);
+		font-size: 1.35rem;
+		line-height: 1.2;
+	}
+
+	.facts__name small {
+		font-family: var(--pv-font-body);
+		font-size: 0.8rem;
+		font-weight: 800;
+		color: #a8352c;
+	}
+
+	dl {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px 22px;
+		margin: 0;
+	}
+
+	.wide {
+		flex-basis: 100%;
+	}
+
+	dt {
+		font-size: 0.74rem;
+		font-weight: 800;
+		letter-spacing: 0.03em;
+		text-transform: uppercase;
+		color: var(--pv-ink-soft);
+	}
+
+	dd {
+		margin: 0;
+		font-weight: 700;
+		line-height: 1.35;
+	}
+
+	dd a {
+		color: inherit;
+	}
+
+	kbd {
+		display: inline-block;
+		min-width: 1.7em;
+		padding: 0 6px;
+		text-align: center;
+		font: inherit;
+		background: linear-gradient(#fff, var(--pv-parchment));
+		border: 1px solid var(--pv-ink);
+		border-bottom-width: 3px;
+		border-radius: 6px;
+	}
+</style>

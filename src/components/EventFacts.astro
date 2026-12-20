@@ -1,0 +1,93 @@
+---
+// Fiche d'un évènement, en tête de sa description : son dessin et ses règles en bref.
+// Usage dans une page .mdx : <EventFacts icon="/icons/events/bandit-flag.webp" rows={[['Quand', 'Une fois par an'], …]} />
+interface Props {
+	icon: string;
+	rows: [string, string][];
+	/** Colour of the edge: a threat, or something calm. */
+	tone?: 'danger' | 'calm';
+}
+
+const { icon, rows, tone = 'danger' } = Astro.props;
+---
+
+<div class={`event event--${tone} not-content`}>
+	<img src={icon} alt="" loading="lazy" />
+	<dl>
+		{rows.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+	</dl>
+</div>
+
+<style>
+	.event {
+		display: flex;
+		gap: 16px;
+		margin: 1.25rem 0;
+		padding: 12px 16px;
+		color: var(--pv-ink);
+		background: #fffaf0;
+		border: 2px solid var(--pv-ink);
+		border-left: 10px solid #b8452f;
+		border-radius: 14px;
+		box-shadow: 0 3px 0 var(--pv-ink);
+	}
+
+	.event--calm {
+		border-left-color: #5f9a35;
+	}
+
+	img {
+		flex: none;
+		align-self: center;
+		width: 84px;
+		height: 84px;
+		margin: 0;
+		object-fit: contain;
+	}
+
+	dl {
+		flex: 1;
+		display: grid;
+		gap: 5px;
+		margin: 0;
+		min-width: 0;
+	}
+
+	dl > div {
+		display: grid;
+		grid-template-columns: 7.5rem 1fr;
+		gap: 10px;
+	}
+
+	dt {
+		font-weight: 800;
+		color: #8a3a22;
+	}
+
+	.event--calm dt {
+		color: #3f7a1f;
+	}
+
+	dd {
+		margin: 0;
+		line-height: 1.4;
+	}
+
+	@media (max-width: 36rem) {
+		.event {
+			flex-direction: column;
+			gap: 8px;
+		}
+
+		img {
+			align-self: flex-start;
+			width: 60px;
+			height: 60px;
+		}
+
+		dl > div {
+			grid-template-columns: 1fr;
+			gap: 0;
+		}
+	}
+</style>

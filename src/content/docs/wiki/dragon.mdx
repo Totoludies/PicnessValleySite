@@ -1,19 +1,36 @@
 ---
 title: Zebor, le dragon
-description: L'invincible dragon qui garde la vallée de Picness, son modèle 3D et ses animations.
+description: Le dragon qui garde la vallée de Picness, son caractère, ses repas, ses colères, son modèle 3D et ses animations.
 sidebar:
   order: 2
 ---
 
 import Model3D from '../../../components/Model3D.astro';
+import ZeborVoices from '../../../components/ZeborVoices.astro';
 
-La vallée de Picness est gardée par l'**invincible dragon Zebor**. En échange du droit de s'y installer, il exige d'être nourri de vies humaines. S'il n'est pas repu, il rasera votre village. À vous d'organiser votre société pour que vos habitants consentent au sacrifice ultime : c'est tout l'enjeu des [courants de pensée](/wiki/factions/).
+La vallée de Picness est gardée par le **dragon Zebor**. En échange du droit de s'y installer, il exige d'être nourri de vies humaines. S'il n'est pas repu, il rasera votre village. À vous d'organiser votre société pour que vos habitants consentent au sacrifice ultime : c'est tout l'enjeu des [courants de pensée](/wiki/factions/).
 
 <Model3D
 	title="Zebor"
 	src="dragon"
-	caption="Repos, sieste, envol, vol et atterrissage : les cinq animations du dragon."
+	caption="Choisissez une animation : repos, sieste, envol, vol, atterrissage, ou sa chute s'il perd tous ses points de vie."
 />
+
+## Ce qu'il attend de vous
+| Quand | Ce qu'il veut | Sinon |
+|---|---|---|
+| À votre arrivée | Que vous l'écoutiez : il vous souhaite la bienvenue | |
+| Début de l'année 2 | Une [place du sacrifice](/wiki/batiments/#bâtiments-généraux) terminée | Il [attaque](/wiki/evenements/#lattaque-du-dragon) |
+| Un an plus tard, puis chaque année | Un [repas](/wiki/evenements/#le-repas-de-zebor) : 6, 12 ou 20 % de la population selon la difficulté | Il attaque |
+
+En échange, il chasse les [bandits](/wiki/evenements/#lattaque-des-bandits) : il est le seul à pouvoir les blesser. Toutes les règles et les chiffres sont sur la page [Évènements](/wiki/evenements/).
+
+## Il parle !
+Zebor commente la vie du village, avec sa voix et ses bulles. Un extrait, pendant son repas :
+
+<ZeborVoices lang="fr" moments={['tastes']} titles={false} />
+
+Toutes ses phrases sont sur la page [Bulles de Zebor](/wiki/bulles-de-zebor/).
 
 ## Sa vie dans la vallée
 Zebor a sa place sur la carte, parfois au sommet d'un plateau. Il y alterne :
@@ -26,12 +43,13 @@ Zebor a sa place sur la carte, parfois au sommet d'un plateau. Il y alterne :
 
 Son vol passe toujours **au-dessus du point de départ de vos habitants**. Il suit la vitesse du jeu : il s'arrête en pause et file en ×20.
 
+## Sa fiche et sa santé
+Un **clic gauche** sur Zebor ouvre sa fiche, avec son portrait, ce qu'il fait (« Il surveille sa vallée. », « Il fait la sieste. ») et ses **1000 points de vie**, dix fois ceux d'un habitant.
+
+Il peut mourir, mais pas encore dans une partie normale : seul le mode développeur (F12) le blesse. Ce qui se passe ensuite est décrit dans [La mort de Zebor](/wiki/evenements/#la-mort-de-zebor).
+
 ## Sa taille
 - Assis, le sommet de sa tête est à **11,7 m**, deux fois et demie la hauteur d'une maison ; 13,1 m avec les cornes et le haut des ailes.
 - En vol, ses ailes s'ouvrent sur **25 m** environ.
 
-Une [statue de Zebor](/wiki/batiments/#bâtiments-généraux) jeune, en pierre, peut décorer votre village.
-
-:::note[En développement]
-Pour l'instant, Zebor est un décor : il ne bloque ni les constructions ni les habitants, on ne peut pas le sélectionner, et il ne réclame pas encore son tribut.
-:::
+Une [statue de Zebor](/wiki/batiments/#sculptures) jeune, en pierre, peut décorer votre village : elle rend **déistes** ceux qui passent à côté, donc volontaires pour ses repas.

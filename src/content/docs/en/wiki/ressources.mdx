@@ -1,6 +1,6 @@
 ---
 title: Resources
-description: Wood, stone, food, mushrooms and stumps in Picness Valley.
+description: Wood, stone, iron, crystals, food and stumps in Picness Valley, and where to find them.
 sidebar:
   order: 4
 ---
@@ -14,7 +14,9 @@ The counter at the top left of the screen shows what the village holds: stone, l
 |---|---|---|---|
 | <img class="pv-icon" src="/icons/items/log.webp" alt="" /> | **Logs** | Trees cut down by lumberjacks and rangers | Building; split into firewood |
 | <img class="pv-icon" src="/icons/items/wood.webp" alt="" /> | **Firewood** | Woodcutting Workshop (1 log = 2 firewood) | Heating houses, feeding campfires |
-| <img class="pv-icon" src="/icons/items/stone.webp" alt="" /> | **Stone** | Rocks broken by miners | Building, paving roads, stone bridges |
+| <img class="pv-icon" src="/icons/items/stone.webp" alt="" /> | **Stone** | Rocks broken by stone collectors, mines on a stone quarry | Building, paving roads, stone bridges, sculptures |
+| <img class="pv-icon" src="/icons/items/iron.webp" alt="" /> | **Iron** | Mines on an iron quarry | Nothing yet: put some aside |
+| <img class="pv-icon" src="/icons/items/crystals.webp" alt="" /> | **Crystals** | Mines on a crystal quarry | Nothing yet: put some aside |
 | <img class="pv-icon" src="/icons/items/berry.webp" alt="" /> | **Berries** | Bushes, picked by gatherers and market gardeners | Food: **50 calories** |
 | <img class="pv-icon" src="/icons/items/mushroom.webp" alt="" /> | **Mushrooms** | Clusters that grow near trees in autumn | Food: **40 calories** |
 | <img class="pv-icon" src="/icons/items/potato.webp" alt="" /> | **Potatoes** | Fields, harvested all year round | Food: **30 calories** |
@@ -23,7 +25,7 @@ The counter at the top left of the screen shows what the village holds: stone, l
 A full hunger gauge is worth **100 calories**. Hover a food's icon on a card to see its calories.
 
 :::caution[Harvesting without storage]
-With no storage or building site that has room, berries, stones and logs are **left on the ground** where they were harvested, as long as there are fewer than **20** of the same item lying around. Beyond that, harvesting stops: build a storage area early.
+With no storage or building site that has room, berries, stones and logs are **left on the ground** where they were harvested, as long as there are fewer than **100** of the same item lying around. Beyond that, harvesting stops: build a storage area early.
 :::
 
 ## On the map
@@ -49,6 +51,33 @@ A grown tree cut down gives **5 logs**, left on the ground along its fall, then 
 | Small | 1 |
 
 Each harvest gives 1 stone, and the rock **shrinks** as it is broken. It disappears when empty.
+
+### Quarries
+<Model3D
+	title="Quarries"
+	variants={[
+		{ src: 'quarry-stone', label: 'Stone', icon: '/icons/items/stone.webp' },
+		{ src: 'quarry-iron', label: 'Iron', icon: '/icons/items/iron.webp' },
+		{ src: 'quarry-crystal', label: 'Crystals', icon: '/icons/items/crystals.webp' },
+	]}
+	caption="Large outcrops at the foot of the hills: place a mine on them."
+/>
+
+| | Quarry | On the Classic map | What it gives |
+|---|---|---|---|
+| <img class="pv-icon" src="/icons/quarries/quarry.webp" alt="" /> | **Stone** | 3 | 1 stone per trip |
+| <img class="pv-icon" src="/icons/quarries/iron-quarry.webp" alt="" /> | **Iron** | 3 | 1 iron per trip |
+| <img class="pv-icon" src="/icons/quarries/crystal-quarry.webp" alt="" /> | **Crystals** | 2 | 1 crystal per trip |
+
+A quarry cannot be broken with a pickaxe: build a [mine](/en/wiki/batiments/#resources) on it, unlocked by the town hall, then assign **two miners** to it. It **never** runs out. Iron and crystals are stored in the Small Storage Area; they have no use yet.
+
+<Model3D
+	title="Iron and crystals"
+	variants={[
+		{ src: 'iron', label: 'Iron', icon: '/icons/items/iron.webp' },
+		{ src: 'crystals', label: 'Crystals', icon: '/icons/items/crystals.webp' },
+	]}
+/>
 
 ### Berry bushes
 <Model3D
@@ -78,6 +107,6 @@ Each harvest gives 1 stone, and the rock **shrinks** as it is broken. It disappe
 Clumps of tall grass decorate the map. They sway in the wind and follow the seasons, but cannot be harvested.
 
 ### Rivers and lakes
-Rivers and lakes cross some maps. Cross them with [bridges](/en/wiki/batiments/#roads). In deep winter, a fully frozen river can be crossed on foot.
+Rivers and lakes cross some maps. Cross them with [bridges](/en/wiki/batiments/#roads). In deep winter, a fully frozen river can be crossed on foot. Villagers on fire dive into the water to put themselves out.
 
 Clicking a tree, rock, bush or mushrooms opens its window, with what it has left. Clicks target what you see: a tree by its trunk and leaves, and a circle on the ground shows the target.

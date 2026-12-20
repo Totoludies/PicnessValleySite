@@ -39,11 +39,12 @@ Au survol d'un bouton, une infobulle en parchemin donne sa fonction suivie de so
 Le clic vise ce qu'on voit à l'écran : un habitant même en mouvement, un arbre par son tronc et son feuillage. Un cercle au sol montre ce qui est visé. Un ordre refusé (plus de place, rien pour stocker…) s'affiche en rouge en bas de l'écran.
 
 ### Ce que fait un clic droit
-- **Arbre, rocher, buisson, champignons** : les habitants prennent le métier qui va avec (bûcheron, mineur, cueilleur) et récoltent, puis continuent seuls.
+- **Arbre, rocher, buisson, champignons** : les habitants prennent le métier qui va avec (bûcheron, ramasseur de pierre, cueilleur) et récoltent, puis continuent seuls.
 - **Chantier, route ou pont en construction** : ils deviennent bâtisseurs et y travaillent jusqu'à la fin.
 - **Bâtiment ou route à détruire** : ils deviennent bâtisseurs et vont le démolir.
 - **Objet au sol** : ils deviennent porteurs et rangent les objets laissés par terre, puis continuent seuls (les logisticiens gardent leur métier).
-- **Cabane du garde forestier, cabane du maraîcher, atelier de coupe de bois, centre logistique** : ils y sont attribués, dans la limite des places.
+- **Cabane du garde forestier, cabane du maraîcher, atelier de coupe de bois, centre logistique, mine** : ils y sont attribués, dans la limite des places.
+- **Hôtel de ville** : un adulte s'y rend et devient **maire** en arrivant.
 - **Ailleurs** : ils perdent leur métier et marchent jusqu'à l'endroit cliqué.
 
 ## Construction
@@ -53,9 +54,11 @@ Le clic vise ce qu'on voit à l'écran : un habitant même en mouvement, un arbr
 | Tourner le bâtiment | **R** |
 | Poser plusieurs fois de suite | garder **Maj** enfoncée en relâchant le clic |
 | Ranger l'outil | de nouveau la touche du bâtiment |
-| Détruire en zone | bouton **Détruire** en bas à gauche, puis glisser sur la carte |
+| Voir ce qui se débloque | bouton **Arbre des bâtiments**, tout en bas de la barre de constructions |
+| Détruire en zone | bouton **Détruire**, tout en bas de la barre de constructions, puis glisser sur la carte |
+| Tracer une haie, une barrière ou une route | glisser la souris sur le terrain |
 
-Touches des bâtiments : Route de terre **T**, Route pavée **P**, Pont **O**, Pont de pierre **I**, Maison simple **H**, Petite aire de stockage **K**, Petit cellier **C**, Champ **J**, Cabane du maraîcher **B**, Centre logistique **L**, Banc **N**, Bac à fleurs **F**, Statue de Zebor **U**, Feu de camp **V**, Lampadaire **Y**, Cabane du garde forestier **G**, Atelier de coupe de bois **X**. La Place du sacrifice n'a pas de touche. Les lettres sont lues à leur place sur le clavier, la même en AZERTY et en QWERTY.
+Touches des bâtiments : Route de terre **T**, Route pavée **P**, Pont **O**, Pont de pierre **I**, Maison simple **H**, Petite aire de stockage **K**, Petit cellier **C**, Champ **J**, Cabane du maraîcher **B**, Centre logistique **L**, Banc **N**, Bac à fleurs **F**, Statue de Zebor **U**, Feu de camp **V**, Lampadaire **Y**, Cabane du garde forestier **G**, Atelier de coupe de bois **X**. Les autres bâtiments n'ont pas de touche : choisissez-les dans la barre. Les **décorations** sont derrière le bouton Décorations du menu Voiries, les **statues** derrière le bouton Sculptures du menu Bâtiments généraux. Une touche ne marche qu'une fois son bâtiment [débloqué](/wiki/arbre-des-batiments/). Les lettres sont lues à leur place sur le clavier, la même en AZERTY et en QWERTY.
 
 ## Partie
 | Action | Commande |
@@ -64,7 +67,11 @@ Touches des bâtiments : Route de terre **T**, Route pavée **P**, Pont **O**, P
 | Fermer une fenêtre, revenir en arrière dans le menu | **Échap** |
 | Sauvegarde rapide | **F5** ou la disquette à côté de l'engrenage |
 | Chargement rapide | **F9** |
+| Sauvegarde automatique | case à cocher dans **Menu > Réglages**, onglet Général : chaque jour, chaque saison ou chaque année |
 | Pause / lecture | **Espace** |
 | Vitesse du jeu | **+** et **-**, ou la barre du temps en haut à droite (×0,5 à ×20) |
-| Fenêtre de la population | **F2** Villageois, **F3** Métiers, **F4** Statistiques |
-| Mode développeur | **F12** |
+| Fenêtre de la population | **F2** Villageois, **F3** Métiers, **F4** Statistiques ; bouton **Habitations** en haut à droite |
+| Fiche de Zebor | **clic gauche** sur le dragon |
+| Mode développeur (bâtiments gratuits, évènements à déclencher) | **F12** |
+
+La sauvegarde automatique est **décochée au départ**. Elle n'a qu'un emplacement, commun à toutes vos parties.
