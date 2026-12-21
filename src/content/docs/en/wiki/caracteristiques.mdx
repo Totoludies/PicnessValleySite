@@ -1,0 +1,95 @@
+---
+title: Abilities and heredity
+description: Discipline, intelligence, agility, strength and dexterity of Picness Valley's villagers, how they affect work, how they rise and what a child inherits from their parents.
+sidebar:
+  order: 3
+---
+
+import AbilityTag from '../../../../components/AbilityTag.astro';
+import AbilityLevels from '../../../../components/AbilityLevels.astro';
+import NextVersion from '../../../../components/NextVersion.astro';
+import WorkTimes from '../../../../components/WorkTimes.astro';
+
+All villagers have the same needs, but they do not all work at the same speed. Each one has **five abilities**, rated from **1 to 20**. They rise with use, fall when forgotten, and pass on to children.
+
+<NextVersion lang="en" since="0.1.189" />
+
+## The five abilities
+
+| Ability | What it speeds up | Jobs that live by it |
+|---|---|---|
+| <AbilityTag lang="en" id="strength" /> | Felling a tree, breaking a rock, digging in the mine, splitting wood | Lumberjack, ranger, stone collector, miner, woodcutter |
+| <AbilityTag lang="en" id="dexterity" /> | Building, demolishing, laying a road or a bridge, planting, digging up a stump | Carpenter, ranger, market gardener |
+| <AbilityTag lang="en" id="agility" /> | Picking berries, picking up items, and the **walk** of carriers and logisticians at work | Carrier, logistician, gatherer, market gardener |
+| <AbilityTag lang="en" id="discipline" /> | Ploughing, harvesting potatoes, clearing the ground of a building site | Farmer, and whoever clears building sites |
+| <AbilityTag lang="en" id="intelligence" /> | Picking mushrooms, and the mayor's **sermons** | Gatherer, market gardener, mayor |
+
+The list job by job is on the [Jobs](/en/wiki/metiers/) page.
+
+## What they do
+**10** is the normal speed. At **20**, a villager works **70 % faster**; at **1**, **70 % slower**. The gap shows most at the bottom: at 1, a task takes more than three times its normal time.
+
+<AbilityLevels lang="en" />
+
+- Practice is counted in game time at speed ×1, once on site: walking there does not count.
+- Villagers tire with the time they spend working: a slow villager gets more tired for the same result.
+- To eat, go home or sleep, everyone walks at the same speed, carriers included.
+
+### How long each task takes
+
+<WorkTimes lang="en" />
+
+Walking and carrying come on top. In the mine, the time varies by 15 % from one trip to the next.
+
+## Learning and forgetting
+- **Practice raises** the ability a task needs, more and more slowly: one minute of practice from 10 to 11, ten minutes from 19 to 20. Going from 10 to 20 takes about **29 minutes** of practice in all.
+- **For a carrier or a logistician**, walking while at work counts as practice. For the mayor, sermons do.
+- **After a day without practice**, it starts to fall, quickly near 20, slowly near 10: three days to go from 20 to 19, thirty from 11 to 10.
+- It **never falls below 10** for lack of practice, and an ability that is already lower stays where it is.
+- A little practice every day is therefore enough to keep a level. Changing a villager's job all the time makes them forget.
+
+:::tip[Choosing the right job]
+Sort the list of villagers (**F2**) by ability: clicking a medallion puts the best ones on top. Give the axe to the strongest, the hammer to the most dexterous and deliveries to the most agile.
+:::
+
+## At the start
+Villagers without parents, like those at the start of a game, roll each ability at random, each on its own. Middle values are the most common: **six rolls out of ten fall between 8 and 13**, and only one in a hundred gives 1 or 20.
+
+## Heredity: what a child gets from their parents
+A child born in the village takes after their father and mother, **as they are on the day of the birth**: what they gained by working benefits the child.
+
+| | What the child gets |
+|---|---|
+| **Abilities** | The **average** of their parents', then **−1, 0 or +1** at random on each |
+| **Last name** | Their father's or their mother's, **with even odds** |
+| **[School of thought](/en/wiki/factions/)** | One time in five, that of one of their parents; otherwise, one of the four at random |
+| **Sex** | Random, balancing the village's girls and boys |
+| **First name, height, weight, hairstyle, hair, eyes** | Random, nothing comes from the parents |
+
+Each child has their own roll: siblings, **twins included**, can have different names, colours and abilities.
+
+### Abilities
+Each of the five is worked out on its own. An average that falls on a half is rounded at random, up or down.
+
+| Father | Mother | Average | Child's value |
+|---|---|---|---|
+| 14 | 12 | 13 | 12, 13 or 14, one chance in three each |
+| 14 | 9 | 11.5 | 11 or 12 most often (33 % each), 10 or 13 sometimes (17 % each) |
+| 20 | 20 | 20 | 20 two times out of three, otherwise 19 |
+
+- A child **keeps their values from birth** until they are 8 days old, when they become an adult and start working.
+- If the mother no longer has a partner at the birth, the child takes the values, the name and sometimes the colour of the mother alone.
+- From one generation to the next, children get closer to the village average: 1s and 20s become rare. To keep a line of good lumberjacks, put the parents to work **before** the birth.
+
+### School of thought
+| Parents | Their school | Each of the others |
+|---|---|---|
+| Of the same school | 40 % | 20 % |
+| Of two different schools | 30 % for each of the two | 20 % |
+
+A Deist village will therefore have slightly more Deist children, without ever stopping Rebels from being born.
+
+## Where to see them
+- **A villager's card**, **Statistics** tab: their height, their weight and a five-pointed star chart. Hover a medallion and the tooltip says what it is for, how fast the villager is and how close they are to the next point, or to losing one.
+- **The list of villagers** (**F2**): one column per ability, sorted with a click.
+- **The Social tab** of the card shows their father, mother and children.

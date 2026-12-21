@@ -6,7 +6,9 @@ sidebar:
 ---
 
 import EventFacts from '../../../components/EventFacts.astro';
+import FireTable from '../../../components/FireTable.astro';
 import Model3D from '../../../components/Model3D.astro';
+import NextVersion from '../../../components/NextVersion.astro';
 
 Cette page décrit chaque évènement du jeu : ce qui le déclenche, comment il se déroule et ce que vous pouvez y faire. Sauf mention contraire, les durées sont en **temps de jeu à la vitesse ×1** : une journée dure 5 minutes, une année 12 jours, soit 1 heure. La partie commence à l'**année 0, jour 0**.
 
@@ -117,7 +119,7 @@ Vous avez donc **un an pour convaincre** : placez des [sculptures](/wiki/batimen
 	icon="/icons/bubbles/burning.webp"
 	rows={[
 		['Quand', 'Place absente à la visite ou au repas, ou repas refusé'],
-		['Dégâts', '20 PV par souffle, puis 5 PV par seconde tant qu’on brûle'],
+		['Dégâts', '60 PV par souffle, puis 5 PV par seconde tant qu’on brûle'],
 		['Fin', 'Quand plus aucun habitant n’est en vie'],
 	]}
 />
@@ -125,9 +127,9 @@ Vous avez donc **un an pour convaincre** : placez des [sculptures](/wiki/batimen
 ![Zebor brûle le village](/ui/screens/dragon-attack.webp)
 
 - Zebor vole à **14 m** de haut, à 13 m/s, et crache le feu jusqu'à **26 m**. Il vise les habitants dehors ; quand il n'y en a plus, il brûle **la maison occupée la plus proche** pour les faire sortir.
-- Un habitant touché perd **20 points de vie** et prend feu : il en perd ensuite **5 par seconde**. En pleine santé, il a donc environ **16 secondes** pour atteindre l'eau.
+- Un habitant touché perd **60 points de vie** et prend feu au premier souffle : il en perd ensuite **5 par seconde**. En pleine santé, il a donc environ **8 secondes** pour atteindre l'eau ; avec 60 points de vie ou moins, il meurt sur le coup.
 - En flammes, il court vers **la rivière ou le lac le plus proche** et plonge : le feu s'éteint, il ressort **mouillé**, donc refroidi. Un pont ou une berge dégagée près des maisons sauve des vies.
-- Le souffle enflamme aussi les bâtiments, les arbres et les buissons à **2 cases** du point touché.
+- Le souffle touche aussi les bâtiments, les arbres et les buissons à **2 cases** du point visé. Les plantes s'enflamment tout de suite, les bâtiments après plusieurs coups, selon leur [résistance au feu](#la-résistance-au-feu).
 - Les enfants arrêtent de jouer, une musique de combat démarre, et le [maire sonne l'alarme](#lalarme-du-maire).
 
 :::caution[Il ne s'arrête pas]
@@ -139,6 +141,7 @@ Une attaque du dragon ne finit que faute de survivants. Elle n'est pas enregistr
 	icon="/icons/bubbles/burning.webp"
 	rows={[
 		['Cause', 'Le souffle de Zebor'],
+		['Résistance', 'Un nombre de coups de feu avant de s’enflammer, oubliés après 30 s'],
 		['Bâtiment', 'Détruit en 25 s, sans rien rendre'],
 		['Propagation', '35 % de chance par voisin qui touche le feu, moitié moins en hiver'],
 	]}
@@ -146,6 +149,21 @@ Une attaque du dragon ne finit que faute de survivants. Elle n'est pas enregistr
 
 ![Une maison de pierre en flammes](/ui/screens/fire.webp)
 
+### La résistance au feu
+<NextVersion lang="fr" since="0.1.192" />
+
+Chaque élément encaisse un certain nombre de **coups de feu** avant de s'enflammer. Un souffle de Zebor compte pour **un coup**, et un seul, pour l'habitant visé et pour chaque bâtiment, arbre ou buisson à **2 cases** ou moins. Contre les bandits, il touche tous ceux à moins de 6 m.
+
+- **1** : il s'enflamme au premier coup. **3** : au troisième. **0** : il ne s'enflamme jamais.
+- Si **30 secondes** passent après le dernier coup, le compte **repart de zéro**.
+- Zebor le sait : il s'acharne sur une maison jusqu'à ce qu'elle brûle, puis passe à la suivante.
+- La résistance ne protège que des souffles. Un feu voisin qui se **propage** enflamme d'un coup, quelle que soit la résistance.
+
+<FireTable lang="fr" />
+
+Un **chantier** a la même résistance que son bâtiment fini.
+
+### Une fois en feu
 | Ce qui brûle | Durée | Ce qu'il reste |
 |---|---|---|
 | Bâtiment | 25 s : il noircit, puis s'effondre pièce par pièce à partir de 10 s | Des cendres qui fument 22 s ; **ni matériaux, ni contenu** |
@@ -155,7 +173,6 @@ Une attaque du dragon ne finit que faute de survivants. Elle n'est pas enregistr
 
 - Le feu passe de proche en proche, **trois fois au plus** depuis le point touché par Zebor. Un espace vide entre deux bâtiments suffit à l'arrêter.
 - Les habitants d'une maison en feu **sortent sans brûler**.
-- **Ne brûlent jamais** : le feu de camp, le champ, la fontaine, le parterre de fleurs, la place du sacrifice et les quatre sculptures. Les haies, les barrières et les drapeaux, eux, brûlent.
 
 ## L'attaque des bandits
 <EventFacts
@@ -168,26 +185,58 @@ Une attaque du dragon ne finit que faute de survivants. Elle n'est pas enregistr
 	]}
 />
 
-<Model3D title="Un bandit" src="bandit" caption="Un peu plus grand que vos habitants, avec son gourdin." />
+<Model3D
+	title="Les bandits"
+	variants={[
+		{ src: 'bandit', label: 'Massif', icon: '/icons/events/bandit.webp' },
+		{ src: 'bandit-sword', label: 'Épéiste', icon: '/icons/events/bandit-sword.webp' },
+		{ src: 'bandit-archer', label: 'Archer', icon: '/icons/events/bandit-archer.webp' },
+		{ src: 'bandit-sling', label: 'Lance-Pierre', icon: '/icons/events/bandit-sling.webp' },
+	]}
+	toggles={[
+		{ suffix: '', label: 'Homme', icon: '/icons/sex/male.webp' },
+		{ suffix: '-female', label: 'Femme', icon: '/icons/sex/female.webp' },
+	]}
+	caption="Choisissez l'arme, puis homme ou femme : les huit bandits du jeu."
+/>
 
 ### Quand viennent-ils ?
 La première attaque tombe **un des trois matins du printemps de l'année 1**, tiré au hasard. Ensuite, il y en a **une par an**, n'importe quel matin, jamais à moins de **2 jours du repas de Zebor**. Ils arrivent par un point de la carte : la caméra y va et suit l'un d'eux, et le jeu repasse en ×1.
 
 La bande compte une part des habitants en vie, arrondie **au-dessous** : 20 % en Facile, 50 % en Normal, 100 % en Difficile. À moins de 5 habitants en Facile, personne ne vient.
 
+### Quatre sortes de bandits
+<NextVersion lang="fr" since="0.1.185" />
+
+Chaque bandit a son arme. Hommes et femmes se battent exactement pareil.
+
+| | Bandit | Portée | Dégâts |
+|---|---|---|---|
+| <img class="pv-icon" src="/icons/events/bandit.webp" alt="" /> | **Massif**, au gourdin | contact | **25 PV** toutes les 1,8 s |
+| <img class="pv-icon" src="/icons/events/bandit-sword.webp" alt="" /> | **Épéiste**, à l'épée | contact | **25 PV** toutes les 1,8 s |
+| <img class="pv-icon" src="/icons/events/bandit-archer.webp" alt="" /> | **Archer**, à l'arc | 20 m | **20 PV** toutes les 3 s |
+| <img class="pv-icon" src="/icons/events/bandit-sling.webp" alt="" /> | **Lance-Pierre** | 10 m | **10 PV** toutes les 1,5 s |
+
+- **La bande est mélangée** : chaque groupe de quatre compte les quatre armes et deux femmes. À partir de huit, vous croisez les huit bandits différents.
+- **Les tireurs visent Zebor d'abord**, dès qu'il est à leur portée, et vos habitants sinon.
+- **Rien n'arrête une flèche ni une pierre** : elle suit sa cible, par-dessus les barrières et les rivières. Le tir est perdu si la cible meurt, se met à l'abri ou s'est trop éloignée quand il part (28 m à l'arc, 18 m au lance-pierre).
+- **Les tireurs s'écartent** : ils restent à 8 m de tous les autres, pour que Zebor n'en brûle pas deux d'un seul souffle. Les Massifs et les Épéistes, eux, chargent groupés.
+
 ### Comment ils se battent
 | | Bandit | Habitant |
 |---|---|---|
 | Points de vie | 100 | 100 |
 | Vitesse de course | 5 m/s | 3,5 m/s, et 30 % plus vite en fuyant |
-| Dégâts | **20 PV** par coup, un coup toutes les 1,8 s | aucun : il ne se bat pas |
+| Dégâts | **25 PV** par coup de gourdin ou d'épée, **20 PV** par flèche, **10 PV** par pierre | aucun : il ne se bat pas |
 
-- À moins de **18 m** d'un bandit, un habitant lâche tout et court **se cacher chez lui**, ou à l'opposé s'il n'a pas de maison à portée. Il se calme quand les bandits sont à **28 m**.
-- Un habitant chez lui est à l'abri : les bandits n'attaquent pas les maisons. Ils rôdent autour et repartent après **60 secondes** sans voir personne.
-- Une ligne de [barrières](/wiki/batiments/#décorations) les oblige à faire le tour.
+- À moins de **18 m** d'un bandit, un habitant lâche tout et court **se cacher chez lui**, ou à l'opposé s'il n'a pas de maison à portée. Touché par un tir venu de plus loin, il fuit aussi. Il se calme quand les bandits sont à **28 m**.
+- Un habitant chez lui est à l'abri : les bandits n'attaquent pas les maisons. Ils rôdent autour et repartent après **60 secondes** sans voir personne, sans compter le temps passé à tirer sur Zebor.
+- Une ligne de [barrières](/wiki/batiments/#décorations) les oblige à faire le tour, mais n'arrête pas les tirs.
 
 ### Zebor s'en charge
-Dès leur arrivée, Zebor s'envole et leur crie dessus : « C'est MA vallée ! » Il ne brûle **qu'eux** : 50 PV par souffle, puis le feu, pour tous ceux à moins de **6 m** du point touché. Les bandits en flammes s'enfuient. Seul le dragon peut les blesser : si Zebor meurt, il ne reste que vos maisons pour vous protéger.
+Dès leur arrivée, Zebor s'envole et leur crie dessus : « C'est MA vallée ! » Il ne vise **qu'eux** : 60 PV par souffle, puis le feu dès le premier coup, pour tous ceux à moins de **6 m** du point touché. Les bandits en flammes s'enfuient. Seul le dragon peut les blesser : si Zebor meurt, il ne reste que vos maisons pour vous protéger.
+
+Et il peut mourir : les archers et les lance-pierres **ripostent**, et chaque tir lui enlève des points de vie. Son feu porte à **26 m**, plus loin que leurs armes : il garde l'avantage, mais une grande bande l'abîme (voir [La mort de Zebor](#la-mort-de-zebor)).
 
 Comme celle du dragon, cette attaque n'est pas enregistrée dans les sauvegardes.
 
@@ -208,16 +257,25 @@ Le maire abandonne ce qu'il fait, court à l'[hôtel de ville](/wiki/batiments/#
 Le maire se choisit depuis la fiche de l'hôtel de ville, ou d'un clic droit dessus avec un adulte sélectionné. L'élu marche jusqu'à la porte et devient maire **en y arrivant** ; un message l'annonce. Les drapeaux du village prennent sa couleur, et il se met à faire des **sermons** aux habitants qui ne pensent pas comme lui : tout est sur la page [Courants de pensée](/wiki/factions/#le-maire).
 
 ## La mort de Zebor
+<NextVersion lang="fr" since="0.1.184" />
+
 <EventFacts
 	icon="/icons/buildings/ZeborStatue.webp"
 	rows={[
 		['Points de vie', '1000'],
-		['Aujourd’hui', 'Rien dans une partie normale ne peut le blesser'],
+		['Qui le blesse', 'Les bandits : 20 PV par flèche, 10 PV par pierre'],
+		['Guérison', 'En dormant : 5 PV par seconde de sieste'],
 		['Après', 'Plus de visite, de repas, ni de protection contre les bandits'],
 	]}
 />
 
-Zebor a maintenant **1000 points de vie**, visibles sur sa fiche d'un clic sur lui. Tué en vol, il tombe et s'écrase ; tué au sol, il s'effondre. Son corps reste un quart d'année, puis s'efface. Pour l'instant, seul le **mode développeur** (F12) permet de le blesser : le moyen d'y parvenir dans une vraie partie n'existe pas encore.
+Zebor a **1000 points de vie**, visibles sur sa fiche d'un clic sur lui. Vos habitants ne peuvent rien contre lui : seuls les [bandits armés d'un arc ou d'un lance-pierre](#quatre-sortes-de-bandits) le blessent. S'il dormait, le premier tir le réveille.
+
+- **Il ne guérit qu'en dormant**, de 5 points de vie par seconde : une [sieste](/wiki/dragon/#sa-vie-dans-la-vallée) lui en rend 125 à 250. Éveillé, il n'en regagne aucun.
+- **Ses blessures sont enregistrées** avec la partie : la recharger ne le soigne pas.
+- **Sa mort est définitive.** Tué en vol, il tombe et s'écrase ; tué au sol, il s'effondre. Son corps reste un quart d'année, puis s'efface.
+
+Personne ne réclame plus de sacrifice ensuite, mais personne ne vous défend non plus : les bandits, eux, reviennent **chaque année**, et ne repartent que s'ils ne voient plus personne.
 
 ## Les réserves basses
 Deux messages vous préviennent quand le village manque de tout :
@@ -236,8 +294,8 @@ Chaque moment important a son message, en haut à droite ; un clic dessus montre
 |---|---|---|
 | <img class="pv-icon" src="/icons/bubbles/love.webp" alt="" /> | **Nouveau couple** | Un homme et une femme adultes et libres, à 5 cases l'un de l'autre |
 | <img class="pv-icon" src="/icons/bubbles/pregnant.webp" alt="" /> | **Grossesse** | 30 % de chance par nuit passée dans la même maison ; dure 3 jours |
-| <img class="pv-icon" src="/icons/bubbles/newborn.webp" alt="" /> | **Naissance** | Des jumeaux une fois sur trois |
-| <img class="pv-icon" src="/icons/events/notification-adult.webp" alt="" /> | **Majorité** | À 1 an, l'enfant devient adulte : il peut travailler, se marier… et être sacrifié |
+| <img class="pv-icon" src="/icons/bubbles/newborn.webp" alt="" /> | **Naissance** | Des jumeaux une fois sur trois ; l'enfant [tient de ses parents](/wiki/caracteristiques/#lhéritage--ce-quun-enfant-tient-de-ses-parents) |
+| <img class="pv-icon" src="/icons/events/notification-adult.webp" alt="" /> | **Majorité** | À 8 jours, l'enfant devient adulte : il peut travailler, se marier… et être sacrifié |
 | <img class="pv-icon" src="/icons/bubbles/death.webp" alt="" /> | **Décès** | Faim, froid, feu, bandits ou sacrifice : le message dit pourquoi |
 | <img class="pv-icon" src="/icons/events/building-tree.webp" alt="" /> | **Nouveau bâtiment débloqué** | Au premier bâtiment terminé de chaque sorte (voir l'[arbre](/wiki/arbre-des-batiments/)) |
 

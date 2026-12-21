@@ -6,6 +6,7 @@ sidebar:
 ---
 
 import Model3D from '../../../components/Model3D.astro';
+import NextVersion from '../../../components/NextVersion.astro';
 import ZeborVoices from '../../../components/ZeborVoices.astro';
 
 La vallée de Picness est gardée par le **dragon Zebor**. En échange du droit de s'y installer, il exige d'être nourri de vies humaines. S'il n'est pas repu, il rasera votre village. À vous d'organiser votre société pour que vos habitants consentent au sacrifice ultime : c'est tout l'enjeu des [courants de pensée](/wiki/factions/).
@@ -23,7 +24,7 @@ La vallée de Picness est gardée par le **dragon Zebor**. En échange du droit 
 | Début de l'année 2 | Une [place du sacrifice](/wiki/batiments/#bâtiments-généraux) terminée | Il [attaque](/wiki/evenements/#lattaque-du-dragon) |
 | Un an plus tard, puis chaque année | Un [repas](/wiki/evenements/#le-repas-de-zebor) : 6, 12 ou 20 % de la population selon la difficulté | Il attaque |
 
-En échange, il chasse les [bandits](/wiki/evenements/#lattaque-des-bandits) : il est le seul à pouvoir les blesser. Toutes les règles et les chiffres sont sur la page [Évènements](/wiki/evenements/).
+En échange, il chasse les [bandits](/wiki/evenements/#lattaque-des-bandits) : il est le seul à pouvoir les blesser, même si certains [lui tirent dessus](#sa-fiche-et-sa-santé). Toutes les règles et les chiffres sont sur la page [Évènements](/wiki/evenements/).
 
 ## Il parle !
 Zebor commente la vie du village, avec sa voix et ses bulles. Un extrait, pendant son repas :
@@ -38,15 +39,23 @@ Zebor a sa place sur la carte, parfois au sommet d'un plateau. Il y alterne :
 | Moment | Durée | Ce qu'il fait |
 |---|---|---|
 | **Repos** | 14 à 30 s | Assis, il respire, regarde autour de lui, cligne des yeux, bouge les oreilles ; le bout de sa queue balaie le sol. |
-| **Sieste** | 25 à 50 s (4 fois sur 10) | Roulé en boule, la tête au sol, les yeux fermés. |
+| **Sieste** | 25 à 50 s (4 fois sur 10) | Roulé en boule, la tête au sol, les yeux fermés. S'il est blessé, il [reprend des forces](#sa-fiche-et-sa-santé). |
 | **Vol** | un ou deux tours | Il se ramasse et bondit, puis décrit un **grand huit** à 24 m de haut, à 15 m/s, penché dans les virages, et revient se poser exactement où il était. |
 
 Son vol passe toujours **au-dessus du point de départ de vos habitants**. Il suit la vitesse du jeu : il s'arrête en pause et file en ×20.
 
 ## Sa fiche et sa santé
-Un **clic gauche** sur Zebor ouvre sa fiche, avec son portrait, ce qu'il fait (« Il surveille sa vallée. », « Il fait la sieste. ») et ses **1000 points de vie**, dix fois ceux d'un habitant.
+<NextVersion lang="fr" since="0.1.184" />
 
-Il peut mourir, mais pas encore dans une partie normale : seul le mode développeur (F12) le blesse. Ce qui se passe ensuite est décrit dans [La mort de Zebor](/wiki/evenements/#la-mort-de-zebor).
+Un **clic gauche** sur Zebor ouvre sa fiche, avec son portrait, ce qu'il fait (« Il surveille sa vallée. », « Il fait la sieste et reprend des forces. ») et ses **1000 points de vie**, dix fois ceux d'un habitant.
+
+| Ce qui change sa santé | Effet |
+|---|---|
+| La flèche d'un [bandit archer](/wiki/evenements/#quatre-sortes-de-bandits) | −20 PV |
+| La pierre d'un bandit lance-pierre | −10 PV |
+| Une seconde de sieste | +5 PV |
+
+Vos habitants ne lui font aucun mal, et il ne guérit pas éveillé. À 0, **il meurt pour de bon** : ce qui se passe ensuite est décrit dans [La mort de Zebor](/wiki/evenements/#la-mort-de-zebor).
 
 ## Sa taille
 - Assis, le sommet de sa tête est à **11,7 m**, deux fois et demie la hauteur d'une maison ; 13,1 m avec les cornes et le haut des ailes.

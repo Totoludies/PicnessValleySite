@@ -5,6 +5,8 @@ sidebar:
   order: 0
 ---
 
+import NextVersion from '../../../components/NextVersion.astro';
+
 Cette page réunit les règles qui font vivre (ou mourir) votre village. Les durées sont données à la vitesse ×1 : une **journée dure 5 minutes** et une **année 1 heure** (voir [Saisons](/wiki/saisons/)).
 
 ## Santé et mort
@@ -16,8 +18,8 @@ Chaque habitant a **100 points de vie**. Il meurt quand il tombe à 0, ou quand 
 | Faim **et** chaleur sous 30 % | −1,5 PV par seconde (3 fois plus vite) | mort en un peu plus d'une minute |
 | Faim et chaleur **au moins à 50 %** | +0,25 PV par seconde | santé pleine en moins de 7 min |
 | Entre les deux | rien ne change | |
-| **En feu** | −20 PV, puis −5 PV par seconde | environ 16 s pour atteindre l'eau |
-| **Coup d'un bandit** | −20 PV | mort au cinquième coup |
+| **Souffle de Zebor** | −60 PV, puis −5 PV par seconde tant qu'il brûle | environ 8 s pour atteindre l'eau |
+| **Coup d'un bandit** | −25 PV (gourdin, épée), −20 PV (flèche), −10 PV (pierre) | mort au cinquième coup de gourdin |
 
 À la mort, un message avec un crâne dit pourquoi : « … est mort de faim ! », « … de froid ! », « … a été brûlé par le dragon ! », « … a été tué par un bandit ! » ou « … a été dévoré par Zebor ! », et une bulle crâne reste quelques secondes au-dessus du corps. L'habitant lâche ce qu'il portait, s'effondre et son corps reste au sol un quart d'année avant de s'effacer.
 
@@ -120,7 +122,7 @@ Chaque objet a un poids, et chaque habitant une capacité de port :
 Un tas trop lourd est pris en plusieurs fois. Avant d'aller déposer, un habitant qui a encore de la place ramasse le **tas du même objet le plus proche** (ou cueille un autre buisson s'il est maraîcher), à 12 cases au plus. Le poids s'affiche au survol des objets et des compteurs de ressources.
 
 ## Construire
-Un bâtiment posé devient un chantier : **défrichage** (20 % de l'avancement), **livraison** des matériaux (30 %), **construction** par un bâtisseur (50 %). Le coût et le **temps de construction** de chaque bâtiment sont sur la page [Bâtiments](/wiki/batiments/#tous-les-bâtiments-en-un-coup-dœil), l'ordre pour les débloquer sur l'[Arbre des bâtiments](/wiki/arbre-des-batiments/). Un bâtiment détruit laisse au sol la moitié de ses matériaux ; le champ, les routes et les ponts ne rendent rien. Un bâtiment **brûlé** ne laisse que des cendres.
+Un bâtiment posé devient un chantier : **défrichage** (20 % de l'avancement), **livraison** des matériaux (30 %), **construction** par un bâtisseur (50 %). Le coût et le **temps de construction** de chaque bâtiment sont sur la page [Bâtiments](/wiki/batiments/#tous-les-bâtiments-en-un-coup-dœil), l'ordre pour les débloquer sur l'[Arbre des bâtiments](/wiki/arbre-des-batiments/). Le défrichage va au rythme de la **Discipline** de l'habitant, la construction à celui de son **Habileté** (voir [Caractéristiques](/wiki/caracteristiques/)). Un bâtiment détruit laisse au sol la moitié de ses matériaux ; le champ, les routes et les ponts ne rendent rien. Un bâtiment **brûlé** ne laisse que des cendres ; sa [résistance au feu](/wiki/evenements/#la-résistance-au-feu) dit combien de coups de feu il supporte avant de s'enflammer.
 
 ## Se déplacer
 | Sol | Vitesse de marche |
@@ -129,8 +131,14 @@ Un bâtiment posé devient un chantier : **défrichage** (20 % de l'avancement),
 | Route de terre, pont de bois | +20 % |
 | Route pavée, pont de pierre | +35 % |
 | Logisticien avec sa brouette, en plus | +50 % |
+| Porteur ou logisticien au travail, en plus | de −70 % à +70 % selon son [agilité](/wiki/caracteristiques/) |
 
 Les habitants font un détour par les routes dès que le trajet y gagne un peu de temps, marchent au milieu, contournent les bâtiments et ne traversent pas les champs. Ils entrent dans les bâtiments par la porte.
+
+### Traverser les places et les fontaines
+<NextVersion lang="fr" since="0.1.190" />
+
+Les pavés d'une [place de ville](/wiki/batiments/#la-vie-sur-la-place) ou d'une **fontaine** terminée valent une route pavée : vos habitants y marchent **35 % plus vite** et coupent à travers. Ils contournent seulement le sapin et les bancs de la place, le bassin de la fontaine et ses quatre coins d'herbe.
 
 ## Couples et naissances
 Les habitants se mettent en couple, partagent une maison et ont des enfants : le détail est sur la page [Habitants](/wiki/habitants/#couples-et-familles).
@@ -145,6 +153,11 @@ Chaque habitant a **100 points d'opinion**, partagés entre les quatre [courants
 
 Ces points sont pris à un autre courant, au hasard. Une bulle « +3 % » avec l'emblème du courant les montre pendant 3 secondes. C'est l'opinion qui décide si un adulte [accepte d'être sacrifié](/wiki/evenements/#qui-accepte-).
 
+### Le bonus d'opinions
+<NextVersion lang="fr" since="0.1.175" />
+
+Chaque courant a aussi un **bonus** pour tout le village : **+1** par adulte de ce courant, **+1** si le maire en est, et **+1** si sa sculpture est terminée, une seule fois par village. Il se lit en haut à gauche de l'[Arbre des bâtiments](/wiki/arbre-des-batiments/) et n'a **encore aucun effet**. Le détail est sur la page [Courants de pensée](/wiki/factions/#le-bonus-dopinions).
+
 ## Difficulté
 Choisie à l'écran **Nouvelle partie**, elle règle trois sensibilités et deux menaces. Pour les sensibilités, 100 % correspond à la vitesse d'origine du jeu.
 
@@ -156,6 +169,11 @@ Choisie à l'écran **Nouvelle partie**, elle règle trois sensibilités et deux
 | Paramétrable | à votre goût | à votre goût | à votre goût | à votre goût | à votre goût |
 
 La sensibilité au froid ralentit la perte de chaleur, celle à la faim la perte de nourriture, celle à la fatigue l'énergie dépensée. Le repos, lui, ne change pas. L'**appétit du dragon** est la part de la population que Zebor demande à chaque repas, arrondie au-dessus ; les **bandits**, la taille de leur bande par rapport à votre population, arrondie au-dessous.
+
+### Les villageois de départ
+<NextVersion lang="fr" since="0.1.177" />
+
+La difficulté choisit aussi vos premiers habitants : **5 déistes** en Facile, **3 déistes et 1 au hasard** en Normal, **4 au hasard** en Difficile, et ceux que vous voulez en Paramétrable. Le détail est sur la page [Bien démarrer](/wiki/bien-demarrer/#les-villageois-de-départ).
 
 ## Le prix du sang
 La vallée est gardée par le dragon **[Zebor](/wiki/dragon/)**, et vos habitants appartiennent à quatre **[courants de pensée](/wiki/factions/)**. Il vous protège des bandits, mais demande une place du sacrifice, puis un repas **chaque année** : des adultes volontaires, que vous choisissez. Sans place ou sans repas, il brûle le village. Toutes les règles sont sur la page [Évènements](/wiki/evenements/).

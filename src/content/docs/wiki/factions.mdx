@@ -6,10 +6,11 @@ sidebar:
 ---
 
 import Model3D from '../../../components/Model3D.astro';
+import NextVersion from '../../../components/NextVersion.astro';
 
 Lors de votre développement, vous devez vous assurer qu'un nombre suffisant de vos habitants soient prêts à se sacrifier pour apaiser le dragon [Zebor](/wiki/dragon/). Mais chacun voit le monde à sa façon : vos habitants se rangent en **quatre courants de pensée**.
 
-Chaque courant a sa **couleur**, son **emblème** et sa **tenue**. Un habitant naît dans l'un des quatre, tiré au hasard, puis son opinion **peut changer**. Les capitalistes sont les « libéraux » de la page d’accueil. La page **Statistiques** de la fenêtre de la population (**F4**) montre la part des habitants vivants de chaque courant.
+Chaque courant a sa **couleur**, son **emblème** et sa **tenue**. Un habitant naît dans l'un des quatre, tiré au hasard, avec un peu plus de chances pour [celui de ses parents](/wiki/caracteristiques/#le-courant-de-pensée), puis son opinion **peut changer**. Les capitalistes sont les « libéraux » de la page d’accueil. La page **Statistiques** de la fenêtre de la population (**F4**) montre la part des habitants vivants de chaque courant.
 
 <div class="pv-factions">
 	<div class="pv-faction pv-faction--deists">
@@ -102,7 +103,7 @@ Le village peut avoir **un maire**, choisi parmi les adultes. Il faut un [hôtel
 L'élu marche jusqu'à la porte, et devient maire en y arrivant. Il garde son métier et porte une écharpe violette. En choisir un autre le remplace.
 
 ### Ses sermons
-Quand le maire passe à moins de **2,5 m** d'un habitant **d'un autre courant**, il s'arrête et lui fait un sermon de 3 secondes : l'habitant gagne **3 points** du courant du maire. Le maire se repose ensuite 10 secondes, et ne reprend pas le même habitant avant 60 secondes.
+Quand le maire passe à moins de **2,5 m** d'un habitant **d'un autre courant**, il s'arrête et lui fait un sermon : l'habitant gagne **3 points** du courant du maire. Le sermon dure 3 secondes pour un maire qui a 10 en [Intelligence](/wiki/caracteristiques/), 1,8 seconde s'il a 20, 10 secondes s'il a 1. Le maire se repose ensuite 10 secondes, et ne reprend pas le même habitant avant 60 secondes.
 
 :::tip[Bien choisir]
 Un maire déiste prépare le prochain repas de Zebor. Un maire révolté vous en éloigne… jusqu'à ce que le dragon ait faim.
@@ -111,6 +112,23 @@ Un maire déiste prépare le prochain repas de Zebor. Un maire révolté vous en
 ### Ses autres rôles
 - **L'alarme** : quand le dragon ou des bandits attaquent, il court sonner la cloche de l'hôtel de ville (voir [Évènements](/wiki/evenements/#lalarme-du-maire)).
 - **Les drapeaux** du village prennent la couleur de son courant ; ils sont blancs sans maire.
+
+## Le bonus d'opinions
+<NextVersion lang="fr" since="0.1.175" />
+
+Chaque courant a aussi un **bonus d'opinions**, qui mesure son poids dans tout le village. Les quatre se lisent en haut à gauche de la fenêtre de l'[Arbre des bâtiments](/wiki/arbre-des-batiments/) ; passez la souris sur l'un d'eux pour voir d'où viennent ses points.
+
+| Ce qui compte | Bonus |
+|---|---|
+| Chaque **adulte** de ce courant | +1 |
+| Le **maire**, s'il est de ce courant | +1, en plus de son point d'adulte |
+| La **[sculpture](/wiki/batiments/#sculptures)** de ce courant, une fois terminée | +1, une seule fois par village |
+
+Les enfants et les chantiers ne comptent pas. Par exemple, six adultes déistes dont le maire, et deux statues de Zebor, donnent un bonus de **+8** : 6 adultes, 1 maire et 1 sculpture.
+
+:::note
+Ce bonus **n'a encore aucun effet** dans le jeu : pour l'instant, il se regarde.
+:::
 
 ## Stratégies
 Chaque communauté a ses avantages et ses inconvénients. Plusieurs stratégies sont possibles : se spécialiser dans une faction ou favoriser des associations de communautés. En dehors du sacrifice, le courant d'un habitant ne change pas encore sa façon de travailler.

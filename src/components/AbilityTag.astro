@@ -1,0 +1,30 @@
+---
+// Médaillon et nom d'une caractéristique, dans une phrase ou un tableau (src/data/abilities.ts). Usage : <AbilityTag lang="fr" id="strength" />
+import type { Lang } from '../i18n';
+import { ABILITIES, type AbilityId } from '../data/abilities';
+
+interface Props {
+	lang: Lang;
+	id: AbilityId;
+}
+
+const { lang, id } = Astro.props;
+---
+
+<span class="ability"><img src={`/icons/abilities/${id}.webp`} alt="" width="28" height="28" loading="lazy" /><strong>{ABILITIES[id][lang]}</strong></span>
+
+<style>
+	.ability {
+		display: inline-flex;
+		align-items: center;
+		gap: 5px;
+		white-space: nowrap;
+	}
+
+	.ability img {
+		width: 28px;
+		height: 28px;
+		margin: 0;
+		object-fit: contain;
+	}
+</style>

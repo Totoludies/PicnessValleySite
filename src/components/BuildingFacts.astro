@@ -1,9 +1,11 @@
 ---
-// Carte d'identité d'un bâtiment, au-dessus de sa description : nom, coût, taille, temps de construction, touche,
+// Carte d'identité d'un bâtiment, au-dessus de sa description : nom, coût, taille, temps de construction, résistance au feu, touche,
 // ce qui le débloque et ce qu'il débloque (src/data/buildings.ts). Usage : <BuildingFacts lang="fr" id="simple-house" />
 import type { Lang } from '../i18n';
 import { building, buildingLink, unlockedBy, workText } from '../data/buildings';
+import { catchText } from '../data/fire';
 import BuildingCost from './BuildingCost.astro';
+import FireResistance from './FireResistance.astro';
 
 interface Props {
 	lang: Lang;
@@ -14,8 +16,8 @@ const { lang, id } = Astro.props;
 const b = building(id);
 const opens = unlockedBy(id);
 const text = {
-	fr: { cost: 'Coût', size: 'Taille', cells: 'cases', time: 'Construction', key: 'Touche', needs: 'Débloqué par', start: 'disponible dès le départ', opens: 'Débloque', unique: 'un seul par village' },
-	en: { cost: 'Cost', size: 'Size', cells: 'tiles', time: 'Building time', key: 'Key', needs: 'Unlocked by', start: 'available from the start', opens: 'Unlocks', unique: 'one per village' },
+	fr: { cost: 'Coût', size: 'Taille', cells: 'cases', time: 'Construction', fire: 'Résistance au feu', key: 'Touche', needs: 'Débloqué par', start: 'disponible dès le départ', opens: 'Débloque', unique: 'un seul par village' },
+	en: { cost: 'Cost', size: 'Size', cells: 'tiles', time: 'Building time', fire: 'Fire resistance', key: 'Key', needs: 'Unlocked by', start: 'available from the start', opens: 'Unlocks', unique: 'one per village' },
 }[lang];
 const size = /\d$/.test(b.size[lang]) ? `${b.size[lang]} ${text.cells}` : b.size[lang];
 ---
@@ -28,6 +30,7 @@ const size = /\d$/.test(b.size[lang]) ? `${b.size[lang]} ${text.cells}` : b.size
 			<div><dt>{text.cost}</dt><dd><BuildingCost lang={lang} id={id} /></dd></div>
 			<div><dt>{text.size}</dt><dd>{size}</dd></div>
 			<div><dt>{text.time}</dt><dd>{workText(b, lang)}</dd></div>
+			<div><dt>{text.fire}</dt><dd class="fire"><FireResistance lang={lang} id={id} compact /> <span>{catchText(b.fire, lang)}</span></dd></div>
 			{b.hotkey && <div><dt>{text.key}</dt><dd><kbd>{b.hotkey}</kbd></dd></div>}
 			<div><dt>{text.needs}</dt><dd>{b.needs ? <a href={buildingLink(building(b.needs), lang)}>{building(b.needs).name[lang]}</a> : text.start}</dd></div>
 			{opens.length > 0 && <div class="wide"><dt>{text.opens}</dt><dd>{opens.map((o) => o.name[lang]).join(', ')}</dd></div>}
@@ -101,6 +104,12 @@ const size = /\d$/.test(b.size[lang]) ? `${b.size[lang]} ${text.cells}` : b.size
 		margin: 0;
 		font-weight: 700;
 		line-height: 1.35;
+	}
+
+	.fire {
+		display: flex;
+		align-items: center;
+		gap: 7px;
 	}
 
 	dd a {

@@ -6,7 +6,9 @@ sidebar:
 ---
 
 import EventFacts from '../../../../components/EventFacts.astro';
+import FireTable from '../../../../components/FireTable.astro';
 import Model3D from '../../../../components/Model3D.astro';
+import NextVersion from '../../../../components/NextVersion.astro';
 
 This page describes every event of the game: what triggers it, how it unfolds and what you can do about it. Unless stated otherwise, durations are in **game time at speed ×1**: a day lasts 5 minutes, a year 12 days, that is 1 hour. The game starts on **year 0, day 0**.
 
@@ -116,7 +118,7 @@ So you have **a year to convince them**: place [sculptures](/en/wiki/batiments/#
 	icon="/icons/bubbles/burning.webp"
 	rows={[
 		['When', 'Square missing at the visit or the meal, or meal refused'],
-		['Damage', '20 HP per breath, then 5 HP per second while burning'],
+		['Damage', '60 HP per breath, then 5 HP per second while burning'],
 		['End', 'When no villager is left alive'],
 	]}
 />
@@ -124,9 +126,9 @@ So you have **a year to convince them**: place [sculptures](/en/wiki/batiments/#
 ![Zebor burns the village](/ui/screens/dragon-attack.webp)
 
 - Zebor flies **14 m** up, at 13 m/s, and breathes fire up to **26 m** away. He aims at villagers outside; when there are none left, he burns **the nearest occupied house** to drive them out.
-- A villager who is hit loses **20 health points** and catches fire, then loses **5 per second**. In full health, they have about **16 seconds** to reach water.
+- A villager who is hit loses **60 health points** and catches fire on the first breath, then loses **5 per second**. In full health, they have about **8 seconds** to reach water; with 60 health points or less, they die at once.
 - On fire, they run to **the nearest river or lake** and dive in: the fire goes out, and they come out **wet**, hence colder. A bridge or a clear bank near the houses saves lives.
-- The breath also sets fire to buildings, trees and bushes within **2 tiles** of the point it hits.
+- The breath also hits buildings, trees and bushes within **2 tiles** of its target. Plants catch fire at once, buildings after several hits, depending on their [fire resistance](#fire-resistance).
 - Children stop playing, battle music starts, and the [mayor rings the alarm](#the-mayors-alarm).
 
 :::caution[He does not stop]
@@ -138,6 +140,7 @@ A dragon attack only ends for want of survivors. It is not stored in saves: load
 	icon="/icons/bubbles/burning.webp"
 	rows={[
 		['Cause', 'Zebor’s breath'],
+		['Resistance', 'A number of hits before catching fire, forgotten after 30 s'],
 		['Building', 'Destroyed in 25 s, gives nothing back'],
 		['Spread', '35 % chance per neighbour touching the fire, half of that in winter'],
 	]}
@@ -145,6 +148,21 @@ A dragon attack only ends for want of survivors. It is not stored in saves: load
 
 ![A stone house in flames](/ui/screens/fire.webp)
 
+### Fire resistance
+<NextVersion lang="en" since="0.1.192" />
+
+Each element takes a number of **hits of fire** before it catches fire. One breath from Zebor counts as **one hit**, and only one, for the villager he aims at and for each building, tree or bush within **2 tiles**. Against bandits, it hits all those within 6 m.
+
+- **1**: it catches fire on the first hit. **3**: on the third. **0**: it never catches fire.
+- If **30 seconds** go by after the last hit, the count **starts again from zero**.
+- Zebor knows it: he keeps at a house until it burns, then moves on to the next one.
+- Resistance only protects from his breath. A neighbouring fire that **spreads** sets things ablaze at once, whatever their resistance.
+
+<FireTable lang="en" />
+
+A **building site** has the same resistance as the finished building.
+
+### Once it burns
 | What burns | Duration | What is left |
 |---|---|---|
 | Building | 25 s: it turns black, then collapses piece by piece from 10 s on | Ashes smoking for 22 s; **no materials, no contents** |
@@ -154,7 +172,6 @@ A dragon attack only ends for want of survivors. It is not stored in saves: load
 
 - Fire moves from neighbour to neighbour, **three times at most** from the point Zebor hit. An empty gap between two buildings is enough to stop it.
 - The residents of a burning house **come out unburnt**.
-- These **never burn**: the campfire, the field, the fountain, the flower bed, the sacrifice square and the four sculptures. Hedges, fences and flags do burn.
 
 ## The bandit raid
 <EventFacts
@@ -166,26 +183,58 @@ A dragon attack only ends for want of survivors. It is not stored in saves: load
 	]}
 />
 
-<Model3D title="A bandit" src="bandit" caption="A little taller than your villagers, with a club." />
+<Model3D
+	title="The bandits"
+	variants={[
+		{ src: 'bandit', label: 'Burly', icon: '/icons/events/bandit.webp' },
+		{ src: 'bandit-sword', label: 'Sword', icon: '/icons/events/bandit-sword.webp' },
+		{ src: 'bandit-archer', label: 'Archer', icon: '/icons/events/bandit-archer.webp' },
+		{ src: 'bandit-sling', label: 'Slingshot', icon: '/icons/events/bandit-sling.webp' },
+	]}
+	toggles={[
+		{ suffix: '', label: 'Man', icon: '/icons/sex/male.webp' },
+		{ suffix: '-female', label: 'Woman', icon: '/icons/sex/female.webp' },
+	]}
+	caption="Pick the weapon, then man or woman: the game's eight bandits."
+/>
 
 ### When do they come?
 The first raid falls on **one of the three spring mornings of year 1**, at random. After that there is **one a year**, on any morning, never within **2 days of Zebor's meal**. They arrive from a point on the map: the camera goes there and follows one of them, and the game goes back to ×1.
 
 The band is a share of the living villagers, rounded **down**: 20 % on Easy, 50 % on Normal, 100 % on Hard. With fewer than 5 villagers on Easy, nobody comes.
 
+### Four kinds of bandits
+<NextVersion lang="en" since="0.1.185" />
+
+Each bandit has their own weapon. Men and women fight in exactly the same way.
+
+| | Bandit | Range | Damage |
+|---|---|---|---|
+| <img class="pv-icon" src="/icons/events/bandit.webp" alt="" /> | **Burly**, with a club | contact | **25 HP** every 1.8 s |
+| <img class="pv-icon" src="/icons/events/bandit-sword.webp" alt="" /> | **Sword** | contact | **25 HP** every 1.8 s |
+| <img class="pv-icon" src="/icons/events/bandit-archer.webp" alt="" /> | **Archer**, with a bow | 20 m | **20 HP** every 3 s |
+| <img class="pv-icon" src="/icons/events/bandit-sling.webp" alt="" /> | **Slingshot** | 10 m | **10 HP** every 1.5 s |
+
+- **The band is mixed**: each group of four has the four weapons and two women. From eight up, you meet the eight different bandits.
+- **Shooters aim at Zebor first**, as soon as he is within range, and at your villagers otherwise.
+- **Nothing stops an arrow or a stone**: it follows its target, over fences and rivers. The shot is lost if the target dies, takes shelter or is too far away when it leaves (28 m for the bow, 18 m for the slingshot).
+- **Shooters spread out**: they stay 8 m from all the others, so that Zebor does not burn two of them with one breath. Burly and Sword bandits charge in a group.
+
 ### How they fight
 | | Bandit | Villager |
 |---|---|---|
 | Health points | 100 | 100 |
 | Running speed | 5 m/s | 3.5 m/s, and 30 % faster when fleeing |
-| Damage | **20 HP** per hit, one hit every 1.8 s | none: they do not fight |
+| Damage | **25 HP** per blow of a club or sword, **20 HP** per arrow, **10 HP** per stone | none: they do not fight |
 
-- Within **18 m** of a bandit, a villager drops everything and runs to **hide at home**, or the other way if no house is within reach. They calm down once the bandits are **28 m** away.
-- A villager at home is safe: bandits do not attack houses. They prowl around and leave after **60 seconds** without seeing anyone.
-- A line of [fences](/en/wiki/batiments/#decorations) forces them to go around.
+- Within **18 m** of a bandit, a villager drops everything and runs to **hide at home**, or the other way if no house is within reach. Hit by a shot from further away, they flee too. They calm down once the bandits are **28 m** away.
+- A villager at home is safe: bandits do not attack houses. They prowl around and leave after **60 seconds** without seeing anyone, not counting the time spent shooting at Zebor.
+- A line of [fences](/en/wiki/batiments/#decorations) forces them to go around, but does not stop their shots.
 
 ### Zebor deals with it
-As soon as they arrive, Zebor takes off and shouts at them: "This is MY valley!" He burns **only them**: 50 HP per breath, then the fire, for all those within **6 m** of the point hit. Bandits on fire run away. Only the dragon can hurt them: if Zebor dies, your houses are all that is left to protect you.
+As soon as they arrive, Zebor takes off and shouts at them: "This is MY valley!" He aims at **only them**: 60 HP per breath, then the fire from the first hit, for all those within **6 m** of the point hit. Bandits on fire run away. Only the dragon can hurt them: if Zebor dies, your houses are all that is left to protect you.
+
+And he can die: Archers and Slingshot bandits **shoot back**, and each shot costs him health points. His fire reaches **26 m**, further than their weapons: he keeps the upper hand, but a large band wears him down (see [Zebor's death](#zebors-death)).
 
 Like the dragon attack, a raid is not stored in saves.
 
@@ -206,16 +255,25 @@ The mayor drops what they are doing, runs to the [town hall](/en/wiki/batiments/
 The mayor is chosen from the town hall's card, or with a right-click on it with an adult selected. The chosen villager walks to the door and becomes mayor **on arrival**; a message announces it. The village flags take their colour, and they start giving **sermons** to villagers who think differently: it is all on the [Schools of thought](/en/wiki/factions/#the-mayor) page.
 
 ## Zebor's death
+<NextVersion lang="en" since="0.1.184" />
+
 <EventFacts
 	icon="/icons/buildings/ZeborStatue.webp"
 	rows={[
 		['Health points', '1000'],
-		['Today', 'Nothing in a normal game can hurt him'],
+		['Who hurts him', 'Bandits: 20 HP per arrow, 10 HP per stone'],
+		['Healing', 'By sleeping: 5 HP per second of nap'],
 		['Afterwards', 'No more visits, meals, or protection against bandits'],
 	]}
 />
 
-Zebor now has **1000 health points**, shown on his card when you click him. Killed in flight, he falls and crashes; killed on the ground, he collapses. His body stays for a quarter of a year, then fades. For now, only the **developer mode** (F12) can hurt him: a way to do it in a real game does not exist yet.
+Zebor has **1000 health points**, shown on his card when you click him. Your villagers can do nothing against him: only [bandits with a bow or a slingshot](#four-kinds-of-bandits) hurt him. If he was asleep, the first shot wakes him up.
+
+- **He only heals while asleep**, at 5 health points per second: one [nap](/en/wiki/dragon/#his-life-in-the-valley) gives him back 125 to 250. Awake, he regains nothing.
+- **His wounds are stored** in the save: loading the game does not heal him.
+- **His death is final.** Killed in flight, he falls and crashes; killed on the ground, he collapses. His body stays for a quarter of a year, then fades.
+
+After that nobody asks for sacrifices any more, but nobody defends you either: the bandits still come back **every year**, and only leave once they cannot see anyone.
 
 ## Low reserves
 Two messages warn you when the village is running out:
@@ -234,8 +292,8 @@ Every important moment has its message, at the top right; clicking it shows the 
 |---|---|---|
 | <img class="pv-icon" src="/icons/bubbles/love.webp" alt="" /> | **New couple** | A free adult man and woman, within 5 tiles of each other |
 | <img class="pv-icon" src="/icons/bubbles/pregnant.webp" alt="" /> | **Pregnancy** | 30 % chance per night spent in the same house; lasts 3 days |
-| <img class="pv-icon" src="/icons/bubbles/newborn.webp" alt="" /> | **Birth** | Twins one time out of three |
-| <img class="pv-icon" src="/icons/events/notification-adult.webp" alt="" /> | **Coming of age** | At 1 year old, a child becomes an adult: they can work, marry… and be sacrificed |
+| <img class="pv-icon" src="/icons/bubbles/newborn.webp" alt="" /> | **Birth** | Twins one time out of three; the child [takes after their parents](/en/wiki/caracteristiques/#heredity-what-a-child-gets-from-their-parents) |
+| <img class="pv-icon" src="/icons/events/notification-adult.webp" alt="" /> | **Coming of age** | At 8 days old, a child becomes an adult: they can work, marry… and be sacrificed |
 | <img class="pv-icon" src="/icons/bubbles/death.webp" alt="" /> | **Death** | Hunger, cold, fire, bandits or sacrifice: the message says why |
 | <img class="pv-icon" src="/icons/events/building-tree.webp" alt="" /> | **New building unlocked** | With the first finished building of each kind (see the [tree](/en/wiki/arbre-des-batiments/)) |
 

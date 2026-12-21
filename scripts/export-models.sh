@@ -29,7 +29,13 @@ run TownToonWalker "${villagers[@]}"
 run TownToonWalker \
 	mayor=Armature,WalkerYellow,WalkerYellowBag,WalkerYellowHair1,TownToonMayorSash/MayorSashYellow \
 	mayor-female=Armature,WalkerYellowFemale,WalkerYellowFemaleBag,WalkerYellowFemaleHair1,TownToonMayorSash/MayorSashYellowFemale
+# Bandits: a man and a woman for each weapon (ADR 0489 and 0494 of the game).
 run TownToonBandit bandit=Armature,Bandit
+run TownToonBanditWoman bandit-female=Armature,Bandit
+for weapon in Sword Archer Sling; do
+	run "TownToonBandit$weapon" "bandit-${weapon,,}=Armature,Bandit"
+	run "TownToonBandit${weapon}Woman" "bandit-${weapon,,}-female=Armature,Bandit"
+done
 run TownToonDragon dragon=Armature,Dragon
 run TownToonHouse house-a=TownToonHouse house-b=TownToonHouseB house-c=TownToonHouseC
 run TownToonForester ranger-cabin=TownToonForester

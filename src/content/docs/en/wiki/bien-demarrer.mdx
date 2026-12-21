@@ -5,8 +5,10 @@ sidebar:
   order: 1
 ---
 
+import NextVersion from '../../../../components/NextVersion.astro';
+
 ## The start
-A new game starts at 6 am, on the first day of spring, with **4 villagers** (two women and two men), placed near the map's starting flag. **No buildings, no resources.** At first, the building bar, on the left of the screen, only offers **three buildings**: the dirt road, the simple house and the small storage area. The others are unlocked by building, as shown in the [Building tree](/en/wiki/arbre-des-batiments/).
+A new game starts at 6 am, on the first day of spring, with **a few villagers** (see [Starting villagers](#starting-villagers)), placed near the map's starting flag. **No buildings, no resources.** At first, the building bar, on the left of the screen, only offers **three buildings**: the dirt road, the simple house and the small storage area. The others are unlocked by building, as shown in the [Building tree](/en/wiki/arbre-des-batiments/).
 
 On the **New game** screen, pick the map (**Classic**) then the difficulty:
 
@@ -18,6 +20,23 @@ On the **New game** screen, pick the map (**Classic**) then the difficulty:
 | Custom | your choice | your choice | your choice |
 
 The **dragon's appetite** is the share of villagers Zebor demands at each [meal](/en/wiki/evenements/#zebors-meal); the **bandits** attack with a band equal to that share of your population. Details are on the [Game mechanics](/en/wiki/mecaniques/#difficulty) page.
+
+### Starting villagers
+<NextVersion lang="en" since="0.1.177" />
+
+Difficulty also decides your first villagers and their [school of thought](/en/wiki/factions/). The **New game** screen shows them:
+
+| Difficulty | Starting villagers |
+|---|---|
+| Easy | <img class="pv-icon" src="/icons/factions/deists.webp" alt="" /> **5 Deists** |
+| Normal | <img class="pv-icon" src="/icons/factions/deists.webp" alt="" /> **3 Deists** and <img class="pv-icon" src="/icons/events/random-dice.webp" alt="" /> **1 at random** |
+| Hard | <img class="pv-icon" src="/icons/events/random-dice.webp" alt="" /> **4 at random** |
+| Custom | From 0 to 10 per school, and from 0 to 10 "Random"; at least 1 in all |
+
+- **At random**: one of the four schools, with equal odds.
+- They are 18 to 30 years old, with **as many women as men**; if the number is odd, the last one is drawn at random.
+- A Deist [always accepts](/en/wiki/evenements/#who-accepts) to be eaten by Zebor: the more you start with, the easier his first meal is to prepare.
+- On **Custom**, the **−** and **+** buttons set each number, and the game remembers your choice. With a single villager, no couple can form: the village will not grow.
 
 ## The tutorial
 The game opens paused: [Zebor](/en/wiki/dragon/) the dragon welcomes you to his valley and sets his condition, **a sacrifice square within two years**. You can skip his [speech](/en/wiki/bulles-de-zebor/). The tutorial window comes next: **"OK"** starts it, **"No need"** resumes the game.

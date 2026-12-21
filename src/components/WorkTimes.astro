@@ -1,0 +1,28 @@
+---
+// Durée de chaque travail pour un habitant qui a 1, 10 ou 20 dans la caractéristique qui compte (src/data/abilities.ts).
+// Usage : <WorkTimes lang="fr" />
+import type { Lang } from '../i18n';
+import { duration, WORKS, workSeconds } from '../data/abilities';
+import AbilityTag from './AbilityTag.astro';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const text = { fr: { work: 'Travail', ability: 'Caractéristique', at: 'À' }, en: { work: 'Work', ability: 'Ability', at: 'At' } }[lang];
+const VALUES = [1, 10, 20];
+---
+
+<table>
+	<thead><tr><th>{text.work}</th><th>{text.ability}</th>{VALUES.map((v) => <th>{text.at} {v}</th>)}</tr></thead>
+	<tbody>
+		{WORKS.map((w) => (
+			<tr>
+				<td>{w.name[lang]}</td>
+				<td><AbilityTag lang={lang} id={w.ability} /></td>
+				{VALUES.map((v) => <td>{duration(workSeconds(w, v), lang)}</td>)}
+			</tr>
+		))}
+	</tbody>
+</table>

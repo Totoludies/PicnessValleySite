@@ -1,0 +1,51 @@
+---
+// Résistance au feu de tout ce qui se trouve dans la vallée : habitants, plantes et décor (src/data/fire.ts), puis les
+// bâtiments regroupés par résistance (src/data/buildings.ts). Usage : <FireTable lang="fr" />
+import type { Lang } from '../i18n';
+import { BUILDINGS, buildingLink } from '../data/buildings';
+import { catchText, FIRE_ELEMENTS, type FireElement } from '../data/fire';
+import FireResistance from './FireResistance.astro';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const text = {
+	fr: { what: 'Élément', fire: 'Résistance', effect: 'Ce qui se passe', buildings: 'Bâtiments' },
+	en: { what: 'Element', fire: 'Resistance', effect: 'What happens', buildings: 'Buildings' },
+}[lang];
+const elements = Object.entries(FIRE_ELEMENTS) as [keyof typeof FIRE_ELEMENTS, FireElement][];
+const sentence = (t: string) => t[0].toUpperCase() + t.slice(1);
+// Most fragile first, the fireproof ones last.
+const levels = [...new Set(BUILDINGS.map((b) => b.fire))].sort((a, b) => (a || Infinity) - (b || Infinity));
+const groups = levels.map((fire) => BUILDINGS.filter((b) => b.fire === fire));
+---
+
+<table>
+	<thead><tr><th>{text.what}</th><th>{text.fire}</th><th>{text.effect}</th></tr></thead>
+	<tbody>
+		{elements.map(([id, e]) => (
+			<tr>
+				<td><strong>{e.name[lang]}</strong></td>
+				<td><FireResistance lang={lang} element={id} compact /></td>
+				<td>{sentence(catchText(e.fire, lang))}{e.burn && `, ${e.burn[lang]}`}</td>
+			</tr>
+		))}
+	</tbody>
+</table>
+
+<table>
+	<thead><tr><th>{text.fire}</th><th>{text.buildings}</th></tr></thead>
+	<tbody>
+		{groups.map((group) => (
+			<tr>
+				<td><FireResistance lang={lang} id={group[0].id} compact /></td>
+				<td>
+					<strong>{sentence(catchText(group[0].fire, lang))}{lang === 'fr' ? ' :' : ':'}</strong>{' '}
+					{group.map((b, i) => <>{i > 0 && ', '}<a href={buildingLink(b, lang)}>{b.name[lang]}</a></>)}
+				</td>
+			</tr>
+		))}
+	</tbody>
+</table>

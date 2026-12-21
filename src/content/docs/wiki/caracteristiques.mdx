@@ -1,0 +1,95 @@
+---
+title: Caractéristiques et héritage
+description: Discipline, intelligence, agilité, force et habileté des habitants de Picness Valley, leur effet sur le travail, comment elles montent et ce qu'un enfant hérite de ses parents.
+sidebar:
+  order: 3
+---
+
+import AbilityTag from '../../../components/AbilityTag.astro';
+import AbilityLevels from '../../../components/AbilityLevels.astro';
+import NextVersion from '../../../components/NextVersion.astro';
+import WorkTimes from '../../../components/WorkTimes.astro';
+
+Tous les habitants ont les mêmes besoins, mais ils ne travaillent pas tous aussi vite. Chacun a **cinq caractéristiques**, notées de **1 à 20**. Elles montent quand il s'en sert, baissent quand il les oublie, et passent à ses enfants.
+
+<NextVersion lang="fr" since="0.1.189" />
+
+## Les cinq caractéristiques
+
+| Caractéristique | Ce qu'elle accélère | Métiers qui en vivent |
+|---|---|---|
+| <AbilityTag lang="fr" id="strength" /> | Abattre un arbre, casser un rocher, creuser à la mine, fendre le bois | Bûcheron, garde forestier, ramasseur de pierre, mineur, fendeur |
+| <AbilityTag lang="fr" id="dexterity" /> | Construire, démolir, tracer une route ou un pont, planter, extraire une souche | Bâtisseur, garde forestier, maraîcher |
+| <AbilityTag lang="fr" id="agility" /> | Cueillir les baies, ramasser les objets, et la **marche** des porteurs et des logisticiens au travail | Porteur, logisticien, cueilleur, maraîcher |
+| <AbilityTag lang="fr" id="discipline" /> | Labourer, récolter les pommes de terre, préparer le terrain d'un chantier | Cultivateur, et ceux qui préparent les chantiers |
+| <AbilityTag lang="fr" id="intelligence" /> | Cueillir les champignons, et les **sermons** du maire | Cueilleur, maraîcher, maire |
+
+La liste métier par métier est sur la page [Métiers](/wiki/metiers/).
+
+## Leur effet
+**10** est la vitesse normale. À **20**, un habitant travaille **70 % plus vite** ; à **1**, **70 % moins vite**. L'écart se voit surtout vers le bas : à 1, un travail prend plus de trois fois son temps normal.
+
+<AbilityLevels lang="fr" />
+
+- La pratique se compte en temps de jeu à la vitesse ×1, une fois sur place : le trajet ne compte pas.
+- L'habitant se fatigue selon le temps passé à travailler : un habitant lent se fatigue plus pour le même résultat.
+- Pour manger, rentrer ou dormir, tout le monde marche à la même vitesse, porteurs compris.
+
+### Combien de temps prend chaque travail
+
+<WorkTimes lang="fr" />
+
+Le trajet et le transport s'ajoutent. À la mine, la durée varie de 15 % d'un trajet à l'autre.
+
+## Progresser et oublier
+- **La pratique fait monter** la caractéristique dont le travail a besoin, de plus en plus lentement : une minute de pratique de 10 à 11, dix minutes de 19 à 20. De 10 à 20, il faut environ **29 minutes** de pratique en tout.
+- **Pour un porteur ou un logisticien**, marcher pendant son travail compte comme pratique. Pour le maire, ce sont ses sermons.
+- **Sans pratique pendant un jour**, elle commence à baisser, vite près de 20, lentement près de 10 : trois jours pour passer de 20 à 19, trente de 11 à 10.
+- Elle ne descend **jamais sous 10** faute de pratique, et une caractéristique plus basse reste où elle est.
+- Un peu de pratique chaque jour suffit donc à garder son niveau. Changer sans cesse le métier d'un habitant le fait oublier.
+
+:::tip[Bien choisir un métier]
+Triez la liste des villageois (**F2**) par caractéristique : un clic sur un médaillon met les meilleurs en haut. Donnez la hache aux plus forts, le marteau aux plus habiles et les livraisons aux plus agiles.
+:::
+
+## Au départ
+Les habitants sans parents, comme ceux du début de la partie, tirent chaque caractéristique au hasard, chacune à part. Les valeurs moyennes sont les plus fréquentes : **six tirages sur dix tombent entre 8 et 13**, et un sur cent seulement donne 1 ou 20.
+
+## L'héritage : ce qu'un enfant tient de ses parents
+Un enfant né au village ressemble à son père et à sa mère, **tels qu'ils sont le jour de sa naissance** : ce qu'ils ont gagné en travaillant lui profite.
+
+| | Ce que reçoit l'enfant |
+|---|---|
+| **Caractéristiques** | La **moyenne** de celles de ses parents, puis **−1, 0 ou +1** au hasard sur chacune |
+| **Nom de famille** | Celui de son père ou celui de sa mère, **une chance sur deux** |
+| **[Courant de pensée](/wiki/factions/)** | Une fois sur cinq, celui d'un de ses parents ; sinon, l'un des quatre au hasard |
+| **Sexe** | Tiré au hasard, pour équilibrer filles et garçons du village |
+| **Prénom, taille, poids, coiffure, cheveux, yeux** | Tirés au hasard, rien ne vient des parents |
+
+Chaque enfant a son propre tirage : des frères et sœurs, **jumeaux compris**, peuvent avoir des noms, des couleurs et des caractéristiques différents.
+
+### Les caractéristiques
+Les cinq se calculent à part. Une moyenne qui tombe sur un demi est arrondie au hasard, vers le haut ou vers le bas.
+
+| Père | Mère | Moyenne | Valeur de l'enfant |
+|---|---|---|---|
+| 14 | 12 | 13 | 12, 13 ou 14, une chance sur trois chacune |
+| 14 | 9 | 11,5 | 11 ou 12 le plus souvent (33 % chacune), 10 ou 13 parfois (17 % chacune) |
+| 20 | 20 | 20 | 20 deux fois sur trois, sinon 19 |
+
+- Un enfant **garde ses valeurs de naissance** jusqu'à ses 8 jours, l'âge où il devient adulte et se met à travailler.
+- Si la mère n'a plus de conjoint à la naissance, l'enfant prend les valeurs, le nom et parfois la couleur de sa mère seule.
+- De génération en génération, les enfants se rapprochent de la moyenne du village : les 1 et les 20 deviennent rares. Pour garder une lignée de bons bûcherons, faites travailler les parents **avant** la naissance.
+
+### Le courant de pensée
+| Parents | Leur courant | Chacun des autres |
+|---|---|---|
+| Du même courant | 40 % | 20 % |
+| De deux courants différents | 30 % pour chacun des deux | 20 % |
+
+Un village déiste aura donc un peu plus d'enfants déistes, sans jamais empêcher les révoltés de naître.
+
+## Où les voir
+- **La fiche d'un habitant**, onglet **Statistiques** : sa taille, son poids et un diagramme en étoile à cinq branches. Au survol d'un médaillon, l'infobulle dit à quoi il sert, la vitesse de l'habitant et son avancée vers le point suivant, ou son recul.
+- **La liste des villageois** (**F2**) : une colonne par caractéristique, à trier d'un clic.
+- **L'onglet Social** de la fiche montre son père, sa mère et ses enfants.

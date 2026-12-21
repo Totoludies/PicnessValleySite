@@ -8,6 +8,8 @@ sidebar:
 import Model3D from '../../../../components/Model3D.astro';
 import BuildingTable from '../../../../components/BuildingTable.astro';
 import BuildingFacts from '../../../../components/BuildingFacts.astro';
+import FireResistance from '../../../../components/FireResistance.astro';
+import NextVersion from '../../../../components/NextVersion.astro';
 
 Buildings are placed from the **building bar**, in the middle of the left edge of the screen: hover a category to see its buildings, or press the building's **key** (the same key puts the tool away). The 3D models on this page are the game's own: drag them with the mouse to turn them.
 
@@ -23,8 +25,14 @@ These are the work times the game shows when you hover the button, for **one vil
 - several villagers can prepare the ground together, and up to **two carpenters** raise the building: the site then goes faster;
 - walking, bringing the materials, and clearing trees, rocks or bushes come on top.
 
-**Demolition** takes half the time and gives back half of the materials.
+They are for a villager with **10** in the [ability](/en/wiki/caracteristiques/) that counts: Discipline for the ground, Dexterity for the building. **Demolition** takes half the time and gives back half of the materials.
 :::
+
+:::note[How to read the fire resistance]
+In the **Fire** column and on each card, it is the **number of hits** of Zebor's fire before the building catches fire: with 3, it burns on the third. After **30 seconds** without a new hit, the count starts again from zero. At **0**, it never burns. A building site has the same resistance as the finished building. The full rules are in [Events](/en/wiki/evenements/#fire-resistance).
+:::
+
+<NextVersion lang="en" since="0.1.192" />
 
 ## From building site to building
 A placed building becomes a **building site**, which goes through three stages. Its card shows the progress ("Construction: N %") and one gauge per material to bring. The building's transparent ghost stays visible during clearing and delivery, then disappears when construction starts: only the rising building is shown.
@@ -48,15 +56,15 @@ When a site is finished, a "Construction finished" message shows the building's 
 ### Suspend, destroy, burn
 - Each building can be **suspended** from its card (green tick or red cross): its tasks stop and its residents lose their home. A parchment marked with a cross then floats above it.
 - It can be **destroyed** from its card, or over an area with the **Destroy** button, at the bottom of the building bar. **Carpenters** come to take it down **piece by piece**; it leaves **half of its materials** on the ground, rounded up. Its contents are lost. Fields, building sites, roads and bridges vanish at once and give nothing back.
-- A building on **fire** collapses after 25 seconds and gives nothing back (see [Events](/en/wiki/evenements/#fires)). These **never** burn: the campfire, the field, the fountain, the flower bed, the sacrifice square and the four sculptures.
+- A building on **fire** collapses after 25 seconds and gives nothing back (see [Events](/en/wiki/evenements/#fires)). It catches fire after as many hits as its **fire resistance**, given in the table and on each card of this page; those at 0 never burn.
 
 ## Roads
-| | Road | Cost | Time | Effect |
-|---|---|---|---|---|
-| <img class="pv-icon" src="/icons/buildings/DirtRoad.webp" alt="" /> | **Dirt Road** | Free | 5 s per tile | Villagers walk **20 % faster** on it. |
-| <img class="pv-icon" src="/icons/buildings/PavedRoad.webp" alt="" /> | **Paved Road** | 1 stone per tile | 10 s per tile | Villagers walk **35 % faster** on it. |
-| <img class="pv-icon" src="/icons/buildings/Bridge.webp" alt="" /> | **Bridge** | 2 logs per tile | 2 s per tile | Crosses a river or lake; 20 % faster walking. |
-| <img class="pv-icon" src="/icons/buildings/StoneBridge.webp" alt="" /> | **Stone bridge** | 2 stones per tile | 2 s per tile | Crosses a river or lake; 35 % faster walking. |
+| | Road | Cost | Time | Fire resistance | Effect |
+|---|---|---|---|---|---|
+| <img class="pv-icon" src="/icons/buildings/DirtRoad.webp" alt="" /> | **Dirt Road** | Free | 5 s per tile | <FireResistance lang="en" id="dirt-road" compact /> | Villagers walk **20 % faster** on it. |
+| <img class="pv-icon" src="/icons/buildings/PavedRoad.webp" alt="" /> | **Paved Road** | 1 stone per tile | 10 s per tile | <FireResistance lang="en" id="paved-road" compact /> | Villagers walk **35 % faster** on it. |
+| <img class="pv-icon" src="/icons/buildings/Bridge.webp" alt="" /> | **Bridge** | 2 logs per tile | 2 s per tile | <FireResistance lang="en" id="bridge" compact /> | Crosses a river or lake; 20 % faster walking. |
+| <img class="pv-icon" src="/icons/buildings/StoneBridge.webp" alt="" /> | **Stone bridge** | 2 stones per tile | 2 s per tile | <FireResistance lang="en" id="stone-bridge" compact /> | Crosses a river or lake; 35 % faster walking. |
 
 Villagers follow roads when it saves them time. A road reaching the front of a door extends up to it. Each road tile is destroyed from its own card. On a paved road, the carpenter kneels and lays the **paving stones one by one**.
 
@@ -76,6 +84,14 @@ The **bench** is in the Roads menu; the other decorations are behind its **Decor
 
 - **Eight seats** on four benches: energy recovers **twice as fast** there, as on a bench.
 - The fir in the middle follows the seasons and the wind, and birds land on it.
+
+#### Life on the square
+<NextVersion lang="en" since="0.1.190" />
+
+- **A Christmas tree in winter**: the first free villager who walks past, child or adult, puts down what they carry and decorates it in **10 seconds**: the garland, the lights, the balls from bottom to top, then the star. At night, it lights up the square.
+- **Tidied away in spring**: from the first day, a passer-by takes the decorations off in **9 seconds**. If nobody walks past for 30 seconds, the closest free villager comes to do it.
+- **It is crossed like a paved road**, so **35 % faster** than grass. Only the fir and the benches have to be walked around.
+- **Children come and play tag there**, running around the fir.
 
 <Model3D title="Flower Box" src="flower-box" caption="Flowers open in spring and drop one by one in autumn." />
 <BuildingFacts lang="en" id="flower-box" />
@@ -100,17 +116,22 @@ The **bench** is in the Roads menu; the other decorations are behind its **Decor
 <Model3D title="Flower Bed" src="flower-bed" />
 <BuildingFacts lang="en" id="flower-bed" />
 
-- **Decorative.** Flowers inside a ring of stones that follow the seasons. It does not burn.
+- **Decorative.** Flowers inside a ring of stones that follow the seasons.
 
 <Model3D title="Fountain" src="fountain" />
 <BuildingFacts lang="en" id="fountain" />
 
-- **Decorative.** A great fountain in the middle of a paved square. Its water flows, and **freezes in winter** together with the rivers. It does not burn.
+- **Decorative.** A great fountain in the middle of a paved square. Its water flows, and **freezes in winter** together with the rivers.
+
+<NextVersion lang="en" since="0.1.190" />
+
+- Its paving **is crossed like a paved road**, 35 % faster than grass. Only the basin and the four grass corners have to be walked around.
+- Children come and play tag there, around the basin.
 
 <Model3D title="Fence" src="fence" />
 <BuildingFacts lang="en" id="fence" />
 
-- It is drawn in a line, like the hedge. **Neither bandits nor villagers can cross it**: a way to buy time during a [raid](/en/wiki/evenements/#the-bandit-raid). Leave a gap for your villagers, and beware, it burns.
+- It is drawn in a line, like the hedge. **Neither bandits nor villagers can cross it**: a way to buy time during a [raid](/en/wiki/evenements/#the-bandit-raid). Leave a gap for your villagers.
 
 ## Housing
 
@@ -205,14 +226,14 @@ Four stone statues, behind the **Sculptures** button of the General Buildings me
 	caption="Snow settles on them in winter."
 />
 
-| | Statue | Makes villagers a bit more… |
-|---|---|---|
-| <img class="pv-icon" src="/icons/buildings/ZeborStatue.webp" alt="" /> | **Zebor Statue** (U key) | deist |
-| <img class="pv-icon" src="/icons/buildings/ThumbStatue.webp" alt="" /> | **Mr Truth Statue** | capitalist |
-| <img class="pv-icon" src="/icons/buildings/ScholarStatue.webp" alt="" /> | **Solomonoff Statue** | Bayesian |
-| <img class="pv-icon" src="/icons/buildings/LibertyStatue.webp" alt="" /> | **Liberty Statue** | rebellious |
+| | Statue | Makes villagers a bit more… | Fire resistance |
+|---|---|---|---|
+| <img class="pv-icon" src="/icons/buildings/ZeborStatue.webp" alt="" /> | **Zebor Statue** (U key) | deist | <FireResistance lang="en" id="zebor-statue" compact /> |
+| <img class="pv-icon" src="/icons/buildings/ThumbStatue.webp" alt="" /> | **Mr Truth Statue** | capitalist | <FireResistance lang="en" id="thumb-statue" compact /> |
+| <img class="pv-icon" src="/icons/buildings/ScholarStatue.webp" alt="" /> | **Solomonoff Statue** | Bayesian | <FireResistance lang="en" id="scholar-statue" compact /> |
+| <img class="pv-icon" src="/icons/buildings/LibertyStatue.webp" alt="" /> | **Liberty Statue** | rebellious | <FireResistance lang="en" id="liberty-statue" compact /> |
 
-Each one costs **5 stones**, takes up 2 × 2 tiles, needs **17 s** of work and is unlocked by the **town hall**. They do not burn.
+Each one costs **5 stones**, takes up 2 × 2 tiles, needs **17 s** of work and is unlocked by the **town hall**. The first of each kind also counts in the [opinion bonus](/en/wiki/factions/#the-opinion-bonus) of its school.
 
 ## Food
 
@@ -242,14 +263,14 @@ Each one costs **5 stones**, takes up 2 × 2 tiles, needs **17 s** of work and i
 <BuildingFacts lang="en" id="ranger-cabin" />
 
 - **3 rangers** assigned at most. Its card counts the trees in the circle.
-- A **"Target trees"** slider on its card, from **50 to 150** (150 by default), sets the size of the forest: the work circle grows or shrinks with it to keep the same density (**30-tile** radius at 150 trees, about 24 at 100, 17 at 50).
+- A **"Target trees"** slider on its card, from **50 to 100** (100 by default), sets the size of the forest: the work circle grows or shrinks with it to keep the same density (**30-tile** radius at 100 trees, about 21 at 50).
 - Its rangers pick up, cut and **replant** only inside the circle, at a pace that depends on the number of trees compared with the target:
 
-| Trees in the circle (target 150) | Plantings before the next cut |
+| Trees in the circle (target 100) | Plantings before the next cut |
 |---|---|
-| Fewer than 80 (just over half the target) | 2 |
-| 80 to 149 | 1 |
-| 150 or more (the target) | none: they cut freely |
+| Fewer than 53 (just over half the target) | 2 |
+| 53 to 99 | 1 |
+| 100 or more (the target) | none: they cut freely |
 
 - Each planting goes where there is **the most room** between trees: the forest stays well spaced, and an empty circle fills up from the middle.
 

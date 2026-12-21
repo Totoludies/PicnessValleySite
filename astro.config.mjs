@@ -60,6 +60,7 @@ export default defineConfig({
 						{ slug: 'wiki/habitants' },
 						{ slug: 'wiki/factions' },
 						{ slug: 'wiki/metiers' },
+						{ slug: 'wiki/caracteristiques' },
 						{ slug: 'wiki/batiments' },
 						{ slug: 'wiki/arbre-des-batiments' },
 						{ slug: 'wiki/ressources' },

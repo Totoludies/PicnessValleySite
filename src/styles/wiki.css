@@ -75,7 +75,7 @@ header.header {
 }
 
 /* Titres dans la police du jeu. */
-.sl-markdown-content :is(h1, h2, h3),
+.sl-markdown-content :is(h1, h2, h3, h4),
 h1#_top {
 	font-family: var(--pv-font-title);
 	font-weight: normal;
@@ -94,10 +94,11 @@ h1#_top {
 
 .sl-markdown-content table img.pv-icon {
 	width: 48px;
+	min-width: 48px; /* sinon l'icône disparaît dans un tableau trop large pour un téléphone */
 	height: 48px;
 }
 
-.sl-markdown-content td:first-child:has(img) {
+.sl-markdown-content td:first-child:has(> img) {
 	width: 64px;
 	text-align: center;
 }

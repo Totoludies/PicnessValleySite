@@ -1,0 +1,85 @@
+---
+// Résistance au feu d'un bâtiment (src/data/buildings.ts) ou d'un élément de la vallée (src/data/fire.ts).
+// - <FireResistance lang="fr" element="tree" /> : une ligne avec son titre, sous la description de l'élément ;
+// - <FireResistance lang="fr" id="dirt-road" compact /> : le nombre et sa flamme seulement, dans un tableau ou une phrase.
+import type { Lang } from '../i18n';
+import { building } from '../data/buildings';
+import { catchText, FIRE_ELEMENTS, type FireElement, type FireElementId } from '../data/fire';
+
+interface Props {
+	lang: Lang;
+	/** Building id. */
+	id?: string;
+	/** Or element of the valley. */
+	element?: FireElementId;
+	compact?: boolean;
+}
+
+const { lang, id, element, compact = false } = Astro.props;
+const data: FireElement | undefined = element ? FIRE_ELEMENTS[element] : undefined;
+const fire = data?.fire ?? building(id!).fire;
+const hint = catchText(fire, lang);
+const burn = data?.burn?.[lang];
+const label = lang === 'fr' ? 'Résistance au feu' : 'Fire resistance';
+const link = `${lang === 'fr' ? '' : '/en'}/wiki/evenements/#${lang === 'fr' ? 'la-résistance-au-feu' : 'fire-resistance'}`;
+---
+
+{compact ? (
+	<span class="fire" title={hint}><strong>{fire}</strong><img class:list={{ off: fire === 0 }} src="/icons/bubbles/burning.webp" alt={hint} width="22" height="22" loading="lazy" /></span>
+) : (
+	<p class="line not-content">
+		<img class:list={{ off: fire === 0 }} src="/icons/bubbles/burning.webp" alt="" width="30" height="30" loading="lazy" />
+		<span>{data && <><strong>{data.name[lang]}</strong> · </>}<a href={link}>{label}</a> <strong>{fire}</strong>{lang === 'fr' ? ' :' : ':'} {hint}{burn && `, ${burn}`}.</span>
+	</p>
+)}
+
+<style>
+	.fire {
+		display: inline-flex;
+		align-items: center;
+		gap: 3px;
+		white-space: nowrap;
+	}
+
+	.fire img {
+		width: 22px;
+		height: 22px;
+		margin: 0;
+		object-fit: contain;
+	}
+
+	.line {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		margin: 0.9rem 0;
+		padding: 6px 12px;
+		line-height: 1.4;
+		color: var(--pv-ink);
+		background: #fffaf0;
+		border: 2px solid var(--pv-ink);
+		border-left: 8px solid #b8452f;
+		border-radius: 12px;
+	}
+
+	.line:has(.off) {
+		border-left-color: #8a7a66;
+	}
+
+	.line img {
+		flex: none;
+		width: 30px;
+		height: 30px;
+		object-fit: contain;
+	}
+
+	.line a {
+		font-weight: 800;
+		color: inherit;
+	}
+
+	.off {
+		filter: grayscale(1);
+		opacity: 0.55;
+	}
+</style>

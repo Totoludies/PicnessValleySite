@@ -34,7 +34,7 @@ const images = [
 	// Bulles du jeu, pour la partie jour, nuit et météo de l'accueil.
 	...[
 		'Cold', 'Warm', 'Wet', 'Fireplace', 'Sleeping', 'Time', 'Hungry', 'Tired', 'Rest', 'Sleep', 'Love', 'Pregnant',
-		'Newborn', 'NoFood', 'NoHeating', 'NoHouse', 'Death', 'Burning', 'Prayer', 'Applause', 'BanditFlag', 'Mayor',
+		'Newborn', 'NoFood', 'NoHeating', 'NoHouse', 'Death', 'Burning', 'Prayer', 'Applause', 'BanditFlag', 'Mayor', 'OrderFir',
 	].map((b) => [`${res}/Town${b}.png`, `public/icons/bubbles/${b.toLowerCase()}.webp`, 192]),
 	[`${res}/TownHouseInterior.png`, 'public/ui/house-interior.webp', 720],
 	// Évènements, alertes et commandes (pages Évènements, Commandes, Bâtiments).
@@ -43,6 +43,7 @@ const images = [
 		'NotificationLowFood', 'NotificationLowFirewood', 'OrderMayor', 'BuildingTree', 'HudHomes', 'QuickSave',
 		'Demolishing', 'Upgrading', 'Suspended', 'Bed', 'Pantry', 'FocusButton', 'FirstPersonButton', 'DevWeather',
 		'GameButterfly', 'GameSnowman', 'NotificationSpring',
+		'BanditWoman', 'BanditSword', 'BanditSwordWoman', 'BanditArcher', 'BanditArcherWoman', 'BanditSling', 'BanditSlingWoman', 'RandomDice',
 	].map((e) => [`${res}/Town${e}.png`, `public/icons/events/${kebab(e)}.webp`, 192]),
 	[`${res}/Inventory/TownSatchel.png`, 'public/icons/events/satchel.webp', 192],
 	...['Quarry', 'IronQuarry', 'CrystalQuarry'].map((q) => [`${res}/TownMapTool${q}.png`, `public/icons/quarries/${kebab(q)}.webp`, 192]),
@@ -57,6 +58,7 @@ const images = [
 	...['Builder', 'Carrier', 'Child', 'Farmer', 'Forester', 'Gatherer', 'MarketGardener', 'Miner', 'MineWorker', 'Peddler', 'Ranger', 'Woodcutter'].map((j) => [
 		`${res}/Jobs/Town${j}.png`, `public/icons/jobs/${j.toLowerCase()}.webp`, 192,
 	]),
+	...['Discipline', 'Intelligence', 'Agility', 'Strength', 'Dexterity'].map((a) => [`${res}/Abilities/TownAbility${a}.png`, `public/icons/abilities/${a.toLowerCase()}.webp`, 192]),
 	...['Berry', 'Crystals', 'Iron', 'Log', 'Mushroom', 'Potato', 'Stone', 'Stump', 'Wood'].map((i) => [
 		`${items}/Town${i}.png`, `public/icons/items/${i.toLowerCase()}.webp`, 192,
 	]),

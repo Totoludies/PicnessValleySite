@@ -12,9 +12,10 @@ const ONCE_CLIPS = new Set(['Death', 'TakeOff', 'Land', 'Crash', 'Collapse', 'Di
 const CLIP_ORDER = ['Idle', 'Walk', 'Run', 'Carry', 'Push', 'Work', 'Hammer', 'HammerGround', 'Chop', 'Fell', 'Split', 'Mine', 'Dig', 'Uproot', 'Rake', 'Forage', 'Pick', 'Plant', 'PlantTree', 'TakeTool', 'Pave', 'Kiss', 'Sit', 'SitBench', 'WarmHands', 'SleepGround', 'Cheer', 'NetSwing', 'Splash', 'Kick', 'PatSnow', 'Throw', 'Pray', 'Clap', 'Sermon', 'Nod', 'BurnRun', 'Dive', 'BanditIdle', 'BanditWalk', 'BanditRun', 'BanditAttack', 'Death', 'Sleep', 'TakeOff', 'Fly', 'Land', 'Struck', 'Fall', 'Crash', 'Collapse'];
 /** Matériaux sans contour (feuilles fines : le contour de la face arrière traverserait la face avant). */
 const NO_OUTLINE = new Set(['TownToonDragonWing']);
-/** Villager growth, as in the game (TownWalker, ADR 0133): 1/3 of the adult size at birth, adult at 1 year (TownWalker.ADULT_YEARS). */
+/** Villager growth, as in the game (TownWalker, ADR 0133): 1/3 of the adult size at birth, adult after 8 of the 12 days of a year (TownWalker.ADULT_DAYS). */
 const BIRTH_SIZE = 1 / 3;
-const ADULT_YEARS = 1;
+const YEAR_DAYS = 12;
+const ADULT_YEARS = 8 / YEAR_DAYS;
 /** A child takes quicker steps (1 / growth), capped like the game's MAX_STEP_SPEED. */
 const MAX_STEP_SPEED = 2.5;
 const STEP_CLIPS = new Set(['Walk', 'Carry']);
@@ -80,12 +81,49 @@ function toToon(root: THREE.Object3D) {
 	});
 }
 
+/** A WebGL context (its canvas is renderer.domElement) and the outline drawn with it. */
+interface Screen3D {
+	renderer: THREE.WebGLRenderer;
+	effect: OutlineEffect;
+}
+
+/**
+ * Contexts given back by the viewers that left the window. A browser closes the oldest contexts of a page beyond
+ * a limit (16 in Chrome, fewer on a phone), which left the first viewers blank: only the viewers near the window
+ * hold one. They are reused rather than closed, to keep their compiled shaders.
+ */
+const freeScreens: Screen3D[] = [];
+
+function takeScreen(): Screen3D {
+	for (let s = freeScreens.pop(); s; s = freeScreens.pop()) {
+		if (!s.renderer.getContext().isContextLost()) return s;
+		s.renderer.dispose();
+	}
+	const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+	renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+	renderer.outputColorSpace = THREE.SRGBColorSpace;
+	renderer.shadowMap.enabled = true;
+	renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+	return { renderer, effect: new OutlineEffect(renderer, { defaultThickness: 0.0035, defaultColor: [0.17, 0.11, 0.08] }) };
+}
+
+/** Frees the graphics memory of a model: three.js sends it again when it is next drawn. The materials keep their shaders. */
+function freeMemory(root: THREE.Object3D) {
+	root.traverse((o) => {
+		const mesh = o as THREE.SkinnedMesh;
+		if (!mesh.isMesh) return;
+		mesh.geometry.dispose();
+		mesh.skeleton?.dispose();
+		for (const m of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) (m as THREE.MeshToonMaterial).map?.dispose();
+	});
+}
+
 class Viewer {
 	private el: HTMLElement;
 	private stage: HTMLElement;
 	private labels: Labels;
-	private renderer: THREE.WebGLRenderer;
-	private effect: OutlineEffect;
+	/** Only while the viewer is near the window. Everything else (model, camera, choices) stays here when it leaves. */
+	private screen: Screen3D | null = null;
 	private scene = new THREE.Scene();
 	private camera = new THREE.PerspectiveCamera(32, 1, 0.05, 2000);
 	private controls: OrbitControls;
@@ -96,7 +134,8 @@ class Viewer {
 	private clips: THREE.AnimationClip[] = [];
 	private sun: THREE.DirectionalLight;
 	private ground: THREE.Mesh;
-	private visible = false;
+	/** URL of the model shown or loading ('' after an error, to try again at the next approach). */
+	private src = '';
 	private token = 0;
 	private home = { pos: new THREE.Vector3(), target: new THREE.Vector3() };
 	/** Position of the model on the ground at adult size (scaled with the age). */
@@ -112,14 +151,6 @@ class Viewer {
 		this.stage = el.querySelector('.pv-model__stage')!;
 		this.labels = JSON.parse(el.dataset.labels ?? '{}');
 
-		this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-		this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-		this.renderer.outputColorSpace = THREE.SRGBColorSpace;
-		this.renderer.shadowMap.enabled = true;
-		this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-		this.stage.prepend(this.renderer.domElement);
-		this.effect = new OutlineEffect(this.renderer, { defaultThickness: 0.0035, defaultColor: [0.17, 0.11, 0.08] });
-
 		this.scene.add(new THREE.HemisphereLight(0xfff6e0, 0x8a7a5a, 1.6));
 		this.sun = new THREE.DirectionalLight(0xfff1d6, 2.2);
 		this.sun.castShadow = true;
@@ -132,7 +163,7 @@ class Viewer {
 		this.ground.receiveShadow = true;
 		this.scene.add(this.ground);
 
-		this.controls = new OrbitControls(this.camera, this.renderer.domElement);
+		this.controls = new OrbitControls(this.camera, null);
 		this.controls.enableDamping = true;
 		this.controls.enablePan = false;
 		this.controls.autoRotate = true;
@@ -142,11 +173,8 @@ class Viewer {
 
 		new ResizeObserver(() => this.resize()).observe(this.stage);
 		new IntersectionObserver(
-			([entry]) => {
-				this.visible = entry.isIntersecting;
-				if (this.visible && !this.model && !this.el.classList.contains('is-loading')) this.show(this.currentVariant());
-				this.renderer.setAnimationLoop(this.visible ? () => this.frame() : null);
-			},
+			// A fast scroll can report several crossings at once: the last one is the current state.
+			(entries) => (entries[entries.length - 1].isIntersecting ? this.enter() : this.leave()),
 			{ rootMargin: '200px' },
 		).observe(el);
 
@@ -192,11 +220,48 @@ class Viewer {
 		}
 	}
 
+	/** Near the window: takes a WebGL context and draws. */
+	private enter() {
+		if (this.screen) return;
+		try {
+			this.screen = takeScreen();
+		} catch {
+			this.el.classList.add('is-error');
+			return;
+		}
+		const { renderer, effect } = this.screen;
+		this.stage.prepend(renderer.domElement);
+		this.controls.connect(renderer.domElement);
+		this.resize();
+		if (this.src !== this.currentVariant()) this.show(this.currentVariant());
+		renderer.setAnimationLoop(() => this.frame(effect));
+	}
+
+	/** Far from the window: gives the context back for another viewer, and frees the graphics memory. */
+	private leave() {
+		if (!this.screen) return;
+		const { renderer } = this.screen;
+		renderer.setAnimationLoop(null);
+		this.controls.disconnect();
+		// Otherwise the next connect() would disconnect this canvas again, maybe from under another viewer.
+		this.controls.domElement = null;
+		renderer.domElement.style.cursor = '';
+		renderer.domElement.remove();
+		freeMemory(this.scene);
+		this.sun.shadow.dispose();
+		this.sun.shadow.map = null;
+		freeScreens.push(this.screen);
+		this.screen = null;
+	}
+
 	private setAge(years: number) {
-		const text = JSON.parse(this.el.dataset.ageText ?? '{}') as { years: string[]; child: string };
-		const whole = Math.floor(years);
+		const text = JSON.parse(this.el.dataset.ageText ?? '{}') as { years: string[]; days: string[]; lang: string; child: string };
+		// Under a year, the age is given in days.
+		const isBaby = years < 1;
+		const whole = Math.floor((isBaby ? years * YEAR_DAYS : years) + 1e-6);
+		const isOne = whole === 1 || (whole === 0 && text.lang === 'fr');
 		this.growth = growth(years);
-		let label = text.years[whole < 2 ? 0 : 1].replace('{0}', String(whole));
+		let label = (isBaby ? text.days : text.years)[isOne ? 0 : 1].replace('{0}', String(whole));
 		if (this.growth < 1) label += ` (${text.child.replace('{0}', String(Math.round(this.growth * 100)))})`;
 		const out = this.el.querySelector('[data-age-value]');
 		if (out) out.textContent = label;
@@ -265,13 +330,16 @@ class Viewer {
 		const w = this.stage.clientWidth;
 		const h = this.stage.clientHeight;
 		if (!w || !h) return;
-		this.renderer.setSize(w, h, false);
+		this.screen?.renderer.setSize(w, h, false);
 		this.camera.aspect = w / h;
 		this.camera.updateProjectionMatrix();
 	}
 
 	private async show(src: string) {
+		// Without a context, enter() shows the chosen model at the next approach.
+		if (!this.screen) return;
 		const token = ++this.token;
+		this.src = src;
 		this.el.classList.add('is-loading');
 		this.el.classList.remove('is-error');
 		// The old buttons drive the old model: hide them until the new one is ready.
@@ -280,6 +348,8 @@ class Viewer {
 		try {
 			gltf = await load(src);
 		} catch {
+			if (token !== this.token) return;
+			this.src = '';
 			this.el.classList.remove('is-loading');
 			this.el.classList.add('is-error');
 			return;
@@ -287,7 +357,10 @@ class Viewer {
 		if (token !== this.token) return;
 		this.el.classList.remove('is-loading');
 
-		if (this.model) this.scene.remove(this.model);
+		if (this.model) {
+			this.scene.remove(this.model);
+			freeMemory(this.model);
+		}
 		this.mixer?.stopAllAction();
 		const model = gltf.scene;
 		if (!model.userData.pvToon) {
@@ -383,11 +456,11 @@ class Viewer {
 		);
 	}
 
-	private frame() {
+	private frame(effect: OutlineEffect) {
 		const dt = Math.min(this.clock.getDelta(), 0.1);
 		this.mixer?.update(dt);
 		this.controls.update();
-		this.effect.render(this.scene, this.camera);
+		effect.render(this.scene, this.camera);
 	}
 }
 

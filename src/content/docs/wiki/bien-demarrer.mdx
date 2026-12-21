@@ -5,8 +5,10 @@ sidebar:
   order: 1
 ---
 
+import NextVersion from '../../../components/NextVersion.astro';
+
 ## Le départ
-Une nouvelle partie commence à 6 h, au premier jour du printemps, avec **4 habitants** (deux femmes et deux hommes), posés près du drapeau de départ de la carte. **Aucun bâtiment, aucune ressource.** La barre de constructions, à gauche de l'écran, ne propose d'abord que **trois bâtiments** : la route de terre, la maison simple et la petite aire de stockage. Les autres se débloquent en construisant, comme le montre l'[Arbre des bâtiments](/wiki/arbre-des-batiments/).
+Une nouvelle partie commence à 6 h, au premier jour du printemps, avec **quelques habitants** (voir [Les villageois de départ](#les-villageois-de-départ)), posés près du drapeau de départ de la carte. **Aucun bâtiment, aucune ressource.** La barre de constructions, à gauche de l'écran, ne propose d'abord que **trois bâtiments** : la route de terre, la maison simple et la petite aire de stockage. Les autres se débloquent en construisant, comme le montre l'[Arbre des bâtiments](/wiki/arbre-des-batiments/).
 
 À l'écran **Nouvelle partie**, choisissez la carte (**Classique**) puis la difficulté :
 
@@ -18,6 +20,23 @@ Une nouvelle partie commence à 6 h, au premier jour du printemps, avec **4 habi
 | Paramétrable | à votre goût | à votre goût | à votre goût |
 
 L'**appétit du dragon** est la part des villageois que Zebor réclame à chaque [repas](/wiki/evenements/#le-repas-de-zebor) ; les **bandits** attaquent avec une bande égale à cette part de votre population. Le détail est sur la page [Mécaniques de jeu](/wiki/mecaniques/#difficulté).
+
+### Les villageois de départ
+<NextVersion lang="fr" since="0.1.177" />
+
+La difficulté décide aussi de vos premiers habitants et de leur [courant de pensée](/wiki/factions/). L'écran **Nouvelle partie** les affiche :
+
+| Difficulté | Villageois de départ |
+|---|---|
+| Facile | <img class="pv-icon" src="/icons/factions/deists.webp" alt="" /> **5 déistes** |
+| Normal | <img class="pv-icon" src="/icons/factions/deists.webp" alt="" /> **3 déistes** et <img class="pv-icon" src="/icons/events/random-dice.webp" alt="" /> **1 au hasard** |
+| Difficile | <img class="pv-icon" src="/icons/events/random-dice.webp" alt="" /> **4 au hasard** |
+| Paramétrable | De 0 à 10 par courant, et de 0 à 10 en « Aléatoire » ; au moins 1 en tout |
+
+- **Au hasard** : l'un des quatre courants, à chances égales.
+- Ils ont de 18 à 30 ans, avec **autant de femmes que d'hommes** ; si le nombre est impair, le dernier est tiré au sort.
+- Un déiste [accepte toujours](/wiki/evenements/#qui-accepte-) d'être mangé par Zebor : plus vous en avez au départ, plus son premier repas est facile à préparer.
+- En **Paramétrable**, les boutons **−** et **+** règlent chaque nombre, et le jeu retient votre choix. Avec un seul habitant, aucun couple ne peut se former : le village ne grandira pas.
 
 ## Le tutoriel
 La partie s'ouvre en pause : le dragon [Zebor](/wiki/dragon/) vous accueille dans sa vallée et pose sa condition, **une place du sacrifice dans deux ans**. Son [discours](/wiki/bulles-de-zebor/) peut se passer. La fenêtre du tutoriel vient ensuite : **« D'accord »** le lance, **« Non pas besoin »** relance le jeu.

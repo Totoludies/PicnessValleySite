@@ -1,0 +1,50 @@
+---
+// Prévient que ce qui suit n'est pas encore dans la version jouable du site. Disparaît tout seul quand GAME_VERSION
+// (src/site.config.ts) atteint la version donnée. Usage : <NextVersion lang="fr" since="0.1.192" />
+import type { Lang } from '../i18n';
+import { GAME_VERSION } from '../site.config';
+
+interface Props {
+	lang: Lang;
+	since: string;
+}
+
+const { lang, since } = Astro.props;
+const parts = (version: string) => version.split('.').map(Number);
+const [now, then] = [parts(GAME_VERSION), parts(since)];
+const first = then.findIndex((n, i) => n !== (now[i] ?? 0));
+const isAhead = first >= 0 && then[first] > (now[first] ?? 0);
+---
+
+{isAhead && (
+	<p class="next not-content">
+		<img src="/icons/bubbles/time.webp" alt="" width="36" height="36" />
+		{lang === 'fr' ? (
+			<span><strong>Bientôt dans le jeu.</strong> Ces règles sont celles de la version {since}. La version jouable sur ce site est la {GAME_VERSION} : elles y arriveront à la prochaine mise à jour.</span>
+		) : (
+			<span><strong>Coming soon to the game.</strong> These are the rules of version {since}. The version you can play on this site is {GAME_VERSION}: they will arrive with the next update.</span>
+		)}
+	</p>
+)}
+
+<style>
+	.next {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		margin: 1.25rem 0;
+		padding: 10px 14px;
+		line-height: 1.4;
+		color: var(--pv-ink);
+		background: #fffaf0;
+		border: 2px dashed var(--pv-ink);
+		border-radius: 14px;
+	}
+
+	.next img {
+		flex: none;
+		width: 36px;
+		height: 36px;
+		object-fit: contain;
+	}
+</style>

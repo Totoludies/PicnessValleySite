@@ -1,6 +1,6 @@
 ---
 title: Bâtiments
-description: Tous les bâtiments de Picness Valley, leur coût, leur temps de construction, ce qui les débloque, leur raccourci et leur rôle, avec leurs modèles 3D.
+description: Tous les bâtiments de Picness Valley, leur coût, leur temps de construction, leur résistance au feu, ce qui les débloque, leur raccourci et leur rôle, avec leurs modèles 3D.
 sidebar:
   order: 3
 ---
@@ -8,6 +8,8 @@ sidebar:
 import Model3D from '../../../components/Model3D.astro';
 import BuildingTable from '../../../components/BuildingTable.astro';
 import BuildingFacts from '../../../components/BuildingFacts.astro';
+import FireResistance from '../../../components/FireResistance.astro';
+import NextVersion from '../../../components/NextVersion.astro';
 
 Les bâtiments se posent depuis la **barre de constructions**, au milieu du bord gauche de l'écran : passez la souris sur une catégorie pour voir ses bâtiments, ou appuyez sur la **touche** du bâtiment (la même touche range l'outil). Les modèles 3D de cette page sont ceux du jeu : faites-les tourner à la souris.
 
@@ -23,8 +25,14 @@ Ce sont les temps de travail affichés par le jeu au survol du bouton, pour **un
 - plusieurs habitants peuvent préparer le terrain ensemble, et **deux bâtisseurs** au plus montent le bâtiment : le chantier va alors plus vite ;
 - le trajet, le transport des matériaux et les arbres, rochers ou buissons à retirer s'ajoutent.
 
-Une **démolition** prend deux fois moins de temps et rend la moitié des matériaux.
+Ils valent pour un habitant qui a **10** dans la [caractéristique](/wiki/caracteristiques/) qui compte : la Discipline pour le terrain, l'Habileté pour le bâtiment. Une **démolition** prend deux fois moins de temps et rend la moitié des matériaux.
 :::
+
+:::note[Comment lire la résistance au feu]
+Dans la colonne **Feu** et sur chaque fiche, c'est le **nombre de coups de feu** de Zebor avant que le bâtiment s'enflamme : avec 3, il brûle au troisième. S'il se passe **30 secondes** sans nouveau coup, le compte repart de zéro. À **0**, il ne brûle jamais. Un chantier a la même résistance que son bâtiment fini. Les règles complètes sont dans [Évènements](/wiki/evenements/#la-résistance-au-feu).
+:::
+
+<NextVersion lang="fr" since="0.1.192" />
 
 ## Du chantier au bâtiment
 Un bâtiment posé devient un **chantier**, qui passe par trois étapes. Sa fiche affiche l'avancement (« Construction : N % ») et une jauge par matériau à apporter. Le fantôme transparent du bâtiment reste visible pendant le défrichage et la livraison, puis disparaît quand la construction commence : on ne voit plus que le bâtiment qui monte.
@@ -48,15 +56,15 @@ Un bâtiment posé devient un **chantier**, qui passe par trois étapes. Sa fich
 ### Suspendre, détruire, brûler
 - Chaque bâtiment peut être **suspendu** depuis sa fiche (coche verte ou croix rouge) : ses tâches s'arrêtent et ses habitants perdent leur logement. Un parchemin marqué d'une croix flotte alors au-dessus.
 - Il peut être **détruit** depuis sa fiche, ou en zone avec le bouton **Détruire**, en bas de la barre de constructions. Des **bâtisseurs** viennent le démolir **pièce par pièce** ; il laisse au sol **la moitié de ses matériaux**, arrondie au-dessus. Son contenu est perdu. Le champ, les chantiers, les routes et les ponts disparaissent d'un coup, sans rien rendre.
-- Un bâtiment en **feu** s'effondre après 25 secondes et ne rend rien (voir [Évènements](/wiki/evenements/#les-incendies)). Ne brûlent **jamais** : le feu de camp, le champ, la fontaine, le parterre de fleurs, la place du sacrifice et les quatre sculptures.
+- Un bâtiment en **feu** s'effondre après 25 secondes et ne rend rien (voir [Évènements](/wiki/evenements/#les-incendies)). Il prend feu après autant de coups que sa **résistance au feu**, donnée dans le tableau et sur chaque fiche de cette page ; ceux à 0 ne brûlent jamais.
 
 ## Voiries
-| | Route | Coût | Temps | Effet |
-|---|---|---|---|---|
-| <img class="pv-icon" src="/icons/buildings/DirtRoad.webp" alt="" /> | **Route de terre** | Gratuite | 5 s par case | Les habitants y marchent **20 % plus vite**. |
-| <img class="pv-icon" src="/icons/buildings/PavedRoad.webp" alt="" /> | **Route pavée** | 1 pierre par case | 10 s par case | Les habitants y marchent **35 % plus vite**. |
-| <img class="pv-icon" src="/icons/buildings/Bridge.webp" alt="" /> | **Pont** | 2 bûches par case | 2 s par case | Traverse une rivière ou un lac ; on y marche 20 % plus vite. |
-| <img class="pv-icon" src="/icons/buildings/StoneBridge.webp" alt="" /> | **Pont de pierre** | 2 pierres par case | 2 s par case | Traverse une rivière ou un lac ; on y marche 35 % plus vite. |
+| | Route | Coût | Temps | Résistance au feu | Effet |
+|---|---|---|---|---|---|
+| <img class="pv-icon" src="/icons/buildings/DirtRoad.webp" alt="" /> | **Route de terre** | Gratuite | 5 s par case | <FireResistance lang="fr" id="dirt-road" compact /> | Les habitants y marchent **20 % plus vite**. |
+| <img class="pv-icon" src="/icons/buildings/PavedRoad.webp" alt="" /> | **Route pavée** | 1 pierre par case | 10 s par case | <FireResistance lang="fr" id="paved-road" compact /> | Les habitants y marchent **35 % plus vite**. |
+| <img class="pv-icon" src="/icons/buildings/Bridge.webp" alt="" /> | **Pont** | 2 bûches par case | 2 s par case | <FireResistance lang="fr" id="bridge" compact /> | Traverse une rivière ou un lac ; on y marche 20 % plus vite. |
+| <img class="pv-icon" src="/icons/buildings/StoneBridge.webp" alt="" /> | **Pont de pierre** | 2 pierres par case | 2 s par case | <FireResistance lang="fr" id="stone-bridge" compact /> | Traverse une rivière ou un lac ; on y marche 35 % plus vite. |
 
 Les habitants suivent les routes quand le trajet y gagne du temps. Une route qui arrive devant une porte se prolonge jusqu'à elle. Chaque case de route se détruit depuis sa propre fiche. Sur une route pavée, le bâtisseur s'agenouille et pose les **pavés un par un**.
 
@@ -76,6 +84,14 @@ Le **banc** est dans le menu Voiries ; les autres décorations sont derrière so
 
 - **Huit places assises** sur quatre bancs : l'énergie y remonte **deux fois plus vite**, comme sur un banc.
 - Le sapin du milieu suit les saisons et le vent, et les oiseaux s'y posent.
+
+#### La vie sur la place
+<NextVersion lang="fr" since="0.1.190" />
+
+- **Un sapin de Noël en hiver** : le premier habitant libre qui passe à côté, enfant ou adulte, pose ce qu'il porte et le décore en **10 secondes** : la guirlande, les lumières, les boules de bas en haut, puis l'étoile. La nuit, il éclaire la place.
+- **Rangé au printemps** : dès le premier jour, un passant retire les décorations en **9 secondes**. Si personne ne passe pendant 30 secondes, l'habitant libre le plus proche vient s'en charger.
+- **Elle se traverse comme une route pavée**, donc **35 % plus vite** que dans l'herbe. Seuls le sapin et les bancs se contournent.
+- **Les enfants viennent y jouer à chat**, en courant autour du sapin.
 
 <Model3D title="Bac à fleurs" src="flower-box" caption="Les fleurs s'ouvrent au printemps et tombent une à une en automne." />
 <BuildingFacts lang="fr" id="flower-box" />
@@ -100,17 +116,22 @@ Le **banc** est dans le menu Voiries ; les autres décorations sont derrière so
 <Model3D title="Parterre de fleurs" src="flower-bed" />
 <BuildingFacts lang="fr" id="flower-bed" />
 
-- **Décoratif.** Des fleurs dans un cercle de pierres, qui suivent les saisons. Il ne brûle pas.
+- **Décoratif.** Des fleurs dans un cercle de pierres, qui suivent les saisons.
 
 <Model3D title="Fontaine" src="fountain" />
 <BuildingFacts lang="fr" id="fountain" />
 
-- **Décorative.** Une grande fontaine au milieu d'une place pavée. Son eau coule, et **gèle en hiver** en même temps que les rivières. Elle ne brûle pas.
+- **Décorative.** Une grande fontaine au milieu d'une place pavée. Son eau coule, et **gèle en hiver** en même temps que les rivières.
+
+<NextVersion lang="fr" since="0.1.190" />
+
+- Ses pavés **se traversent comme une route pavée**, 35 % plus vite que dans l'herbe. Seuls le bassin et les quatre coins d'herbe se contournent.
+- Les enfants viennent y jouer à chat, autour du bassin.
 
 <Model3D title="Barrière" src="fence" />
 <BuildingFacts lang="fr" id="fence" />
 
-- Elle se trace en ligne, comme la haie. **Ni les bandits ni les habitants ne la traversent** : de quoi gagner du temps pendant une [attaque](/wiki/evenements/#lattaque-des-bandits). Laissez un passage à vos habitants, et attention, elle brûle.
+- Elle se trace en ligne, comme la haie. **Ni les bandits ni les habitants ne la traversent** : de quoi gagner du temps pendant une [attaque](/wiki/evenements/#lattaque-des-bandits). Laissez un passage à vos habitants.
 
 ## Habitation
 
@@ -205,14 +226,14 @@ Quatre statues de pierre, derrière le bouton **Sculptures** du menu Bâtiments 
 	caption="La neige s'y pose en hiver."
 />
 
-| | Statue | Rend un peu plus… |
-|---|---|---|
-| <img class="pv-icon" src="/icons/buildings/ZeborStatue.webp" alt="" /> | **Statue de Zebor** (touche U) | déiste |
-| <img class="pv-icon" src="/icons/buildings/ThumbStatue.webp" alt="" /> | **Statue de Mr Truth** | capitaliste |
-| <img class="pv-icon" src="/icons/buildings/ScholarStatue.webp" alt="" /> | **Statue de Solomonoff** | bayésien |
-| <img class="pv-icon" src="/icons/buildings/LibertyStatue.webp" alt="" /> | **Statue de la Liberté** | révolté |
+| | Statue | Rend un peu plus… | Résistance au feu |
+|---|---|---|---|
+| <img class="pv-icon" src="/icons/buildings/ZeborStatue.webp" alt="" /> | **Statue de Zebor** (touche U) | déiste | <FireResistance lang="fr" id="zebor-statue" compact /> |
+| <img class="pv-icon" src="/icons/buildings/ThumbStatue.webp" alt="" /> | **Statue de Mr Truth** | capitaliste | <FireResistance lang="fr" id="thumb-statue" compact /> |
+| <img class="pv-icon" src="/icons/buildings/ScholarStatue.webp" alt="" /> | **Statue de Solomonoff** | bayésien | <FireResistance lang="fr" id="scholar-statue" compact /> |
+| <img class="pv-icon" src="/icons/buildings/LibertyStatue.webp" alt="" /> | **Statue de la Liberté** | révolté | <FireResistance lang="fr" id="liberty-statue" compact /> |
 
-Chacune coûte **5 pierres**, occupe 2 × 2 cases, demande **17 s** de travail et se débloque avec l'**hôtel de ville**. Elles ne brûlent pas.
+Chacune coûte **5 pierres**, occupe 2 × 2 cases, demande **17 s** de travail et se débloque avec l'**hôtel de ville**. La première de chaque sorte compte aussi dans le [bonus d'opinions](/wiki/factions/#le-bonus-dopinions) de son courant.
 
 ## Nourriture
 
@@ -242,14 +263,14 @@ Chacune coûte **5 pierres**, occupe 2 × 2 cases, demande **17 s** de travail e
 <BuildingFacts lang="fr" id="ranger-cabin" />
 
 - **3 gardes forestiers** attachés au plus. Sa fiche compte les arbres du cercle.
-- Une jauge **« Arbres visés »** de sa fiche, de **50 à 150** (150 par défaut), règle la taille de la forêt : le cercle de travail grandit ou rétrécit avec elle pour garder la même densité (**30 cases** de rayon à 150 arbres, environ 24 à 100, 17 à 50).
+- Une jauge **« Arbres visés »** de sa fiche, de **50 à 100** (100 par défaut), règle la taille de la forêt : le cercle de travail grandit ou rétrécit avec elle pour garder la même densité (**30 cases** de rayon à 100 arbres, environ 21 à 50).
 - Ses gardes ramassent, coupent et **replantent** seulement dans le cercle, à un rythme qui dépend du nombre d'arbres par rapport aux arbres visés :
 
-| Arbres dans le cercle (150 visés) | Plantations avant la coupe suivante |
+| Arbres dans le cercle (100 visés) | Plantations avant la coupe suivante |
 |---|---|
-| Moins de 80 (un peu plus de la moitié des arbres visés) | 2 |
-| De 80 à 149 | 1 |
-| 150 et plus (les arbres visés) | aucune : ils coupent librement |
+| Moins de 53 (un peu plus de la moitié des arbres visés) | 2 |
+| De 53 à 99 | 1 |
+| 100 et plus (les arbres visés) | aucune : ils coupent librement |
 
 - Chaque plantation va là où il y a **le plus de place** entre les arbres : la forêt reste espacée, et un cercle vide se remplit depuis le milieu.
 

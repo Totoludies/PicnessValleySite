@@ -1,0 +1,36 @@
+---
+// Ce que vaut une caractéristique : vitesse, pratique pour gagner le point suivant, jours sans pratique avant d'en perdre un
+// (src/data/abilities.ts). Usage : <AbilityLevels lang="fr" />
+import type { Lang } from '../i18n';
+import { duration, forgetDays, number, practiceSeconds, speedOf } from '../data/abilities';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const VALUES = [1, 5, 8, 10, 12, 15, 18, 20];
+const text = {
+	fr: { value: 'Valeur', speed: 'Vitesse de travail', gain: 'Pratique pour le point suivant', loss: 'Un point perdu sans pratique en', never: 'jamais', max: 'maximum', normal: 'normale', days: 'jours' },
+	en: { value: 'Value', speed: 'Work speed', gain: 'Practice for the next point', loss: 'One point lost without practice in', never: 'never', max: 'maximum', normal: 'normal', days: 'days' },
+}[lang];
+const percent = (value: number) => Math.round((speedOf(value) - 1) * 100);
+const rows = VALUES.map((value) => {
+	const change = percent(value);
+	const gain = practiceSeconds(value);
+	const loss = forgetDays(value);
+	return {
+		value,
+		speed: change === 0 ? text.normal : `${change > 0 ? '+' : '−'}${Math.abs(change)} %`,
+		gain: gain === null ? text.max : duration(gain, lang),
+		loss: loss === null ? text.never : `${number(loss, lang)} ${text.days}`,
+	};
+});
+---
+
+<table>
+	<thead><tr><th>{text.value}</th><th>{text.speed}</th><th>{text.gain}</th><th>{text.loss}</th></tr></thead>
+	<tbody>
+		{rows.map((r) => <tr><td><strong>{r.value}</strong></td><td>{r.speed}</td><td>{r.gain}</td><td>{r.loss}</td></tr>)}
+	</tbody>
+</table>

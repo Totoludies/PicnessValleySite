@@ -26,6 +26,9 @@ Le site s'ouvre sur http://localhost:4321. `npm run build` produit le site final
 | Images du jeu (icônes, cadres, parchemin, illustration) | `node scripts/import-art.mjs` les recopie depuis le dépôt `Picness-Valley` voisin |
 | Captures du jeu (évènements, arbre, fenêtres) | `public/ui/screens/*.webp`, faites à la main dans la version navigateur |
 | Bâtiments : coûts, temps de construction, déblocages (tableau, fiches et Arbre des bâtiments) | `src/data/buildings.ts`, à tenir à jour avec `TownBuildingUnlocks` du jeu ; affichage : `BuildingTable`, `BuildingFacts`, `BuildingTree` et `BuildingPaths` dans `src/components/` |
+| Résistance au feu | Un bâtiment : son champ `fire` dans `src/data/buildings.ts` (0 = ne brûle jamais) ; habitants, bandits, arbres et décor : `src/data/fire.ts`. Tout le wiki suit : tableau et fiches des bâtiments, page Ressources, tableau des Évènements. Affichage : `FireResistance` et `FireTable` |
+| Caractéristiques des habitants (vitesse, progression, durée des travaux) | `src/data/abilities.ts` ; affichage : `AbilityTag`, `AbilityLevels` et `WorkTimes` ; règles de l'héritage : `caracteristiques.mdx` |
+| Encart « Bientôt dans le jeu » | `<NextVersion lang="fr" since="0.1.192" />` : il disparaît tout seul quand `GAME_VERSION` atteint cette version |
 | Phrases de Zebor (textes FR et EN, moment, extrait) | `src/data/zebor.ts` ; lecteur : `src/components/ZeborVoices.astro` |
 | Fiche en tête d'un évènement | `src/components/EventFacts.astro` |
 | Modèles 3D du wiki (`public/models/*.glb`) | `bash scripts/export-models.sh` les réexporte depuis les `.blend` du dépôt `Picness-Valley` (Blender 5.2, animations comprises) ; `Objet@x:y:z` y place une pièce que le jeu positionne par code (lanterne du lampadaire) |

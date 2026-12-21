@@ -6,6 +6,7 @@ sidebar:
 ---
 
 import Model3D from '../../../../components/Model3D.astro';
+import NextVersion from '../../../../components/NextVersion.astro';
 import ZeborVoices from '../../../../components/ZeborVoices.astro';
 
 The valley of Picness is guarded by **Zebor the dragon**. In exchange for the right to settle here, he demands to be fed human lives. If he is not satisfied, he will raze your village. It is up to you to organise your society so that your villagers agree to the ultimate sacrifice: that is what the [schools of thought](/en/wiki/factions/) are all about.
@@ -23,7 +24,7 @@ The valley of Picness is guarded by **Zebor the dragon**. In exchange for the ri
 | Start of year 2 | A finished [sacrifice square](/en/wiki/batiments/#general-buildings) | He [attacks](/en/wiki/evenements/#the-dragon-attack) |
 | One year later, then every year | A [meal](/en/wiki/evenements/#zebors-meal): 6, 12 or 20 % of the population depending on difficulty | He attacks |
 
-In return, he drives off [bandits](/en/wiki/evenements/#the-bandit-raid): he is the only one who can hurt them. All the rules and figures are on the [Events](/en/wiki/evenements/) page.
+In return, he drives off [bandits](/en/wiki/evenements/#the-bandit-raid): he is the only one who can hurt them, even if some of them [shoot at him](#his-card-and-health). All the rules and figures are on the [Events](/en/wiki/evenements/) page.
 
 ## He talks!
 Zebor comments on village life, with his voice and his bubbles. A sample, while he enjoys his meal:
@@ -38,15 +39,23 @@ Zebor has his own spot on the map, sometimes on top of a plateau. There he switc
 | Moment | Duration | What he does |
 |---|---|---|
 | **Idle** | 14 to 30 s | Sitting, he breathes, looks around, blinks, twitches his ears; the tip of his tail sweeps the ground. |
-| **Nap** | 25 to 50 s (4 times out of 10) | Curled up, head on the ground, eyes closed. |
+| **Nap** | 25 to 50 s (4 times out of 10) | Curled up, head on the ground, eyes closed. If he is wounded, he [regains his strength](#his-card-and-health). |
 | **Flight** | one or two laps | He crouches and leaps, then traces a **big figure eight** 24 m up, at 15 m/s, banking in the turns, and lands exactly where he was. |
 
 His flight always passes **over your villagers' starting point**. He follows the game speed: he stops when paused and races at ×20.
 
 ## His card and health
-A **left click** on Zebor opens his card, with his portrait, what he is doing and his **1000 health points**, ten times a villager's.
+<NextVersion lang="en" since="0.1.184" />
 
-He can die, but not yet in a normal game: only the developer mode (F12) hurts him. What happens next is described in [Zebor's death](/en/wiki/evenements/#zebors-death).
+A **left click** on Zebor opens his card, with his portrait, what he is doing ("He is watching over his valley.", "He is taking a nap and regaining his strength.") and his **1000 health points**, ten times a villager's.
+
+| What changes his health | Effect |
+|---|---|
+| The arrow of a [bandit archer](/en/wiki/evenements/#four-kinds-of-bandits) | −20 HP |
+| The stone of a slingshot bandit | −10 HP |
+| One second of nap | +5 HP |
+
+Your villagers do him no harm, and he does not heal while awake. At 0, **he dies for good**: what happens next is described in [Zebor's death](/en/wiki/evenements/#zebors-death).
 
 ## His size
 - Sitting, the top of his head is **11.7 m** high, two and a half times a house's height; 13.1 m with the horns and the top of the wings.

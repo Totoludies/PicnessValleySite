@@ -5,6 +5,8 @@ sidebar:
   order: 0
 ---
 
+import NextVersion from '../../../../components/NextVersion.astro';
+
 This page gathers the rules that keep your village alive (or not). Durations are given at ×1 speed: a **day lasts 5 minutes** and a **year 1 hour** (see [Seasons](/en/wiki/saisons/)).
 
 ## Health and death
@@ -16,8 +18,8 @@ Each villager has **100 health points**. They die when they reach 0, or when [Ze
 | Food **and** warmth below 30 % | −1.5 HP per second (3 times faster) | dead in just over a minute |
 | Food and warmth **at least 50 %** | +0.25 HP per second | full health in under 7 min |
 | In between | nothing changes | |
-| **On fire** | −20 HP, then −5 HP per second | about 16 s to reach water |
-| **Hit by a bandit** | −20 HP | dead on the fifth hit |
+| **Zebor's breath** | −60 HP, then −5 HP per second while they burn | about 8 s to reach water |
+| **Hit by a bandit** | −25 HP (club, sword), −20 HP (arrow), −10 HP (stone) | dead on the fifth blow of a club |
 
 On death, a message with a skull says why: "… has starved to death!", "… has frozen to death!", "… has been burned by the dragon!", "… was killed by a bandit!" or "… was devoured by Zebor!", and a skull bubble stays a few seconds above the body. The villager drops what they carried, collapses, and their body stays on the ground for a quarter of a year before fading away.
 
@@ -120,7 +122,7 @@ Every item has a weight, and every villager a carrying capacity:
 A pile that is too heavy is taken in several trips. Before dropping off, a villager with room left picks up the **nearest pile of the same item** (or picks another bush if they are a market gardener), up to 12 tiles away. The weight shows when hovering items and resource counters.
 
 ## Building
-A placed building becomes a building site: **clearing** (20 % of progress), **delivery** of materials (30 %), **construction** by a carpenter (50 %). Each building's cost and **building time** are on the [Buildings](/en/wiki/batiments/#all-buildings-at-a-glance) page, and the order to unlock them on the [Building tree](/en/wiki/arbre-des-batiments/). A destroyed building leaves half of its materials on the ground; fields, roads and bridges give nothing back. A **burnt** building only leaves ashes.
+A placed building becomes a building site: **clearing** (20 % of progress), **delivery** of materials (30 %), **construction** by a carpenter (50 %). Each building's cost and **building time** are on the [Buildings](/en/wiki/batiments/#all-buildings-at-a-glance) page, and the order to unlock them on the [Building tree](/en/wiki/arbre-des-batiments/). Clearing goes at the pace of the villager's **Discipline**, construction at that of their **Dexterity** (see [Abilities](/en/wiki/caracteristiques/)). A destroyed building leaves half of its materials on the ground; fields, roads and bridges give nothing back. A **burnt** building only leaves ashes; its [fire resistance](/en/wiki/evenements/#fire-resistance) says how many hits of fire it takes before it catches fire.
 
 ## Moving around
 | Ground | Walking speed |
@@ -129,8 +131,14 @@ A placed building becomes a building site: **clearing** (20 % of progress), **de
 | Dirt road, wooden bridge | +20 % |
 | Paved road, stone bridge | +35 % |
 | Logistician pushing their wheelbarrow, on top | +50 % |
+| Carrier or logistician at work, on top | from −70 % to +70 % depending on their [agility](/en/wiki/caracteristiques/) |
 
 Villagers take a detour along roads as soon as it saves a little time, walk down the middle, go around buildings and do not cross fields. They enter buildings through the door.
+
+### Crossing squares and fountains
+<NextVersion lang="en" since="0.1.190" />
+
+The paving of a finished [town square](/en/wiki/batiments/#life-on-the-square) or **fountain** is as good as a paved road: your villagers walk **35 % faster** on it and cut across. They only go around the square's fir and benches, and the fountain's basin and four grass corners.
 
 ## Couples and births
 Villagers become couples, share a house and have children: details are on the [Villagers](/en/wiki/habitants/#couples-and-families) page.
@@ -145,6 +153,11 @@ Each villager has **100 opinion points**, shared between the four [schools of th
 
 These points are taken from another school, at random. A "+3 %" bubble with the school's emblem shows them for 3 seconds. Opinion decides whether an adult [accepts to be sacrificed](/en/wiki/evenements/#who-accepts).
 
+### The opinion bonus
+<NextVersion lang="en" since="0.1.175" />
+
+Each school also has a **bonus** for the whole village: **+1** per adult of this school, **+1** if the mayor belongs to it, and **+1** if its sculpture is finished, only once per village. It is shown at the top left of the [Building tree](/en/wiki/arbre-des-batiments/) and has **no effect yet**. Details are on the [Schools of thought](/en/wiki/factions/#the-opinion-bonus) page.
+
 ## Difficulty
 Picked on the **New game** screen, it sets three sensitivities and two threats. For sensitivities, 100 % is the game's original speed.
 
@@ -156,6 +169,11 @@ Picked on the **New game** screen, it sets three sensitivities and two threats. 
 | Custom | your choice | your choice | your choice | your choice | your choice |
 
 Cold sensitivity slows warmth loss, hunger sensitivity food loss, fatigue sensitivity energy spent. Resting does not change. The **dragon's appetite** is the share of the population Zebor asks for at each meal, rounded up; **bandits** is the size of their band compared with your population, rounded down.
+
+### Starting villagers
+<NextVersion lang="en" since="0.1.177" />
+
+Difficulty also picks your first villagers: **5 Deists** on Easy, **3 Deists and 1 at random** on Normal, **4 at random** on Hard, and whoever you like on Custom. Details are on the [First steps](/en/wiki/bien-demarrer/#starting-villagers) page.
 
 ## The blood price
 The valley is guarded by the dragon **[Zebor](/en/wiki/dragon/)**, and your villagers belong to four **[schools of thought](/en/wiki/factions/)**. He protects you from bandits, but demands a sacrifice square, then a meal **every year**: willing adults, chosen by you. With no square or no meal, he burns the village. All the rules are on the [Events](/en/wiki/evenements/) page.

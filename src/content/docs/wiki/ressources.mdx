@@ -5,7 +5,9 @@ sidebar:
   order: 4
 ---
 
+import FireResistance from '../../../components/FireResistance.astro';
 import Model3D from '../../../components/Model3D.astro';
+import NextVersion from '../../../components/NextVersion.astro';
 
 Le compteur en haut à gauche de l'écran montre ce que contient le village : pierre, bûches, bois de chauffe et une seule case **Nourriture** <img class="pv-res" src="/icons/items/food.webp" alt="" />, qui additionne les calories de tous les aliments stockés (100 calories = 1). Au survol, une petite fenêtre détaille chaque aliment.
 
@@ -29,6 +31,10 @@ Sans stockage ni chantier qui ait de la place, baies, pierres et bûches sont **
 :::
 
 ## Sur la carte
+Chaque élément a une **résistance au feu** : le nombre de coups de feu de Zebor avant qu'il s'enflamme, 0 s'il ne brûle pas (voir [Évènements](/wiki/evenements/#la-résistance-au-feu)).
+
+<NextVersion lang="fr" since="0.1.192" />
+
 ### Arbres
 <Model3D
 	title="Arbre"
@@ -41,6 +47,9 @@ Sans stockage ni chantier qui ait de la place, baies, pierres et bûches sont **
 
 Un arbre adulte abattu donne **5 bûches**, laissées au sol dans le sens de sa chute puis rangées. Les jeunes arbres grandissent pendant **un an** avant de pouvoir être coupés. Un nouveau jeune arbre pousse au début de chaque été.
 
+<FireResistance lang="fr" element="tree" />
+<FireResistance lang="fr" element="young-tree" />
+
 ### Rochers
 <Model3D title="Rocher" src="rock" caption="En hiver, la pierre blanchit et des calottes de neige poussent sur le dessus." />
 
@@ -51,6 +60,8 @@ Un arbre adulte abattu donne **5 bûches**, laissées au sol dans le sens de sa 
 | Petit | 1 |
 
 Chaque récolte donne 1 pierre, et le rocher **rapetisse** à mesure qu'on le casse. Il disparaît quand il est vide.
+
+<FireResistance lang="fr" element="rock" />
 
 ### Carrières
 <Model3D
@@ -70,6 +81,10 @@ Chaque récolte donne 1 pierre, et le rocher **rapetisse** à mesure qu'on le ca
 | <img class="pv-icon" src="/icons/quarries/crystal-quarry.webp" alt="" /> | **Cristaux** | 2 | 1 cristal par trajet |
 
 Une carrière ne se casse pas à la pioche : il faut y construire une [mine](/wiki/batiments/#ressources), débloquée par l'hôtel de ville, puis y attacher **deux mineurs**. Elle ne s'épuise **jamais**. Le fer et les cristaux se rangent dans la petite aire de stockage ; ils n'ont pas encore d'usage.
+
+<FireResistance lang="fr" element="quarry" />
+
+La **mine** posée dessus, elle, peut brûler : sa résistance est sur la page [Bâtiments](/wiki/batiments/#ressources).
 
 <Model3D
 	title="Fer et cristaux"
@@ -93,6 +108,8 @@ Une carrière ne se casse pas à la pioche : il faut y construire une [mine](/wi
 - Depuis sa fenêtre, un buisson peut être **déraciné** (bouton « Extraire la souche ») : un cueilleur rapporte une souche à la cabane du maraîcher.
 - Depuis la fiche d'une cabane du maraîcher, **« Planter un buisson »** pose de nouveaux buissons dans son cercle. Ils naissent sans baies.
 
+<FireResistance lang="fr" element="bush" />
+
 ### Champignons
 <Model3D title="Champignons" src="mushrooms" caption="Une touffe de champignons, à ramasser avant l'hiver." />
 
@@ -101,10 +118,14 @@ Une carrière ne se casse pas à la pioche : il faut y construire une [mine](/wi
 - Au début de l'hiver, les touffes qui restent **pourrissent**.
 - Les champignons se rangent dans les maisons et le petit cellier.
 
+<FireResistance lang="fr" element="mushrooms" />
+
 ### Herbe haute
 <Model3D title="Herbe haute" src="tall-grass" caption="Verte au printemps et en été, jaune en automne, couchée sous la neige en hiver." />
 
 Des touffes d'herbe haute décorent la carte. Elles bougent avec le vent et suivent les saisons, sans se récolter.
+
+<FireResistance lang="fr" element="grass" />
 
 ### Rivières et lacs
 Des rivières et des lacs traversent certaines cartes. On les franchit par des [ponts](/wiki/batiments/#voiries). En plein hiver, une rivière entièrement gelée se traverse à pied. Un habitant en feu y plonge pour s'éteindre.

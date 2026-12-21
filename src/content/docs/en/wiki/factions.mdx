@@ -6,10 +6,11 @@ sidebar:
 ---
 
 import Model3D from '../../../../components/Model3D.astro';
+import NextVersion from '../../../../components/NextVersion.astro';
 
 As your village grows, you must make sure that enough of your villagers are ready to sacrifice themselves to appease the dragon [Zebor](/en/wiki/dragon/). But everyone sees the world their own way: your villagers belong to **four schools of thought**.
 
-Each school has its **colour**, its **emblem** and its **outfit**. A villager is born into one of the four, at random, then their opinion **can change**. Capitalists are the "Liberals" of the home page. The **Statistics** page of the population window (**F4**) shows the share of living villagers in each school.
+Each school has its **colour**, its **emblem** and its **outfit**. A villager is born into one of the four, at random, with slightly better odds for [their parents' school](/en/wiki/caracteristiques/#school-of-thought), then their opinion **can change**. Capitalists are the "Liberals" of the home page. The **Statistics** page of the population window (**F4**) shows the share of living villagers in each school.
 
 <div class="pv-factions">
 	<div class="pv-faction pv-faction--deists">
@@ -102,7 +103,7 @@ The village can have **one mayor**, chosen among the adults. You need a finished
 The chosen villager walks to the door and becomes mayor on arrival. They keep their job and wear a purple sash. Choosing someone else replaces them.
 
 ### Sermons
-When the mayor passes within **2.5 m** of a villager **from another school**, they stop and give them a 3-second sermon: the villager gains **3 points** of the mayor's school. The mayor then rests for 10 seconds, and does not preach to the same villager again for 60 seconds.
+When the mayor passes within **2.5 m** of a villager **from another school**, they stop and give them a sermon: the villager gains **3 points** of the mayor's school. The sermon takes 3 seconds for a mayor with 10 in [Intelligence](/en/wiki/caracteristiques/), 1.8 seconds with 20, 10 seconds with 1. The mayor then rests for 10 seconds, and does not preach to the same villager again for 60 seconds.
 
 :::tip[Choose well]
 A Deist mayor prepares Zebor's next meal. A Rebel mayor takes you away from itâ€¦ until the dragon gets hungry.
@@ -111,6 +112,23 @@ A Deist mayor prepares Zebor's next meal. A Rebel mayor takes you away from itâ€
 ### Other duties
 - **The alarm**: when the dragon or bandits attack, the mayor runs to ring the town hall's bell (see [Events](/en/wiki/evenements/#the-mayors-alarm)).
 - **The flags** of the village take the colour of the mayor's school; they are white without a mayor.
+
+## The opinion bonus
+<NextVersion lang="en" since="0.1.175" />
+
+Each school also has an **opinion bonus**, which measures its weight in the whole village. All four are shown at the top left of the [Building tree](/en/wiki/arbre-des-batiments/) window; hover over one to see where its points come from.
+
+| What counts | Bonus |
+|---|---|
+| Each **adult** of this school | +1 |
+| The **mayor**, if they belong to this school | +1, on top of their point as an adult |
+| This school's **[sculpture](/en/wiki/batiments/#sculptures)**, once finished | +1, only once per village |
+
+Children and building sites do not count. For example, six Deist adults including the mayor, and two Zebor statues, give a bonus of **+8**: 6 adults, 1 mayor and 1 sculpture.
+
+:::note
+This bonus **has no effect in the game yet**: for now, it is only there to be read.
+:::
 
 ## Strategies
 Each community has its strengths and weaknesses. Several strategies are possible: specialise in one faction or combine communities. Apart from the sacrifice, a villager's school does not change the way they work yet.
