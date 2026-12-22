@@ -5,8 +5,6 @@ sidebar:
   order: 0
 ---
 
-import NextVersion from '../../../../components/NextVersion.astro';
-
 This page gathers the rules that keep your village alive (or not). Durations are given at ×1 speed: a **day lasts 5 minutes** and a **year 1 hour** (see [Seasons](/en/wiki/saisons/)).
 
 ## Health and death
@@ -53,7 +51,7 @@ Warmth follows the **temperature** the villager feels:
 
 - In their house, they feel the house's temperature: the outdoor one, plus **5 °C** in a simple house or **8 °C** in a [stone house](/en/wiki/batiments/#housing), plus 10 °C while the fire burns.
 - Near a lit **campfire** (8 tiles), they also gain 10 °C; a cold villager comes to warm up there, hands held out.
-- **Wet** from the rain, they feel up to 4 °C colder and lose warmth faster. They dry at home, faster if the fire burns, or outdoors in dry weather.
+- **Wet** from the rain, or when coming out of the water, they feel up to 4 °C colder and lose warmth faster. They dry at home, faster if the fire burns, or outdoors in dry weather.
 
 ### Resting and sleeping
 | Situation | Energy |
@@ -110,8 +108,8 @@ Every item has a weight, and every villager a carrying capacity:
 
 | Item | Weight |
 |---|---|
-| Log, stone, iron, crystal, stump | 2 kg |
-| Potato, berry, mushroom, firewood | 1 kg |
+| Log, stone, stump | 2 kg |
+| Iron, crystal, potato, berry, mushroom, firewood | 1 kg |
 
 | Villager | Capacity |
 |---|---|
@@ -124,6 +122,9 @@ A pile that is too heavy is taken in several trips. Before dropping off, a villa
 ## Building
 A placed building becomes a building site: **clearing** (20 % of progress), **delivery** of materials (30 %), **construction** by a carpenter (50 %). Each building's cost and **building time** are on the [Buildings](/en/wiki/batiments/#all-buildings-at-a-glance) page, and the order to unlock them on the [Building tree](/en/wiki/arbre-des-batiments/). Clearing goes at the pace of the villager's **Discipline**, construction at that of their **Dexterity** (see [Abilities](/en/wiki/caracteristiques/)). A destroyed building leaves half of its materials on the ground; fields, roads and bridges give nothing back. A **burnt** building only leaves ashes; its [fire resistance](/en/wiki/evenements/#fire-resistance) says how many hits of fire it takes before it catches fire.
 
+### Damage and repairs
+Each building has its own **health points**, from 10 for a field to 2000 for the town hall. Bandits and Zebor's fire bring them down: below **half**, the building no longer works and its residents leave; at **0**, it collapses and everything is lost. A button on its card has it **repaired**, for some of its materials. The states and the costs are on the [Buildings](/en/wiki/batiments/#health-and-repairs) page.
+
 ## Moving around
 | Ground | Walking speed |
 |---|---|
@@ -135,9 +136,12 @@ A placed building becomes a building site: **clearing** (20 % of progress), **de
 
 Villagers take a detour along roads as soon as it saves a little time, walk down the middle, go around buildings and do not cross fields. They enter buildings through the door.
 
-### Crossing squares and fountains
-<NextVersion lang="en" since="0.1.190" />
+### A villager who is stuck
+A villager **only acts where they can walk to**. Cut off from the village by a river, or shut in between a wall and a building, they only work, eat and warm up with what they can reach. They wander around the place where they are stuck, sleep outside, and may end up hungry or cold. **No message warns you.**
 
+They set off again as soon as there is a way through: a [bridge](/en/wiki/batiments/#roads), a [frozen](/en/wiki/saisons/) river, a fence or a building removed.
+
+### Crossing squares and fountains
 The paving of a finished [town square](/en/wiki/batiments/#life-on-the-square) or **fountain** is as good as a paved road: your villagers walk **35 % faster** on it and cut across. They only go around the square's fir and benches, and the fountain's basin and four grass corners.
 
 ## Couples and births
@@ -154,9 +158,7 @@ Each villager has **100 opinion points**, shared between the four [schools of th
 These points are taken from another school, at random. A "+3 %" bubble with the school's emblem shows them for 3 seconds. Opinion decides whether an adult [accepts to be sacrificed](/en/wiki/evenements/#who-accepts).
 
 ### The opinion bonus
-<NextVersion lang="en" since="0.1.175" />
-
-Each school also has a **bonus** for the whole village: **+1** per adult of this school, **+1** if the mayor belongs to it, and **+1** if its sculpture is finished, only once per village. It is shown at the top left of the [Building tree](/en/wiki/arbre-des-batiments/) and has **no effect yet**. Details are on the [Schools of thought](/en/wiki/factions/#the-opinion-bonus) page.
+Each school also has a **bonus** for the whole village: **+1** per adult of this school, **+1** if the mayor belongs to it, and **+1** if its sculpture is finished and in working order, only once per village. It is shown at the top left of the [Building tree](/en/wiki/arbre-des-batiments/) and has **no effect yet**. Details are on the [Schools of thought](/en/wiki/factions/#the-opinion-bonus) page.
 
 ## Difficulty
 Picked on the **New game** screen, it sets three sensitivities and two threats. For sensitivities, 100 % is the game's original speed.
@@ -168,12 +170,10 @@ Picked on the **New game** screen, it sets three sensitivities and two threats. 
 | Hard | 100 % | 100 % | 100 % | 20 % | 100 % |
 | Custom | your choice | your choice | your choice | your choice | your choice |
 
-Cold sensitivity slows warmth loss, hunger sensitivity food loss, fatigue sensitivity energy spent. Resting does not change. The **dragon's appetite** is the share of the population Zebor asks for at each meal, rounded up; **bandits** is the size of their band compared with your population, rounded down.
+Cold sensitivity slows warmth loss, hunger sensitivity food loss, fatigue sensitivity energy spent. Resting does not change. The **dragon's appetite** is the share of the population Zebor asks for at each meal, rounded up (from the third meal on, he wants [a few more](/en/wiki/evenements/#how-many-villagers)); **bandits** is the size of their band compared with your population, rounded down.
 
 ### Starting villagers
-<NextVersion lang="en" since="0.1.177" />
-
 Difficulty also picks your first villagers: **5 Deists** on Easy, **3 Deists and 1 at random** on Normal, **4 at random** on Hard, and whoever you like on Custom. Details are on the [First steps](/en/wiki/bien-demarrer/#starting-villagers) page.
 
 ## The blood price
-The valley is guarded by the dragon **[Zebor](/en/wiki/dragon/)**, and your villagers belong to four **[schools of thought](/en/wiki/factions/)**. He protects you from bandits, but demands a sacrifice square, then a meal **every year**: willing adults, chosen by you. With no square or no meal, he burns the village. All the rules are on the [Events](/en/wiki/evenements/) page.
+The valley is guarded by the dragon **[Zebor](/en/wiki/dragon/)**, and your villagers belong to four **[schools of thought](/en/wiki/factions/)**. He protects you from bandits, but demands a sacrifice square, then a meal **every 8 to 12 days**: willing adults, chosen by you. With no square or no meal, he burns the village. All the rules are on the [Events](/en/wiki/evenements/) page.

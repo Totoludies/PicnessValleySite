@@ -5,8 +5,6 @@ sidebar:
   order: 1
 ---
 
-import NextVersion from '../../../../components/NextVersion.astro';
-
 ## The start
 A new game starts at 6 am, on the first day of spring, with **a few villagers** (see [Starting villagers](#starting-villagers)), placed near the map's starting flag. **No buildings, no resources.** At first, the building bar, on the left of the screen, only offers **three buildings**: the dirt road, the simple house and the small storage area. The others are unlocked by building, as shown in the [Building tree](/en/wiki/arbre-des-batiments/).
 
@@ -22,8 +20,6 @@ On the **New game** screen, pick the map (**Classic**) then the difficulty:
 The **dragon's appetite** is the share of villagers Zebor demands at each [meal](/en/wiki/evenements/#zebors-meal); the **bandits** attack with a band equal to that share of your population. Details are on the [Game mechanics](/en/wiki/mecaniques/#difficulty) page.
 
 ### Starting villagers
-<NextVersion lang="en" since="0.1.177" />
-
 Difficulty also decides your first villagers and their [school of thought](/en/wiki/factions/). The **New game** screen shows them:
 
 | Difficulty | Starting villagers |
@@ -41,23 +37,43 @@ Difficulty also decides your first villagers and their [school of thought](/en/w
 ## The tutorial
 The game opens paused: [Zebor](/en/wiki/dragon/) the dragon welcomes you to his valley and sets his condition, **a sacrifice square within two years**. You can skip his [speech](/en/wiki/bulles-de-zebor/). The tutorial window comes next: **"OK"** starts it, **"No need"** resumes the game.
 
+A **checkbox plank**, at the bottom left of the screen, opens and closes it at any time: it picks up where you left off.
+
 The tutorial is shown at the top left of the screen, one step at a time. The buttons to use are circled in yellow, and each goal ticks itself off when you reach it.
 
 | Step | Goals |
 |---|---|
+| Welcome | Spot the tutorial plank, then **"Skip"**. |
 | 1 | Start the game at normal speed (Play button). |
 | 2 | Move the camera, zoom and rotate the camera (hold right click). |
 | 3 | Select a villager. |
-| 4 | Send your villagers to cut wood and gather 15 logs. |
+| 4 | Send your villagers to cut wood and gather 15 logs; those already stored count. |
 | 5 | Place the building site of a Simple House. |
-| 6 | Prepare the ground, bring the resources, have a carpenter and finish the house. |
+| 6 | Prepare the ground, bring the resources, have a carpenter and finish the house. If you already have one, steps 5 and 6 are done. |
 | 7 | Pick berries. |
 | 8 | Build a Small Storage Area. |
 | 9 | Build a Woodcutting Workshop, have a woodcutter and some firewood. |
 | 10 | Lay out and build a dirt road. |
-| 11 | Open the jobs window. |
+| 11 | Open the jobs window, read how it works, then close it. |
 
-Fireworks celebrate the end of the tutorial. The cross closes it at any time.
+Fireworks celebrate the end of the tutorial. The cross closes it too.
+
+### The short tutorials
+Other explanations open by themselves as you play, **once per game**, even if the tutorial is closed:
+
+| When | What it explains |
+|---|---|
+| First Market Gardener's Hut | The work circle, the padlock, planting a bush again |
+| First Ranger's Cabin | Target trees, rangers |
+| Second house | Choosing a villager's house, the fireplace, renaming |
+| Third house | [Housing management](/en/wiki/habitants/#choosing-a-villagers-house) |
+| First meal announced | The card of the [sacrifice square](/en/wiki/evenements/#getting-ready-for-the-next-meal) |
+| 10 minutes of play | The list of villagers |
+| 20 minutes of play | The [map views](/en/wiki/commandes/#map-views) |
+| 20 road tiles | Walking on roads, demolishing and cancelling |
+| First town hall | Choosing a [mayor](/en/wiki/factions/#the-mayor) |
+| First statue | The circle of influence |
+| 5 buildings | The [building tree](/en/wiki/arbre-des-batiments/) |
 
 ## The first minutes
 The tutorial follows this path; here is why:
@@ -67,7 +83,7 @@ The tutorial follows this path; here is why:
 3. **Feed them.** Have the berries picked from the bushes and store them: a [Small Storage Area](/en/wiki/batiments/#storage), then the Small Cellar it unlocks.
 4. **Get ready for winter.** Firewood comes from the [Woodcutting Workshop](/en/wiki/batiments/), which splits logs. A year lasts only one hour at normal speed, and winter drops below zero.
 5. **Think of Zebor.** He comes to see his [sacrifice square](/en/wiki/batiments/#general-buildings) at the start of year 2, after two hours of play: your first house unlocks it, and you need **10 stones**. Without it, he burns the village.
-6. **Expect bandits** from the spring of year 1: houses to hide in are worth more than a camp under the stars.
+6. **Expect bandits** from the spring of year 1: houses to hide in are worth more than a camp under the stars. If they find nobody, they turn on the walls: remember to [repair](/en/wiki/batiments/#health-and-repairs) afterwards.
 
 :::tip
 The population window (**F3** for jobs) spreads your villagers across jobs in a few clicks.

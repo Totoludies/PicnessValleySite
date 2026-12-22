@@ -1,6 +1,6 @@
 ---
 title: Buildings
-description: All of Picness Valley's buildings, with their cost, building time, what unlocks them, their shortcut and role, and their 3D models.
+description: All of Picness Valley's buildings, with their cost, building time, fire resistance, health points, what unlocks them, their shortcut and role, and their 3D models.
 sidebar:
   order: 3
 ---
@@ -9,7 +9,6 @@ import Model3D from '../../../../components/Model3D.astro';
 import BuildingTable from '../../../../components/BuildingTable.astro';
 import BuildingFacts from '../../../../components/BuildingFacts.astro';
 import FireResistance from '../../../../components/FireResistance.astro';
-import NextVersion from '../../../../components/NextVersion.astro';
 
 Buildings are placed from the **building bar**, in the middle of the left edge of the screen: hover a category to see its buildings, or press the building's **key** (the same key puts the tool away). The 3D models on this page are the game's own: drag them with the mouse to turn them.
 
@@ -28,11 +27,15 @@ These are the work times the game shows when you hover the button, for **one vil
 They are for a villager with **10** in the [ability](/en/wiki/caracteristiques/) that counts: Discipline for the ground, Dexterity for the building. **Demolition** takes half the time and gives back half of the materials.
 :::
 
+**Two buildings have their own time**, ground included: **2 min** for the town hall and **1 min 20 s** for the sacrifice square, whose tiles are prepared faster than the others.
+
 :::note[How to read the fire resistance]
 In the **Fire** column and on each card, it is the **number of hits** of Zebor's fire before the building catches fire: with 3, it burns on the third. After **30 seconds** without a new hit, the count starts again from zero. At **0**, it never burns. A building site has the same resistance as the finished building. The full rules are in [Events](/en/wiki/evenements/#fire-resistance).
 :::
 
-<NextVersion lang="en" since="0.1.192" />
+:::note[How to read the health points]
+The **HP** column tells how sturdy the building is. Below **half**, it no longer works; at **0**, it collapses: see [Health and repairs](#health-and-repairs). For a hedge or a fence, it is the value of **one tile**; a field has 10 HP whatever its size. A building site has the HP of the finished building. Roads and bridges have none.
+:::
 
 ## From building site to building
 A placed building becomes a **building site**, which goes through three stages. Its card shows the progress ("Construction: N %") and one gauge per material to bring. The building's transparent ghost stays visible during clearing and delivery, then disappears when construction starts: only the rising building is shown.
@@ -53,9 +56,28 @@ A placed building becomes a **building site**, which goes through three stages. 
 
 When a site is finished, a "Construction finished" message shows the building's icon; clicking it takes the camera there. A second message announces the buildings it unlocked.
 
+Houses, the Ranger's Cabin, the Market Gardener's Hut and the town hall have a **door that opens** for each villager, with a faint creak, then closes behind them.
+
+### Health and repairs
+Bandits and Zebor's fire **damage buildings**. Each building's card shows a health bar, and the **Health** view shows them all at once (see [Controls](/en/wiki/commandes/#map-views)).
+
+| State | Health | What happens |
+|---|---|---|
+| **Good condition** | 100 % | Nothing to report. |
+| **Damaged** | 99 to 50 % | Dirt, cracks, then holes, but everything works. |
+| **Badly damaged** | 49 to 20 % | Pieces have fallen off. The building **no longer works**: its residents leave, even with bandits around, and so do its miners. |
+| **Almost destroyed** | 19 to 1 % | A ruin: hardly anything is left standing. |
+| **Destroyed** | 0 | It collapses. Its materials and its stock are **lost**. |
+
+- **Repairing**: the hammer button at the end of the health bar calls the carpenters, or free villagers. A second click cancels.
+- **What it costs**: half of the building's materials and 65 % of its building time, in proportion to the health lost. A simple house at 45 % needs **5 logs and 20 s** of work; at 15 %, **7 logs and 30 s**. A field only needs time.
+- Each material put in place gives back a share of the health. Above **half**, the building works again and its residents can come back.
+- The **Dexterity** of the villagers repairing it sets their speed. They wait for a fire to end. A building site is never repaired: once finished, the building is as good as new.
+- A badly damaged storage keeps its contents, but **no longer gives them out**: have a second one so that you can repair it.
+
 ### Suspend, destroy, burn
-- Each building can be **suspended** from its card (green tick or red cross): its tasks stop and its residents lose their home. A parchment marked with a cross then floats above it.
-- It can be **destroyed** from its card, or over an area with the **Destroy** button, at the bottom of the building bar. **Carpenters** come to take it down **piece by piece**; it leaves **half of its materials** on the ground, rounded up. Its contents are lost. Fields, building sites, roads and bridges vanish at once and give nothing back.
+- Each building can be **suspended** from its card (green tick or red cross): its tasks stop and its residents lose their home. A parchment marked with a cross then floats above it. A suspended building site picks up where it left off.
+- It can be **destroyed** from its card, or over an area with the **Destroy** button, at the bottom of the building bar. Right next to it, the **Cancel demolition** button draws a **green** zone around what you want to keep: even a demolition already under way stops. **Carpenters** come to take it down **piece by piece**; it leaves **half of its materials** on the ground, rounded up. Its contents are lost. Fields, building sites, roads and bridges vanish at once and give nothing back.
 - A building on **fire** collapses after 25 seconds and gives nothing back (see [Events](/en/wiki/evenements/#fires)). It catches fire after as many hits as its **fire resistance**, given in the table and on each card of this page; those at 0 never burn.
 
 ## Roads
@@ -86,8 +108,6 @@ The **bench** is in the Roads menu; the other decorations are behind its **Decor
 - The fir in the middle follows the seasons and the wind, and birds land on it.
 
 #### Life on the square
-<NextVersion lang="en" since="0.1.190" />
-
 - **A Christmas tree in winter**: the first free villager who walks past, child or adult, puts down what they carry and decorates it in **10 seconds**: the garland, the lights, the balls from bottom to top, then the star. At night, it lights up the square.
 - **Tidied away in spring**: from the first day, a passer-by takes the decorations off in **9 seconds**. If nobody walks past for 30 seconds, the closest free villager comes to do it.
 - **It is crossed like a paved road**, so **35 % faster** than grass. Only the fir and the benches have to be walked around.
@@ -123,15 +143,14 @@ The **bench** is in the Roads menu; the other decorations are behind its **Decor
 
 - **Decorative.** A great fountain in the middle of a paved square. Its water flows, and **freezes in winter** together with the rivers.
 
-<NextVersion lang="en" since="0.1.190" />
-
 - Its paving **is crossed like a paved road**, 35 % faster than grass. Only the basin and the four grass corners have to be walked around.
 - Children come and play tag there, around the basin.
+- **It puts out burning villagers**: they jump into the basin if it is closer than the river. Not in winter, when it is frozen, nor if the fountain is in ruins.
 
 <Model3D title="Fence" src="fence" />
 <BuildingFacts lang="en" id="fence" />
 
-- It is drawn in a line, like the hedge. **Neither bandits nor villagers can cross it**: a way to buy time during a [raid](/en/wiki/evenements/#the-bandit-raid). Leave a gap for your villagers.
+- It is drawn in a line, like the hedge. **Neither bandits nor villagers can cross it**: a way to buy time during a [raid](/en/wiki/evenements/#the-bandit-raid). But if it closes off the whole village, the bandits **break** it to get in. Leave a gap for your villagers.
 
 ## Housing
 
@@ -151,7 +170,7 @@ The **bench** is in the Roads menu; the other decorations are behind its **Decor
 - Houses up to **5 villagers**. This is where they eat, warm up, rest and sleep, and where babies are born.
 - Holds **5 firewood and 5 food** in total.
 - **Heating**: its walls always keep it **5 °C** warmer than outside. When it is below **9 °C**, the house lights one firewood, which burns for **12 hours** and warms it by another **10 °C**. The chimney smokes and the windows glow at night. The lighting temperature is set on the card, from −30 to 40 °C.
-- Each house has a **name** ("Simple House #1"…), changed with a click on the quill. Its card lists its residents, with a cross to **evict** one and a **"…"** button that opens the [Houses window](/en/wiki/habitants/#choosing-a-villagers-house) to move them.
+- Each house has a **name** ("Simple House #1"…), changed with a click on the quill. Its card lists its residents, with a cross to **evict** one and a **"…"** button that opens the [Houses window](/en/wiki/habitants/#choosing-a-villagers-house) to move them. A house you have renamed keeps its name when it is upgraded.
 - In winter, snow covers the thatch in patches, with icicles along the roof.
 
 <Model3D title="Stone House" src="stone-house" />
@@ -201,10 +220,11 @@ The **bench** is in the Roads menu; the other decorations are behind its **Decor
 <BuildingFacts lang="en" id="sacrifice-square" />
 
 - **The most important building of your village**: [Zebor](/en/wiki/dragon/) gives you **two years** to build it. Without it, he attacks the village (see [Events](/en/wiki/evenements/#zebors-visit)).
-- This is where he lands every year for his meal. If you destroy it, he lets you know.
-- With its 144 tiles, it is by far the longest building site: put several villagers on it. Its **two lanterns** light up at night.
+- This is where he lands for each of his meals. If you destroy it, he lets you know. Badly damaged, it counts as **missing**: repair it before the meal.
+- **Its card prepares the next sacrifice**: its number, how many villagers he wants, the time left and an estimate of your volunteers, school by school (see [Events](/en/wiki/evenements/#zebors-meal)).
+- With its 144 tiles, it is the largest building site in the game: put several villagers on it. Its **two lanterns** light up at night, and a road reaching the front of its entrance extends up to the threshold.
 
-<Model3D title="Logistics Center" src="logistics-center" />
+<Model3D title="Small Logistics Center" src="logistics-center" />
 <BuildingFacts lang="en" id="logistics-center" />
 
 - **Stores nothing**: it is the home of the **logisticians**, **two at most**, one per wheelbarrow. Right-clicking it assigns the selected villagers there; its card lists them.
@@ -235,6 +255,8 @@ Four stone statues, behind the **Sculptures** button of the General Buildings me
 
 Each one costs **5 stones**, takes up 2 × 2 tiles, needs **17 s** of work and is unlocked by the **town hall**. The first of each kind also counts in the [opinion bonus](/en/wiki/factions/#the-opinion-bonus) of its school.
 
+Badly damaged, a statue no longer influences anyone and no longer gives a bonus.
+
 ## Food
 
 <BuildingFacts lang="en" id="potato-field" />
@@ -252,11 +274,15 @@ Each one costs **5 stones**, takes up 2 × 2 tiles, needs **17 s** of work and i
 
 ## Resources
 
+:::tip[Your workplaces have a name and a padlock]
+Each hut, workshop, mine or logistics centre has a name ("Iron Mine #1"…), changed with a click on the quill of its card, like a house. Next to each of its workers, a **padlock** keeps their place for them: see [Jobs](/en/wiki/metiers/#keeping-a-villager-at-their-post).
+:::
+
 <Model3D title="Mine" src="stone-mine" caption="The mine entrance, placed against a quarry." />
 <BuildingFacts lang="en" id="stone-mine" />
 
 - It can **only be placed on the entrance of a [quarry](/en/wiki/ressources/#quarries)** of stone, iron or crystals, and takes its name.
-- **2 miners** assigned at most. They go down into the tunnel, which glows while someone is inside, and come out of each trip with **1 stone, 1 iron or 1 crystal**. A quarry never runs out.
+- **2 miners** assigned at most. They go down into the tunnel, which glows while someone is inside, and come out of each trip with **1 stone, 1 iron or 1 crystal**. A quarry never runs out. A road laid in front of it extends up to the entrance.
 - A miner who has gone down always finishes the trip, even when hungry, cold or sleepy.
 
 <Model3D title="Ranger's Cabin" src="ranger-cabin" />

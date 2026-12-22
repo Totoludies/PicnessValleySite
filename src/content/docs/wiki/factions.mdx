@@ -6,7 +6,6 @@ sidebar:
 ---
 
 import Model3D from '../../../components/Model3D.astro';
-import NextVersion from '../../../components/NextVersion.astro';
 
 Lors de votre développement, vous devez vous assurer qu'un nombre suffisant de vos habitants soient prêts à se sacrifier pour apaiser le dragon [Zebor](/wiki/dragon/). Mais chacun voit le monde à sa façon : vos habitants se rangent en **quatre courants de pensée**.
 
@@ -71,7 +70,7 @@ C'est ce qui change tout : au [repas de Zebor](/wiki/evenements/#le-repas-de-zeb
 Trop de révoltés vous condamnera à coup sûr.
 
 ## Comment une opinion change
-Chaque habitant a **100 points d'opinion**, partagés entre les quatre courants. Le plus fort lui donne sa **couleur** et sa tenue ; à égalité, il garde l'ancienne. L'onglet **Social** de sa fiche montre ses points sur une boussole et quatre jauges.
+Chaque habitant a **100 points d'opinion**, partagés entre les quatre courants. Le plus fort lui donne sa **couleur** et sa tenue ; à égalité, il garde l'ancienne. La vue **Idéologie**, en bas à droite de l'écran, affiche un petit camembert d'opinions au-dessus de chaque habitant. L'onglet **Social** de sa fiche montre ses points sur une boussole et quatre jauges.
 
 ### Les sculptures
 Débloquées par l'hôtel de ville, quatre [sculptures](/wiki/batiments/#sculptures) répandent chacune un courant dans un cercle de **4 cases** de rayon. Un habitant qui y entre gagne **1 point** de ce courant.
@@ -114,8 +113,6 @@ Un maire déiste prépare le prochain repas de Zebor. Un maire révolté vous en
 - **Les drapeaux** du village prennent la couleur de son courant ; ils sont blancs sans maire.
 
 ## Le bonus d'opinions
-<NextVersion lang="fr" since="0.1.175" />
-
 Chaque courant a aussi un **bonus d'opinions**, qui mesure son poids dans tout le village. Les quatre se lisent en haut à gauche de la fenêtre de l'[Arbre des bâtiments](/wiki/arbre-des-batiments/) ; passez la souris sur l'un d'eux pour voir d'où viennent ses points.
 
 | Ce qui compte | Bonus |
@@ -124,7 +121,7 @@ Chaque courant a aussi un **bonus d'opinions**, qui mesure son poids dans tout l
 | Le **maire**, s'il est de ce courant | +1, en plus de son point d'adulte |
 | La **[sculpture](/wiki/batiments/#sculptures)** de ce courant, une fois terminée | +1, une seule fois par village |
 
-Les enfants et les chantiers ne comptent pas. Par exemple, six adultes déistes dont le maire, et deux statues de Zebor, donnent un bonus de **+8** : 6 adultes, 1 maire et 1 sculpture.
+Les enfants, les chantiers et les sculptures [en ruine](/wiki/batiments/#points-de-vie-et-réparation) ne comptent pas. Par exemple, six adultes déistes dont le maire, et deux statues de Zebor, donnent un bonus de **+8** : 6 adultes, 1 maire et 1 sculpture.
 
 :::note
 Ce bonus **n'a encore aucun effet** dans le jeu : pour l'instant, il se regarde.

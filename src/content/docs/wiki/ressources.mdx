@@ -7,9 +7,8 @@ sidebar:
 
 import FireResistance from '../../../components/FireResistance.astro';
 import Model3D from '../../../components/Model3D.astro';
-import NextVersion from '../../../components/NextVersion.astro';
 
-Le compteur en haut à gauche de l'écran montre ce que contient le village : pierre, bûches, bois de chauffe et une seule case **Nourriture** <img class="pv-res" src="/icons/items/food.webp" alt="" />, qui additionne les calories de tous les aliments stockés (100 calories = 1). Au survol, une petite fenêtre détaille chaque aliment.
+Le compteur en haut à gauche de l'écran montre ce que contient le village : pierre, fer, cristaux, bûches, bois de chauffe et une seule case **Nourriture** <img class="pv-res" src="/icons/items/food.webp" alt="" />, qui additionne les calories de tous les aliments stockés (100 calories = 1). Au survol, une petite fenêtre détaille chaque aliment.
 
 ## Les objets
 | | Ressource | D'où elle vient | À quoi elle sert |
@@ -32,8 +31,6 @@ Sans stockage ni chantier qui ait de la place, baies, pierres et bûches sont **
 
 ## Sur la carte
 Chaque élément a une **résistance au feu** : le nombre de coups de feu de Zebor avant qu'il s'enflamme, 0 s'il ne brûle pas (voir [Évènements](/wiki/evenements/#la-résistance-au-feu)).
-
-<NextVersion lang="fr" since="0.1.192" />
 
 ### Arbres
 <Model3D
@@ -71,7 +68,7 @@ Chaque récolte donne 1 pierre, et le rocher **rapetisse** à mesure qu'on le ca
 		{ src: 'quarry-iron', label: 'Fer', icon: '/icons/items/iron.webp' },
 		{ src: 'quarry-crystal', label: 'Cristaux', icon: '/icons/items/crystals.webp' },
 	]}
-	caption="De gros affleurements au pied des reliefs : on y pose une mine."
+	caption="De gros affleurements au pied des reliefs : on y pose une mine. Les cristaux poussent en gerbes violettes, bleues et vertes."
 />
 
 | | Carrière | Sur la carte Classique | Ce qu'elle donne |
@@ -128,6 +125,6 @@ Des touffes d'herbe haute décorent la carte. Elles bougent avec le vent et suiv
 <FireResistance lang="fr" element="grass" />
 
 ### Rivières et lacs
-Des rivières et des lacs traversent certaines cartes. On les franchit par des [ponts](/wiki/batiments/#voiries). En plein hiver, une rivière entièrement gelée se traverse à pied. Un habitant en feu y plonge pour s'éteindre.
+Des rivières et des lacs traversent certaines cartes. On les franchit par des [ponts](/wiki/batiments/#voiries). En plein hiver, une rivière ou un lac entièrement gelé se traverse à pied, jusqu'au [dégel](/wiki/saisons/#la-glace). Un habitant en feu y plonge pour s'éteindre, sauf s'ils sont gelés.
 
 Un clic sur un arbre, un rocher, un buisson ou des champignons ouvre sa fenêtre, avec ce qu'il lui reste. Le clic vise ce qu'on voit : un arbre par son tronc et son feuillage, et un cercle au sol montre ce qui est visé.

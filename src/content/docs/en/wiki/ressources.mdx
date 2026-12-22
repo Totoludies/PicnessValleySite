@@ -7,9 +7,8 @@ sidebar:
 
 import FireResistance from '../../../../components/FireResistance.astro';
 import Model3D from '../../../../components/Model3D.astro';
-import NextVersion from '../../../../components/NextVersion.astro';
 
-The counter at the top left of the screen shows what the village holds: stone, logs, firewood and a single **Food** box <img class="pv-res" src="/icons/items/food.webp" alt="" />, which adds up the calories of all stored food (100 calories = 1). Hover it for a small window listing each food.
+The counter at the top left of the screen shows what the village holds: stone, iron, crystals, logs, firewood and a single **Food** box <img class="pv-res" src="/icons/items/food.webp" alt="" />, which adds up the calories of all stored food (100 calories = 1). Hover it for a small window listing each food.
 
 ## Items
 | | Resource | Where it comes from | What it is for |
@@ -32,8 +31,6 @@ With no storage or building site that has room, berries, stones and logs are **l
 
 ## On the map
 Each element has a **fire resistance**: the number of hits of Zebor's fire before it catches fire, 0 if it does not burn (see [Events](/en/wiki/evenements/#fire-resistance)).
-
-<NextVersion lang="en" since="0.1.192" />
 
 ### Trees
 <Model3D
@@ -71,7 +68,7 @@ Each harvest gives 1 stone, and the rock **shrinks** as it is broken. It disappe
 		{ src: 'quarry-iron', label: 'Iron', icon: '/icons/items/iron.webp' },
 		{ src: 'quarry-crystal', label: 'Crystals', icon: '/icons/items/crystals.webp' },
 	]}
-	caption="Large outcrops at the foot of the hills: place a mine on them."
+	caption="Large outcrops at the foot of the hills: place a mine on them. Crystals grow in purple, blue and green clusters."
 />
 
 | | Quarry | On the Classic map | What it gives |
@@ -128,6 +125,6 @@ Clumps of tall grass decorate the map. They sway in the wind and follow the seas
 <FireResistance lang="en" element="grass" />
 
 ### Rivers and lakes
-Rivers and lakes cross some maps. Cross them with [bridges](/en/wiki/batiments/#roads). In deep winter, a fully frozen river can be crossed on foot. Villagers on fire dive into the water to put themselves out.
+Rivers and lakes cross some maps. Cross them with [bridges](/en/wiki/batiments/#roads). In deep winter, a fully frozen river or lake can be crossed on foot, until the [thaw](/en/wiki/saisons/#ice). Villagers on fire dive into the water to put themselves out, unless it is frozen.
 
 Clicking a tree, rock, bush or mushrooms opens its window, with what it has left. Clicks target what you see: a tree by its trunk and leaves, and a circle on the ground shows the target.

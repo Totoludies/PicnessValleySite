@@ -8,7 +8,6 @@ sidebar:
 import EventFacts from '../../../../components/EventFacts.astro';
 import FireTable from '../../../../components/FireTable.astro';
 import Model3D from '../../../../components/Model3D.astro';
-import NextVersion from '../../../../components/NextVersion.astro';
 
 This page describes every event of the game: what triggers it, how it unfolds and what you can do about it. Unless stated otherwise, durations are in **game time at speed ×1**: a day lasts 5 minutes, a year 12 days, that is 1 hour. The game starts on **year 0, day 0**.
 
@@ -19,9 +18,9 @@ This page describes every event of the game: what triggers it, how it unfolds an
 | Year 0, 6 a.m. | [Zebor's welcome speech](#the-welcome-speech): he gives you **2 years** to build his square. |
 | Year 1, one of the three spring mornings | First [bandit raid](#the-bandit-raid), then **one every year**. |
 | Start of year 2 (after 2 hours of play) | [Zebor's visit](#zebors-visit): he comes to see his sacrifice square. |
-| One year later, at 6 a.m. | First [Zebor's meal](#zebors-meal), then **one every year**. |
+| 12 days later (one year), at 6 a.m. | First [Zebor's meal](#zebors-meal). The second comes **10 days** later, then one every **8 to 11 days**. |
 | At the start of each season | Change of [season](/en/wiki/saisons/), with its music and colours. |
-| At any time | [Weather](/en/wiki/saisons/#weather), [births, couples and deaths](#village-life), [low reserves](#low-reserves). |
+| At any time | [Weather](/en/wiki/saisons/#weather), [births, couples and deaths](#village-life), [low reserves](#low-reserves), [damaged buildings](#damaged-buildings). |
 
 Zebor's visit and meal have their own **bar on the season strip**, at the top of the screen: you can see them coming.
 
@@ -50,7 +49,7 @@ Zebor introduces himself, promises to chase off brigands, and sets his condition
 	]}
 />
 
-**If the [sacrifice square](/en/wiki/batiments/#general-buildings) is finished**, Zebor flies to it, lands and thanks you. He then announces his next meal: the window gives, in red, **how many villagers he expects** in a year. That number no longer changes, even if your village grows in the meantime.
+**If the [sacrifice square](/en/wiki/batiments/#general-buildings) is finished**, Zebor flies to it, lands and thanks you. He then announces his next meal: the window gives, in red, **how many villagers he expects** in 12 days, that is one year. That number no longer changes, even if your village grows in the meantime.
 
 ![Zebor sitting on his sacrifice square](/ui/screens/zebor-visit.webp)
 
@@ -59,8 +58,10 @@ Zebor introduces himself, promises to chase off brigands, and sets his condition
 ![Zebor cannot find his square and attacks the village](/ui/screens/square-missing.webp)
 
 :::tip
-The square needs 10 stones and 4 min 22 s of work for a single villager, not counting walking: start it in year 1, with several of them. Your first house unlocks it.
+The square needs 10 stones and 1 min 20 s of work for a single villager, not counting walking: finish it before the end of year 1. Your first house unlocks it.
 :::
+
+**A badly damaged square** (below half of its [health](/en/wiki/batiments/#health-and-repairs)) counts as missing: repair it before he arrives.
 
 If you **destroy the square** later on, Zebor immediately demands a new one. He does not attack for that, but it must be finished again for his next meal. If bandits are around on the day of his visit, he deals with them first.
 
@@ -68,15 +69,26 @@ If you **destroy the square** later on, Zebor immediately demands a new one. He 
 <EventFacts
 	icon="/icons/events/dragon-meal.webp"
 	rows={[
-		['When', 'Every year, at 6 a.m., one year after the announcement'],
-		['How many', '6, 12 or 20 % of the population depending on difficulty'],
+		['When', 'At 6 a.m.: 12 days after the announcement, then 10, then every 8 to 11 days'],
+		['How many', '6, 12 or 20 % of the population depending on difficulty, and more and more'],
 		['Who', 'Willing adults, chosen by you'],
 		['No meal', 'He attacks the village'],
 	]}
 />
 
+### When does he come back?
+Zebor always eats at **6 in the morning**.
+
+| Meal | Date |
+|---|---|
+| The first | **12 days** after his visit, that is one year |
+| The second | **10 days** after the first |
+| The next ones | **8 to 11 days** after the previous one, at random |
+
+A year only has 12 days, so **two meals can fall in the same year**. The date is known as soon as it is announced: its bar moves along the season strip, and the [card of the square](#getting-ready-for-the-next-meal) counts the time left.
+
 ### How many villagers?
-The number is set **when it is announced**, one year ahead, from the population at that moment (children included), rounded **up**, and never more than the number of adults. This is the **"Dragon's appetite"** setting of the [difficulty](/en/wiki/mecaniques/#difficulty).
+The number is set **when it is announced**, at the end of the previous meal, from the population at that moment (children included), rounded **up**, and never more than the number of adults. This is the **"Dragon's appetite"** setting of the [difficulty](/en/wiki/mecaniques/#difficulty).
 
 | Population when announced | Easy (6 %) | Normal (12 %) | Hard (20 %) |
 |---|---|---|---|
@@ -85,12 +97,33 @@ The number is set **when it is announced**, one year ahead, from the population 
 | 30 | 2 | 4 | 6 |
 | 50 | 3 | 6 | 10 |
 
+**His appetite grows.** On top of that number come extra villagers, on every difficulty:
+
+| Meal | Extra |
+|---|---|
+| 1st and 2nd | none |
+| 3rd to 6th | **+ 1** |
+| 7th to 11th | **+ 2** |
+| 12th to 16th | **+ 3** |
+| After that | another **+ 1** every 5 meals |
+
+He never asks for more than you have adults, and for nothing at all if the dragon's appetite is set to 0 %.
+
+### Getting ready for the next meal
+<img class="pv-icon" src="/icons/buildings/SacrificeSquare.webp" alt="" /> Click the **sacrifice square**: its card shows the number of the next sacrifice, how many villagers Zebor wants, and how soon. A table estimates your volunteers, school by school, and a band gives the verdict:
+
+- **green**: you have a margin of at least 15 %;
+- **orange**: it is just enough;
+- **red**: there will not be enough.
+
+It is only an estimate: each villager decides on the day of the meal.
+
 ### How it unfolds
 1. Zebor takes off for his square, with an impatient bubble. Once he has landed, **the game pauses** and he calls everyone to the table.
-2. **"Choose the villagers"** opens the choice window: drag the willing ones into the sacrifice box, then confirm.
+2. **"Choose the villagers"** opens the choice window: drag the willing ones into the sacrifice box, then confirm. Each row also shows the villager's five [abilities](/en/wiki/caracteristiques/), so that you do not give away your best lumberjack.
 3. The chosen ones drop everything and walk to the square, **head bowed and hands joined**. Villagers they pass within 7 tiles stop, follow them with their eyes and **applaud**.
-4. They queue in front of Zebor, who swallows them **one by one**. Half of the time, he shares his opinion.
-5. After the last one, he thanks you and announces **how many he will want next year**. He leaves once you accept.
+4. They queue in front of Zebor, who devours them **one by one**, in [four different ways](/en/wiki/dragon/#how-he-eats). Half of the time, he shares his opinion.
+5. After the last one, he thanks you and announces **how many he will want next time**. He leaves once you accept.
 
 ![The choice window: willing villagers at the top, the others in red](/ui/screens/sacrifice-choice.webp)
 
@@ -104,10 +137,10 @@ Each adult answers according to their [school of thought](/en/wiki/factions/). W
 | <img class="pv-icon" src="/icons/factions/liberals.webp" alt="" /> | **Capitalist** | 30 % |
 | <img class="pv-icon" src="/icons/factions/rebels.webp" alt="" /> | **Rebel** | 0 % |
 
-So you have **a year to convince them**: place [sculptures](/en/wiki/batiments/#sculptures) along the paths, and choose a [mayor](/en/wiki/factions/#the-mayor) whose opinion suits you.
+So you have **at least eight days to convince them**: place [sculptures](/en/wiki/batiments/#sculptures) along the paths, and choose a [mayor](/en/wiki/factions/#the-mayor) whose opinion suits you.
 
 ### What can go wrong
-- **No finished square** at mealtime: he attacks.
+- **No finished square**, or one that is too damaged, at mealtime: he attacks.
 - **"Do not feed Zebor"**: he attacks at once.
 - A chosen villager who finds **no path** to the square for a dozen seconds is spared.
 - On their last walk, the chosen ones no longer lose health points: neither hunger nor cold stops them.
@@ -127,8 +160,8 @@ So you have **a year to convince them**: place [sculptures](/en/wiki/batiments/#
 
 - Zebor flies **14 m** up, at 13 m/s, and breathes fire up to **26 m** away. He aims at villagers outside; when there are none left, he burns **the nearest occupied house** to drive them out.
 - A villager who is hit loses **60 health points** and catches fire on the first breath, then loses **5 per second**. In full health, they have about **8 seconds** to reach water; with 60 health points or less, they die at once.
-- On fire, they run to **the nearest river or lake** and dive in: the fire goes out, and they come out **wet**, hence colder. A bridge or a clear bank near the houses saves lives.
-- The breath also hits buildings, trees and bushes within **2 tiles** of its target. Plants catch fire at once, buildings after several hits, depending on their [fire resistance](#fire-resistance).
+- On fire, they run to **the nearest river, lake or [fountain](/en/wiki/batiments/#decorations)** and jump in: the fire goes out, and they come out **wet**, hence colder. A fountain or a clear bank near the houses saves lives. In winter, frozen water puts nothing out.
+- The breath also hits buildings, trees and bushes within **2 tiles** of its target. Plants catch fire at once, buildings after one to three hits, depending on their [fire resistance](#fire-resistance). Each breath also takes **60 health points** off the buildings it hits, even those that never burn.
 - Children stop playing, battle music starts, and the [mayor rings the alarm](#the-mayors-alarm).
 
 :::caution[He does not stop]
@@ -149,12 +182,11 @@ A dragon attack only ends for want of survivors. It is not stored in saves: load
 ![A stone house in flames](/ui/screens/fire.webp)
 
 ### Fire resistance
-<NextVersion lang="en" since="0.1.192" />
-
 Each element takes a number of **hits of fire** before it catches fire. One breath from Zebor counts as **one hit**, and only one, for the villager he aims at and for each building, tree or bush within **2 tiles**. Against bandits, it hits all those within 6 m.
 
 - **1**: it catches fire on the first hit. **3**: on the third. **0**: it never catches fire.
 - If **30 seconds** go by after the last hit, the count **starts again from zero**.
+- Wood burns sooner than stone: a simple house takes **2 hits**, a stone house **3**.
 - Zebor knows it: he keeps at a house until it burns, then moves on to the next one.
 - Resistance only protects from his breath. A neighbouring fire that **spreads** sets things ablaze at once, whatever their resistance.
 
@@ -179,7 +211,7 @@ A **building site** has the same resistance as the finished building.
 	rows={[
 		['When', 'Once a year, between 7 and 11 a.m., from year 1'],
 		['How many', '20, 50 or 100 % of the population depending on difficulty'],
-		['End', 'All burnt by Zebor, or gone for want of a victim'],
+		['End', 'All burnt by Zebor, or gone after damaging the village'],
 	]}
 />
 
@@ -199,13 +231,11 @@ A **building site** has the same resistance as the finished building.
 />
 
 ### When do they come?
-The first raid falls on **one of the three spring mornings of year 1**, at random. After that there is **one a year**, on any morning, never within **2 days of Zebor's meal**. They arrive from a point on the map: the camera goes there and follows one of them, and the game goes back to ×1.
+The first raid falls on **one of the three spring mornings of year 1**, at random. After that there is **one a year**, on any morning, never within **2 days of one of Zebor's meals**, before or after. They always arrive from a point on the map, even if fences close off your village: the camera goes there and follows one of them, and the game goes back to ×1.
 
 The band is a share of the living villagers, rounded **down**: 20 % on Easy, 50 % on Normal, 100 % on Hard. With fewer than 5 villagers on Easy, nobody comes.
 
 ### Four kinds of bandits
-<NextVersion lang="en" since="0.1.185" />
-
 Each bandit has their own weapon. Men and women fight in exactly the same way.
 
 | | Bandit | Range | Damage |
@@ -228,11 +258,22 @@ Each bandit has their own weapon. Men and women fight in exactly the same way.
 | Damage | **25 HP** per blow of a club or sword, **20 HP** per arrow, **10 HP** per stone | none: they do not fight |
 
 - Within **18 m** of a bandit, a villager drops everything and runs to **hide at home**, or the other way if no house is within reach. Hit by a shot from further away, they flee too. They calm down once the bandits are **28 m** away.
-- A villager at home is safe: bandits do not attack houses. They prowl around and leave after **60 seconds** without seeing anyone, not counting the time spent shooting at Zebor.
-- A line of [fences](/en/wiki/batiments/#decorations) forces them to go around, but does not stop their shots.
+- A villager at home is safe, **as long as the house holds**: below half of its health, everyone comes out.
+- A line of [fences](/en/wiki/batiments/#decorations) forces them to go around, but does not stop their shots. If it closes off the whole village, they break it.
+
+### When they cannot see anyone
+If no villager is left outside, the bandits **turn on the buildings**, with the same weapons and the same damage:
+
+1. **houses with residents** first;
+2. then workplaces, building sites and fields;
+3. decorations last.
+
+Each of them spends **60 seconds at most** on it over the whole raid, then leaves. If they meet a villager in the meantime, they go back to chasing them. A single bandit can take off about 830 health points: enough to bring down a simple house. Arrows stay stuck in the walls.
 
 ### Zebor deals with it
-As soon as they arrive, Zebor takes off and shouts at them: "This is MY valley!" He aims at **only them**: 60 HP per breath, then the fire from the first hit, for all those within **6 m** of the point hit. Bandits on fire run away. Only the dragon can hurt them: if Zebor dies, your houses are all that is left to protect you.
+As soon as they arrive, Zebor takes off and shouts at them: "This is MY valley!" He aims at **only them**: 60 HP per breath, then the fire from the first hit, for all those within **6 m** of the point hit. Bandits on fire run away. Only the dragon can hurt them: if Zebor dies, your walls are all that is left to protect you.
+
+**His fire also damages the surroundings**, within 2 tiles of the point hit: trees and bushes catch fire, and each building loses **60 health points** per breath, without catching fire. Your villagers are not at risk. After the battle, remember to [repair](/en/wiki/batiments/#health-and-repairs).
 
 And he can die: Archers and Slingshot bandits **shoot back**, and each shot costs him health points. His fire reaches **26 m**, further than their weapons: he keeps the upper hand, but a large band wears him down (see [Zebor's death](#zebors-death)).
 
@@ -255,8 +296,6 @@ The mayor drops what they are doing, runs to the [town hall](/en/wiki/batiments/
 The mayor is chosen from the town hall's card, or with a right-click on it with an adult selected. The chosen villager walks to the door and becomes mayor **on arrival**; a message announces it. The village flags take their colour, and they start giving **sermons** to villagers who think differently: it is all on the [Schools of thought](/en/wiki/factions/#the-mayor) page.
 
 ## Zebor's death
-<NextVersion lang="en" since="0.1.184" />
-
 <EventFacts
 	icon="/icons/buildings/ZeborStatue.webp"
 	rows={[
@@ -273,7 +312,16 @@ Zebor has **1000 health points**, shown on his card when you click him. Your vil
 - **His wounds are stored** in the save: loading the game does not heal him.
 - **His death is final.** Killed in flight, he falls and crashes; killed on the ground, he collapses. His body stays for a quarter of a year, then fades.
 
-After that nobody asks for sacrifices any more, but nobody defends you either: the bandits still come back **every year**, and only leave once they cannot see anyone.
+After that nobody asks for sacrifices any more, but nobody defends you either: the bandits still come back **every year**, and only leave after turning on the village.
+
+## Damaged buildings
+Bandits and Zebor's fire take [health](/en/wiki/batiments/#health-and-repairs) off buildings. Messages at the top right tell you which ones:
+
+| | Message | When |
+|---|---|---|
+| <img class="pv-icon" src="/icons/events/broken.webp" alt="" /> | **"… can no longer be lived in!"** or **"… no longer works!"** | The building drops below half of its health |
+| <img class="pv-icon" src="/icons/events/broken.webp" alt="" /> | **"… has just collapsed!"** | It has none left: its materials and its stock are lost |
+| <img class="pv-icon" src="/icons/events/order-build.webp" alt="" /> | **"Repair finished"** | The carpenters made it as good as new |
 
 ## Low reserves
 Two messages warn you when the village is running out:
@@ -283,7 +331,7 @@ Two messages warn you when the village is running out:
 | <img class="pv-icon" src="/icons/events/notification-low-food.webp" alt="" /> | **Food** | 70 calories per villager |
 | <img class="pv-icon" src="/icons/events/notification-low-firewood.webp" alt="" /> | **Firewood** | 3 firewood per occupied house |
 
-Each message comes back **every 3 minutes** at most, and never during the first 3 minutes of a game.
+Each message comes back **every 3 minutes** at most, and never during the first 3 minutes of a game. The firewood one waits for the **first autumn**: nobody needs any before that.
 
 ## Village life
 Every important moment has its message, at the top right; clicking it shows the villager.
@@ -294,6 +342,7 @@ Every important moment has its message, at the top right; clicking it shows the 
 | <img class="pv-icon" src="/icons/bubbles/pregnant.webp" alt="" /> | **Pregnancy** | 30 % chance per night spent in the same house; lasts 3 days |
 | <img class="pv-icon" src="/icons/bubbles/newborn.webp" alt="" /> | **Birth** | Twins one time out of three; the child [takes after their parents](/en/wiki/caracteristiques/#heredity-what-a-child-gets-from-their-parents) |
 | <img class="pv-icon" src="/icons/events/notification-adult.webp" alt="" /> | **Coming of age** | At 8 days old, a child becomes an adult: they can work, marry… and be sacrificed |
+| <img class="pv-icon" src="/icons/events/notification-jobless.webp" alt="" /> | **Jobless** | 3 seconds after losing their job, or 30 seconds after coming of age; no message if you took the job away yourself |
 | <img class="pv-icon" src="/icons/bubbles/death.webp" alt="" /> | **Death** | Hunger, cold, fire, bandits or sacrifice: the message says why |
 | <img class="pv-icon" src="/icons/events/building-tree.webp" alt="" /> | **New building unlocked** | With the first finished building of each kind (see the [tree](/en/wiki/arbre-des-batiments/)) |
 
@@ -303,4 +352,5 @@ The details are on the [Villagers](/en/wiki/habitants/#couples-and-families) pag
 - <img class="pv-res" src="/icons/events/game-butterfly.webp" alt="" /> **Spring**: butterflies fly over the flowers, and children chase them with nets. Six species of birds land in the trees until autumn and take off when someone comes close.
 - **Autumn**: **skeins of geese** in a V, 11 to 21 birds, cross the map with their cries and their shadows on the ground. The first one passes 8 to 20 seconds after the season starts.
 - <img class="pv-res" src="/icons/events/game-snowman.webp" alt="" /> **Winter**: children build snowmen, which melt in the last 90 seconds of the season.
+- <img class="pv-res" src="/icons/events/notification-thaw.webp" alt="" /> **The thaw**: the ice on rivers and lakes breaks at about **10:50 p.m. on the last evening of winter**. A message warns you at 6 p.m.: after that, the only way across is a [bridge](/en/wiki/batiments/#roads).
 - **All year round**: rain, thunderstorms, snowstorms and wind, on the [Seasons, day and weather](/en/wiki/saisons/#weather) page.

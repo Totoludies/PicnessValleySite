@@ -31,7 +31,7 @@ Le site s'ouvre sur http://localhost:4321. `npm run build` produit le site final
 | Encart « Bientôt dans le jeu » | `<NextVersion lang="fr" since="0.1.192" />` : il disparaît tout seul quand `GAME_VERSION` atteint cette version |
 | Phrases de Zebor (textes FR et EN, moment, extrait) | `src/data/zebor.ts` ; lecteur : `src/components/ZeborVoices.astro` |
 | Fiche en tête d'un évènement | `src/components/EventFacts.astro` |
-| Modèles 3D du wiki (`public/models/*.glb`) | `bash scripts/export-models.sh` les réexporte depuis les `.blend` du dépôt `Picness-Valley` (Blender 5.2, animations comprises) ; `Objet@x:y:z` y place une pièce que le jeu positionne par code (lanterne du lampadaire) |
+| Modèles 3D du wiki (`public/models/*.glb`) | `bash scripts/export-models.sh` les réexporte depuis les `.blend` du dépôt `Picness-Valley` (Blender 5.2, animations comprises ; `ONLY="TownToonDragon TownToonWalker"` devant la commande n'en refait que certains) ; `Objet@x:y:z` y place une pièce que le jeu positionne par code (lanterne du lampadaire) |
 | Sons et musiques de la page Sons et musique (`public/sounds/`, liste dans `src/data/sounds.json`) | Dans Unity, *Picness Valley > Sons > Exporter la banque de sons*, puis `node scripts/import-sounds.mjs` : copie les musiques, encode les `.wav` en MP3 (lamejs), et recrée avec `scripts/game-synth.mjs` les deux sons que le jeu fabrique par code (`Unlock`, `ClubHit`) ; noms et groupes dans `src/components/SoundBoard.astro` |
 | Lecteur 3D (rotation, animations, rendu cartoon) | `src/components/Model3D.astro` et `src/scripts/model-viewer.ts` ; dans une page `.mdx` : `<Model3D title="…" src="house-a" />` |
 
@@ -46,12 +46,12 @@ Le site s'ouvre sur http://localhost:4321. `npm run build` produit le site final
 ## Mettre en ligne la version navigateur
 
 1. Dans Unity, faire une build WebGL du jeu.
-2. `node scripts/import-build.mjs` copie la build dans `public/play/` et recompresse ses données en Brotli (`WebGL.data.br`) : telles quelles, elles dépassent la limite de 100 Mo par fichier de GitHub.
+2. `node scripts/import-build.mjs` copie la build dans `public/play/`, coupe ses données en morceaux de 64 Mio et les recompresse en Brotli (`WebGL.<empreinte>.1.data.br`, `.2`, `.3`…) : d'un seul tenant, elles dépassent la limite de 100 Mo par fichier de GitHub. Un script ajouté en tête de `index.html` les recolle pendant le chargement ; le jeu n'en sait rien, et le navigateur garde le tout en cache. Le script vérifie que les morceaux recollés sont identiques à l'original avant de remplacer l'ancienne build. Pour la version à publier, ajouter `--quality=11` : 10 % plus léger, environ 4 minutes.
 3. Dans `src/site.config.ts`, mettre `GAME_VERSION` à la version de la build (`PLAY_URL` reste `/play/index.html`).
 
 Les boutons « Jouer » du site et du wiki mènent à la page **Jouer** (`/jouer/`, `/en/play/`, `src/components/Play.astro`) : le jeu (`PLAY_URL`) se charge dans un cadre 16:9 caché derrière l'illustration et un grand bouton **« Jouer en plein écran »**. Le jeu se charge derrière l'image **son coupé** (script en tête de `public/play/index.html`, venu du modèle WebGL du jeu) : ce clic lui envoie le message `pv-play`, qui rend le son. Ce clic met aussi le cadre en plein écran (un navigateur refuse le plein écran sans geste du joueur) et donne le clavier au jeu ; « Jouer dans la page » le lance sans plein écran, et un petit bouton « Plein écran » en coin permet d'y revenir. Ouverte seule (nouvel onglet), la page du jeu passe en plein écran au premier clic ou à la première touche ; dans le cadre, elle laisse faire le bouton de la page.
 
-`vercel.json` envoie les en-têtes demandés par les fichiers compressés de Unity (`.br` et `.gz`). Limites à connaître : GitHub refuse les fichiers de plus de 100 Mo, et une build pèse lourd dans le dépôt ; si elle grossit, l'héberger ailleurs (itch.io…) et mettre son adresse dans `PLAY_URL`.
+`vercel.json` envoie les en-têtes demandés par les fichiers compressés de Unity (`.br` et `.gz`). Limites à connaître : GitHub refuse les fichiers de plus de 100 Mo (d'où les morceaux), et chaque build ajoute plus de 100 Mo à l'historique du dépôt, pour toujours ; si elle grossit encore, alléger les textures du jeu, ou l'héberger ailleurs (itch.io…) et mettre son adresse dans `PLAY_URL`.
 
 ## Mesure d'audience (GoatCounter)
 

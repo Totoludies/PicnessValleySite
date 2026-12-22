@@ -7,7 +7,6 @@ sidebar:
 
 import IconCards from '../../../../components/IconCards.astro';
 import Model3D from '../../../../components/Model3D.astro';
-import NextVersion from '../../../../components/NextVersion.astro';
 
 Each villager has their own name, height, weight and five [abilities](/en/wiki/caracteristiques/). They live their life on their own: you give them a job or an order, they take care of the rest. Their outfit depends on their [school of thought](/en/wiki/factions/), and changes if their opinion changes. Born in the village, they [take after their parents](#heredity).
 
@@ -36,8 +35,6 @@ Your [first villagers](#the-first-villagers) are 18 to 30 years old. A baby is b
 />
 
 ## The first villagers
-<NextVersion lang="en" since="0.1.177" />
-
 Their number and their school depend on the difficulty picked on the **New game** screen: **5 Deists** on Easy, **3 Deists and 1 at random** on Normal, **4 at random** on Hard. On Custom, you choose them, from 1 to 50. There are always as many women as men, give or take one. Details are on the [First steps](/en/wiki/bien-demarrer/#starting-villagers) page.
 
 ## Children's games
@@ -51,8 +48,6 @@ Free children play near their home, up to three or four together. A bubble annou
 | Winter | Snowmen (they melt at the very end of winter) and snowballs |
 
 These games are purely visual: no danger, no effect on the gauges. Bedtime, a pressing need or an attack stops them.
-
-<NextVersion lang="en" since="0.1.190" />
 
 To play **tag**, they go to the closest finished [town square](/en/wiki/batiments/#life-on-the-square) or fountain, within 15 tiles, and run around the fir or the basin. If there is none, they play on open ground.
 
@@ -72,7 +67,7 @@ Starving **or** freezing (gauge below 30 %), a villager loses 0.5 health per sec
 - By day, they work, eat when hungry and go home to warm up when cold.
 - When tired, they rest at home or on a **bench**.
 - In the evening, between 10:30 and 11:30 pm, they **go to bed** and sleep for 7 hours; children sleep from 9 pm to 7 am. Without a house, they lie down **around the campfire**, one spot each, or on the ground if there is none.
-- In the rain, they get **wet** and feel colder until they dry.
+- In the rain, or after a dive, they are **wet** and feel colder until they dry.
 - If they meet the **mayor** and think differently, they stop to listen to the sermon. If they meet **villagers on their way to the sacrifice**, they applaud.
 - With a **bandit** within 18 m, or when hit by a shot from further away, they drop everything and run to hide at home (see [Events](/en/wiki/evenements/#the-bandit-raid)).
 
@@ -87,7 +82,7 @@ A bubble above their head shows what is going on, or what they are missing:
 		{ icon: '/icons/bubbles/cold.webp', title: 'Cold', text: 'Off to warm up.' },
 		{ icon: '/icons/bubbles/warm.webp', title: 'Warm', text: 'Warming up by the fire.' },
 		{ icon: '/icons/bubbles/noheating.webp', title: 'No heating', text: 'No fire and no wood to warm up.' },
-		{ icon: '/icons/bubbles/wet.webp', title: 'Wet', text: 'The rain chills them.' },
+		{ icon: '/icons/bubbles/wet.webp', title: 'Wet', text: 'Rain or water chills them.' },
 		{ icon: '/icons/bubbles/tired.webp', title: 'Tired', text: 'Stops working.' },
 		{ icon: '/icons/bubbles/rest.webp', title: 'Rest', text: 'At home or on a bench.' },
 		{ icon: '/icons/bubbles/sleep.webp', title: 'Bedtime!', text: 'Time to go to bed.' },
@@ -120,7 +115,7 @@ In this order:
 9. Nothing to do: they stroll near their home.
 
 ## Couples and families
-- **Becoming a couple**: a free adult man and woman within 5 tiles of each other may stop and **kiss**. They are then a couple. The couple moves into the same house, swapping places with a single villager if needed.
+- **Becoming a couple**: a free adult man and woman within 5 tiles of each other may stop and **kiss**. They are then a couple. The couple moves into the same house, swapping places with a single villager if needed. Two couples can also [swap houses](#choosing-a-villagers-house).
 - **Pregnancy**: when the woman sleeps in the same house as her partner, the couple shares a night of love every other time (the house shakes!), and 6 times out of 10 she gets pregnant: a **30 % chance per night** overall. Pregnancy lasts **3 days**, during which she tires faster.
 - **Birth**: the baby is born near its mother and lives with her if there is room. It [takes after both parents](#heredity). **One time in three, it is twins.** Babies' sex tends to balance the village's girls and boys.
 - **Coming of age**: at 8 days old, a child becomes an adult. A message announces it: they can work, form a couple… and be chosen by Zebor.
@@ -128,14 +123,12 @@ In this order:
 - Messages announce every couple, pregnancy, birth, coming of age and death; clicking one shows the villager.
 
 ### Heredity
-<NextVersion lang="en" since="0.1.189" />
-
 | | What the child gets |
 |---|---|
 | **[Abilities](/en/wiki/caracteristiques/)** | The average of their parents' on the day of the birth, then −1, 0 or +1 at random on each |
 | **Last name** | Their father's or their mother's, with even odds |
 | **School of thought** | One time in five, that of one of their parents; otherwise, one of the four at random |
-| **First name, height, weight, hairstyle, hair, eyes** | Random |
+| **First name, height, weight, hairstyle, hair, eyes** | Random. There are 50 first names per sex, and no two living villagers share one while some are still free |
 
 Parents also pass on what they **learned at work**: a couple of good lumberjacks has strong children. Examples and exact odds are on the [Abilities and heredity](/en/wiki/caracteristiques/#heredity-what-a-child-gets-from-their-parents) page.
 
@@ -151,6 +144,8 @@ Clicking a villager opens their card, with a live **portrait** of their head, th
 
 The **quill** after their name lets you change their first and last name. The card closes if they die. The **mayor** has a status of their own, and wears a **purple sash** you can spot from afar.
 
+A small **house**, below the button that shows the villager, takes you to where they live.
+
 Below the warmth gauge (Character tab), two buttons change the camera:
 - **Follow the villager**: the camera goes with them; it waits at the door when they go inside. Following stops as soon as you move the camera (zooming and rotating do not stop it), or when you close the card.
 - **First person view**: the village seen through their eyes. The card's arrows switch to the next villager's eyes; a movement key, closing the card or the villager entering a house brings back the top view.
@@ -158,20 +153,20 @@ Below the warmth gauge (Character tab), two buttons change the camera:
 ## Choosing a villager's house
 Villagers find a house on their own, but you can choose it for them, in two ways.
 
-**From the Homes tab** of the population window, drag a villager from one house to another. If there is room, they move in; if the house is full, drop them on a resident to swap their places. The house you aim at turns green or red, and the label under the mouse says what will happen. Homeless villagers are at the bottom of the list.
+**From Housing management**, a tab of the population window, drag a villager from one house to another. Each house has its own cell, two per row, with the photo, situation, job and [abilities](/en/wiki/caracteristiques/) of its residents. If there is room, they move in; if the house is full, drop them on a resident to swap their places. The house you aim at turns green or red, and the label under the mouse says what will happen. Homeless villagers are at the bottom of the list.
 
 **From a house**: on its card, the **"…"** button next to a resident opens the **Houses window**:
 - every house in the village, sorted by name, with its occupancy and the Current (theirs) or Suspended mention;
 - clicking a house unfolds it: photo, name and situation of each occupant ("Child of …", "In a couple with …", "Single");
 - **Move in** sends them there if there is room left; **Swap** makes them take an occupant's place, and the occupant goes to their house.
 
-A villager who lives with their partner **moves with them** (two free places are then needed), and their place cannot be swapped. Choosing the house a villager was evicted from forgives the eviction.
+A villager who lives with their partner **moves with them** (two free places are then needed), and their place can only be swapped **with another couple**: the two couples then take each other's house. Choosing the house a villager was evicted from forgives the eviction.
 
 **Moving in takes a walk**: a villager who is given a house, whether they found it alone or you chose it, walks there with a **house bubble** above their head and only lives there once inside. Their place is kept on the way and they are not counted as Homeless. A move order comes before your other orders, except pressing hunger, cold or tiredness. If the house is destroyed or suspended on the way, they look for another one. A newborn lives in their mother's house straight away if there is room.
 
 ## The population window
-The bar at the top right, under the time bar, counts the living villagers and opens a window with four tabs (a scrollbar shows up when a list overflows):
-- **Villagers** (F2): the list of all villagers, with their sex, job, five [abilities](/en/wiki/caracteristiques/) and condition. Click a name to show them; click a column title to **sort** the list, best first for an ability.
+The frame at the top right, under the time buttons, counts the living villagers and the places in houses (see [Controls](/en/wiki/commandes/#reading-the-screen)), and opens a window with four tabs (a scrollbar shows up when a list overflows):
+- **Villagers** (F2): the list of all villagers, with their photo, sex, job, one column for each of the five [abilities](/en/wiki/caracteristiques/) and their condition. Click a name to show them; click a column title to **sort** the list, best first for an ability, by age for the photo.
 - **Jobs** (F3): the number of villagers per job, with arrows to add or remove some and a padlock to lock a job (see [Jobs](/en/wiki/metiers/)).
 - **Statistics** (F4): play time, number of deaths, share of each school of thought, men and women, adults and children, and a **population over time** chart (1 year, 5 years, 10 years or all time).
-- <img class="pv-res" src="/icons/events/hud-homes.webp" alt="" /> **Homes**: every house and its residents, with their photo, situation and job, to drag from one house to another.
+- <img class="pv-res" src="/icons/events/hud-homes.webp" alt="" /> **Housing management**: every house and its residents, to move or swap from one house to another.

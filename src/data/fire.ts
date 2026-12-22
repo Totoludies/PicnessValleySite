@@ -1,4 +1,4 @@
-// Résistance au feu (ADR 0502 du jeu) : nombre de coups de feu avant de s'enflammer, 0 = ne s'enflamme jamais.
+// Résistance au feu (ADR 0502 et 0512 du jeu) : nombre de coups de feu avant de s'enflammer, 0 = ne s'enflamme jamais.
 // Celle de chaque bâtiment est dans src/data/buildings.ts (champ `fire`) ; ici, les habitants et les éléments de la vallée.
 // Dans le jeu : constantes ..._RESISTANCE, RESISTANCE_RESET et ..._BURN de TownFires. Affichage : FireResistance et FireTable.
 import type { Lang } from '../i18n';

@@ -141,8 +141,8 @@ export const ZEBOR_MOMENTS: ZeborMoment[] = [
 		id: 'thanks',
 		title: { fr: 'La fin du repas', en: 'The end of the meal' },
 		when: {
-			fr: "Quand tous les villageois promis sont dévorés. La fenêtre donne le nombre attendu l'année suivante.",
-			en: 'When all the promised villagers have been devoured. The window gives the number expected the following year.',
+			fr: "Quand tous les villageois promis sont dévorés. La fenêtre donne le nombre attendu la prochaine fois.",
+			en: 'When all the promised villagers have been devoured. The window gives the number expected next time.',
 		},
 		place: 'window',
 		mode: 'random',
@@ -150,6 +150,34 @@ export const ZEBOR_MOMENTS: ZeborMoment[] = [
 			{ clip: 'Feast1', fr: 'Ahahahalala quelle régalade, on en redemande ! La prochaine fois je veux la même chose !', en: "Ahahahalala, what a treat, I want more! Next time I'll have the same again!" },
 			{ clip: 'Perfect1', fr: "C'était parfait, croquant et juteux, miam ! Vivement le prochain festin ! À très vite !", en: "That was perfect, crunchy and juicy, yum! I can't wait for the next feast! See you very soon!" },
 			{ clip: 'Full1', fr: "J'ai presque trop mangé, j'en peux plus ! Mais j'avoue que ça a un petit goût de reviens-y ahahaha", en: "I almost ate too much, I can't take any more! But I must admit it leaves me wanting more, ahahaha" },
+		],
+	},
+	{
+		id: 'storm',
+		title: { fr: 'Le temps se gâte', en: 'Foul weather' },
+		when: {
+			fr: "Deux secondes après le début d'une forte tempête, une fois par tempête. Jamais deux fois de suite la même phrase.",
+			en: 'Two seconds after a heavy storm starts, once per storm. Never the same line twice in a row.',
+		},
+		place: 'bubble',
+		mode: 'random',
+		lines: [
+			{ clip: 'FoulWeather1', fr: 'Putain, quel temps de merde !', en: 'Bloody hell, what shitty weather!' },
+			{ clip: 'Pouring1', fr: 'Burrrrh ! Il pleut comme vache qui pisse', en: "Burrrrh! It's pissing down like a cow" },
+		],
+	},
+	{
+		id: 'cold',
+		title: { fr: 'Le grand froid', en: 'Freezing cold' },
+		when: {
+			fr: "Quand le thermomètre tombe à −10 °C ou moins. Il n'y revient qu'après une remontée au-dessus de −5 °C.",
+			en: 'When the thermometer drops to −10 °C or below. He only mentions it again after it has risen above −5 °C.',
+		},
+		place: 'bubble',
+		mode: 'random',
+		lines: [
+			{ clip: 'Carnival1', fr: "ça me déprime l'hivers... Je vais me casser au carnaval moi !", en: "Winter gets me down... I'm buggering off to the carnival, me!" },
+			{ clip: 'Freezing1', fr: 'On se les gèlent !', en: 'Freezing our balls off!' },
 		],
 	},
 	{

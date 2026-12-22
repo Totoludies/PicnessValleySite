@@ -43,7 +43,7 @@ const images = [
 		'NotificationLowFood', 'NotificationLowFirewood', 'OrderMayor', 'BuildingTree', 'HudHomes', 'QuickSave',
 		'Demolishing', 'Upgrading', 'Suspended', 'Bed', 'Pantry', 'FocusButton', 'FirstPersonButton', 'DevWeather',
 		'GameButterfly', 'GameSnowman', 'NotificationSpring',
-		'BanditWoman', 'BanditSword', 'BanditSwordWoman', 'BanditArcher', 'BanditArcherWoman', 'BanditSling', 'BanditSlingWoman', 'RandomDice',
+		'BanditWoman', 'BanditSword', 'BanditSwordWoman', 'BanditArcher', 'BanditArcherWoman', 'BanditSling', 'BanditSlingWoman', 'RandomDice', 'Broken', 'NotificationJobless', 'NotificationThaw', 'OrderBuild', 'LockClosed', 'LockOpen', 'CancelDemolitionFramed',
 	].map((e) => [`${res}/Town${e}.png`, `public/icons/events/${kebab(e)}.webp`, 192]),
 	[`${res}/Inventory/TownSatchel.png`, 'public/icons/events/satchel.webp', 192],
 	...['Quarry', 'IronQuarry', 'CrystalQuarry'].map((q) => [`${res}/TownMapTool${q}.png`, `public/icons/quarries/${kebab(q)}.webp`, 192]),

@@ -1,6 +1,43 @@
 <!DOCTYPE html>
 <html lang="fr">
   <head>
+    <script>
+      // Added by scripts/import-build.mjs of the website: the data file is stored in several parts.
+      (function () {
+        const DATA = "Build/WebGL.1406422f49.data";
+        const PARTS = ["Build/WebGL.1406422f49.1.data.br","Build/WebGL.1406422f49.2.data.br","Build/WebGL.1406422f49.3.data.br"];
+        const SIZE = 193026837;
+        const fetchFile = window.fetch.bind(window);
+        const whole = new URL(DATA, document.baseURI).href;
+        window.fetch = function (input, init) {
+          const url = typeof input === "string" ? input : input.url;
+          if (new URL(url, document.baseURI).href !== whole)
+            return fetchFile(input, init);
+          return Promise.all(PARTS.map((part) => fetchFile(part).then((answer) => {
+            if (!answer.ok)
+              throw new Error(part + ": " + answer.status);
+            return answer.body.getReader();
+          }))).then((readers) => {
+            let current = 0;
+            const body = new ReadableStream({
+              async pull(controller) {
+                while (current < readers.length) {
+                  const { done, value } = await readers[current].read();
+                  if (!done)
+                    return controller.enqueue(value);
+                  current++;
+                }
+                controller.close();
+              },
+              cancel(reason) {
+                readers.forEach((reader) => reader.cancel(reason).catch(() => {}));
+              },
+            });
+            return new Response(body, { headers: { "Content-Type": "application/octet-stream", "Content-Length": String(SIZE) } });
+          });
+        };
+      })();
+    </script>
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <title>Picness Valley</title>
@@ -128,14 +165,15 @@
       var loaderUrl = buildUrl + "/WebGL.loader.js";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/WebGL.data.br",
+        dataUrl: buildUrl + "/WebGL.1406422f49.data",
+        cacheControl: (url) => url.endsWith("/WebGL.1406422f49.data") ? "immutable" : "no-store",
         frameworkUrl: buildUrl + "/WebGL.framework.js.gz",
         codeUrl: buildUrl + "/WebGL.wasm.gz",
         streamingAssetsUrl: "StreamingAssets",
         fullscreenElementID: "unity-fullscreen-container",
         companyName: "Totoludies",
         productName: "Picness Valley",
-        productVersion: "0.1.172",
+        productVersion: "0.1.232",
         showBanner: unityShowBanner,
         // saves and maps are files in Application.persistentDataPath (ADR 0336):
         // write them to the browser storage (IndexedDB) as soon as they change

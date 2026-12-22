@@ -43,9 +43,11 @@ Clicks target what you see on screen: a villager even while moving, a tree by it
 - **Building site, road or bridge under construction**: they become carpenters and work there until it is finished.
 - **Building or road to destroy**: they become carpenters and go and demolish it.
 - **Item on the ground**: they become carriers and put away the items left lying around, then carry on alone (logisticians keep their job).
-- **Ranger's Cabin, Market Gardener's Hut, Woodcutting Workshop, Logistics Center, mine**: they are assigned there, as long as there are places left.
+- **Ranger's Cabin, Market Gardener's Hut, Woodcutting Workshop, Small Logistics Center, mine**: they are assigned there, as long as there are places left.
 - **Town hall**: an adult goes there and becomes **mayor** on arrival.
-- **Anywhere else**: they lose their job and walk to the clicked spot.
+- **Anywhere else**: they walk to the clicked spot, **keep their job** and go back to work afterwards.
+
+A villager whose [padlock](/en/wiki/metiers/#keeping-a-villager-at-their-post) is closed obeys too: they lend a hand, then go back to their post.
 
 ## Building
 | Action | Control |
@@ -54,23 +56,50 @@ Clicks target what you see on screen: a villager even while moving, a tree by it
 | Turn the building | **R** |
 | Place several in a row | hold **Shift** when releasing the click |
 | Put the tool away | the building's key again |
-| See what unlocks what | **Building tree** button, at the very bottom of the building bar |
+| See what unlocks what | **Building tree** button, at the very top of the building bar |
 | Destroy over an area | **Destroy** button, at the very bottom of the building bar, then drag over the map |
+| Keep what was due to be destroyed | **Cancel demolition** button <img class="pv-res" src="/icons/events/cancel-demolition-framed.webp" alt="" />, to the right of the Destroy button, then drag the green zone |
+| Repair a damaged building | hammer button, at the end of the health bar on its card |
 | Lay out a hedge, a fence or a road | drag the mouse over the ground |
 
-Building keys: Dirt Road **T**, Paved Road **P**, Bridge **O**, Stone bridge **I**, Simple House **H**, Small Storage Area **K**, Small Cellar **C**, Field **J**, Market Gardener's Hut **B**, Logistics Center **L**, Bench **N**, Flower Box **F**, Zebor Statue **U**, Campfire **V**, Lamp Post **Y**, Ranger's Cabin **G**, Woodcutting Workshop **X**. The other buildings have no key: pick them in the bar. **Decorations** are behind the Decorations button of the Roads menu, **statues** behind the Sculptures button of the General buildings menu. A key only works once its building is [unlocked](/en/wiki/arbre-des-batiments/). Keys are read by their position on the keyboard, the same in AZERTY and QWERTY.
+Building keys: Dirt Road **T**, Paved Road **P**, Bridge **O**, Stone bridge **I**, Simple House **H**, Small Storage Area **K**, Small Cellar **C**, Field **J**, Market Gardener's Hut **B**, Small Logistics Center **L**, Bench **N**, Flower Box **F**, Zebor Statue **U**, Campfire **V**, Lamp Post **Y**, Ranger's Cabin **G**, Woodcutting Workshop **X**. The other buildings have no key: pick them in the bar. **Decorations** are behind the Decorations button of the Roads menu, **statues** behind the Sculptures button of the General buildings menu. A key only works once its building is [unlocked](/en/wiki/arbre-des-batiments/). Keys are read by their position on the keyboard, the same in AZERTY and QWERTY.
+
+## Reading the screen
+Three wooden frames surround the map, below the season strip:
+
+- **Top left**: the gear of the menu, the floppy disk and the **resource** counter, iron and crystals included.
+- **Top right**: the time buttons; the number of villagers and four buttons (Villagers, Jobs, Statistics, Housing management); then the thermometer, the temperature, the time and a picture of the **weather**, different by day and by night.
+- **Bottom right**: the [map views](#map-views).
+
+The number of villagers is followed by the **places in houses**, for example "12/15": in **green** when there are places to spare, in **white** when it is just right, in **red** when some are missing.
+
+### Map views
+The plank with a golden eye, at the bottom right, adds information above villagers and buildings. One click turns a view on, another turns it off, and you can turn on several:
+
+| View | What it shows |
+|---|---|
+| **Info** | The villagers' names |
+| **Jobs** | Each villager's job |
+| **Ideology** | A pie chart of opinions above each villager, and the emblem of each [sculpture](/en/wiki/batiments/#sculptures) |
+| **Items** | What buildings contain, and what villagers carry |
+| **Health** | The health of villagers and buildings |
+| **Food** | How hungry each villager is, and the food in buildings |
+| **Warmth** | How warm each villager is, and the firewood in buildings |
+| **Energy** | How tired each villager is |
+| **Map** | The small map of the valley, just above the buttons |
 
 ## Game
 | Action | Control |
 |---|---|
 | Menu (and pause) | **F1** or the gear at the top left |
 | Close a window, go back in the menu | **Esc** |
-| Quick save | **F5** or the floppy disk next to the gear |
+| Quick save | **F5** or the floppy disk below the gear |
 | Quick load | **F9** |
 | Autosave | checkbox in **Menu > Settings**, General tab: every day, every season or every year |
 | Pause / play | **Space** |
-| Game speed | **+** and **-**, or the time bar at the top right (×0.5 to ×20) |
-| Population window | **F2** Villagers, **F3** Jobs, **F4** Statistics; **Homes** button at the top right |
+| Game speed | **+** and **-**, or the time buttons, in the frame at the top right (×0.5 to ×20) |
+| Population window | **F2** Villagers, **F3** Jobs, **F4** Statistics; **Housing management** button in the frame at the top right |
+| Tutorial | checkbox plank at the bottom left: it closes the tutorial, or reopens it where you left off |
 | Zebor's card | **left click** on the dragon |
 | Developer mode (free buildings, events to trigger) | **F12** |
 

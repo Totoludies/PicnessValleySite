@@ -8,7 +8,6 @@ sidebar:
 import EventFacts from '../../../components/EventFacts.astro';
 import FireTable from '../../../components/FireTable.astro';
 import Model3D from '../../../components/Model3D.astro';
-import NextVersion from '../../../components/NextVersion.astro';
 
 Cette page décrit chaque évènement du jeu : ce qui le déclenche, comment il se déroule et ce que vous pouvez y faire. Sauf mention contraire, les durées sont en **temps de jeu à la vitesse ×1** : une journée dure 5 minutes, une année 12 jours, soit 1 heure. La partie commence à l'**année 0, jour 0**.
 
@@ -19,9 +18,9 @@ Cette page décrit chaque évènement du jeu : ce qui le déclenche, comment il 
 | Année 0, 6 h | [Discours d'accueil de Zebor](#le-discours-daccueil) : il vous laisse **2 années** pour bâtir sa place. |
 | Année 1, un des trois matins du printemps | Première [attaque de bandits](#lattaque-des-bandits), puis **une par an**. |
 | Début de l'année 2 (après 2 heures de jeu) | [Visite de Zebor](#la-visite-de-zebor) : il vient voir sa place du sacrifice. |
-| Un an plus tard, à 6 h | Premier [repas de Zebor](#le-repas-de-zebor), puis **un par an**. |
+| 12 jours plus tard (un an), à 6 h | Premier [repas de Zebor](#le-repas-de-zebor). Le deuxième vient **10 jours** après, puis un tous les **8 à 11 jours**. |
 | Au début de chaque saison | Changement de [saison](/wiki/saisons/), avec sa musique et ses couleurs. |
-| À tout moment | [Météo](/wiki/saisons/#la-météo), [naissances, couples et décès](#la-vie-du-village), [réserves basses](#les-réserves-basses). |
+| À tout moment | [Météo](/wiki/saisons/#la-météo), [naissances, couples et décès](#la-vie-du-village), [réserves basses](#les-réserves-basses), [dégâts aux bâtiments](#les-bâtiments-abîmés). |
 
 La visite et le repas de Zebor ont leur **barre sur la frise des saisons**, en haut de l'écran : on les voit approcher.
 
@@ -51,7 +50,7 @@ Zebor se présente, promet de chasser les brigands, et pose sa condition : **deu
 	]}
 />
 
-**Si la [place du sacrifice](/wiki/batiments/#bâtiments-généraux) est terminée**, Zebor vole jusqu'à elle, s'y pose et vous remercie. Il annonce ensuite son prochain repas : la fenêtre donne, en rouge, **le nombre de villageois qu'il attend** dans un an. Ce nombre ne change plus, même si votre village grandit d'ici là.
+**Si la [place du sacrifice](/wiki/batiments/#bâtiments-généraux) est terminée**, Zebor vole jusqu'à elle, s'y pose et vous remercie. Il annonce ensuite son prochain repas : la fenêtre donne, en rouge, **le nombre de villageois qu'il attend** dans 12 jours, soit un an. Ce nombre ne change plus, même si votre village grandit d'ici là.
 
 ![Zebor posé sur sa place du sacrifice](/ui/screens/zebor-visit.webp)
 
@@ -60,8 +59,10 @@ Zebor se présente, promet de chasser les brigands, et pose sa condition : **deu
 ![Zebor ne trouve pas sa place et attaque le village](/ui/screens/square-missing.webp)
 
 :::tip
-La place demande 10 pierres et 4 min 22 s de travail pour un habitant seul, sans compter les trajets : commencez-la dès l'année 1, à plusieurs. Elle se débloque avec votre première maison.
+La place demande 10 pierres et 1 min 20 s de travail pour un habitant seul, sans compter les trajets : terminez-la avant la fin de l'année 1. Elle se débloque avec votre première maison.
 :::
+
+**Une place très abîmée** (sous la moitié de ses [points de vie](/wiki/batiments/#points-de-vie-et-réparation)) compte comme absente : réparez-la avant qu'il arrive.
 
 Si vous **détruisez la place** plus tard, Zebor réclame tout de suite qu'on la refasse. Il n'attaque pas pour autant, mais elle doit être de nouveau terminée pour son prochain repas. Si les bandits sont là le jour de sa visite, il s'en occupe d'abord.
 
@@ -69,15 +70,26 @@ Si vous **détruisez la place** plus tard, Zebor réclame tout de suite qu'on la
 <EventFacts
 	icon="/icons/events/dragon-meal.webp"
 	rows={[
-		['Quand', 'Tous les ans, à 6 h, un an après l’annonce'],
-		['Combien', '6, 12 ou 20 % de la population selon la difficulté'],
+		['Quand', 'À 6 h : 12 jours après l’annonce, puis 10, puis tous les 8 à 11 jours'],
+		['Combien', '6, 12 ou 20 % de la population selon la difficulté, et de plus en plus'],
 		['Qui', 'Des adultes volontaires, choisis par vous'],
 		['Sans repas', 'Il attaque le village'],
 	]}
 />
 
+### Quand revient-il ?
+Zebor mange toujours à **6 h du matin**.
+
+| Repas | Date |
+|---|---|
+| Le premier | **12 jours** après sa visite, soit une année |
+| Le deuxième | **10 jours** après le premier |
+| Les suivants | **8 à 11 jours** après le précédent, au hasard |
+
+Une année ne compte que 12 jours : **deux repas peuvent donc tomber la même année**. La date est connue dès l'annonce : sa barre avance sur la frise des saisons, et la [fiche de la place](#préparer-le-prochain-repas) compte le temps restant.
+
 ### Combien de villageois ?
-Le nombre est fixé **à l'annonce**, un an avant, d'après la population du moment (enfants compris), arrondi **au-dessus**, sans dépasser le nombre d'adultes. C'est le réglage **« Appétit du dragon »** de la [difficulté](/wiki/mecaniques/#difficulté).
+Le nombre est fixé **à l'annonce**, à la fin du repas précédent, d'après la population du moment (enfants compris), arrondi **au-dessus**, sans dépasser le nombre d'adultes. C'est le réglage **« Appétit du dragon »** de la [difficulté](/wiki/mecaniques/#difficulté).
 
 | Population à l'annonce | Facile (6 %) | Normal (12 %) | Difficile (20 %) |
 |---|---|---|---|
@@ -86,12 +98,33 @@ Le nombre est fixé **à l'annonce**, un an avant, d'après la population du mom
 | 30 | 2 | 4 | 6 |
 | 50 | 3 | 6 | 10 |
 
+**Son appétit grandit.** À ce nombre s'ajoutent des villageois en plus, dans toutes les difficultés :
+
+| Repas | En plus |
+|---|---|
+| 1er et 2e | aucun |
+| Du 3e au 6e | **+ 1** |
+| Du 7e au 11e | **+ 2** |
+| Du 12e au 16e | **+ 3** |
+| Ensuite | **+ 1** de plus tous les 5 repas |
+
+Il n'en demande jamais plus que vous n'avez d'adultes, et rien du tout si l'appétit du dragon est réglé à 0 %.
+
+### Préparer le prochain repas
+<img class="pv-icon" src="/icons/buildings/SacrificeSquare.webp" alt="" /> Cliquez sur la **place du sacrifice** : sa fiche montre le numéro du prochain sacrifice, combien de villageois Zebor veut, et dans combien de temps. Un tableau estime vos volontaires, courant par courant, et une bande donne le verdict :
+
+- **verte** : vous avez au moins 15 % de marge ;
+- **orange** : c'est tout juste ;
+- **rouge** : il n'y en aura pas assez.
+
+Ce n'est qu'une estimation : chacun décide le jour du repas.
+
 ### Le déroulement
 1. Zebor s'envole vers sa place, avec une bulle d'impatience. Une fois posé, **le jeu se met en pause** et il appelle à table.
-2. **« Choisir les villageois »** ouvre la fenêtre du choix : glissez les volontaires dans la case du sacrifice, puis validez.
+2. **« Choisir les villageois »** ouvre la fenêtre du choix : glissez les volontaires dans la case du sacrifice, puis validez. Chaque ligne montre aussi les cinq [caractéristiques](/wiki/caracteristiques/) de l'habitant, pour ne pas donner votre meilleur bûcheron.
 3. Les élus quittent tout et marchent vers la place, **tête baissée et mains jointes**. Les habitants qu'ils croisent à 7 cases s'arrêtent, les suivent des yeux et **applaudissent**.
-4. Ils font la queue devant Zebor, qui les avale **un par un**. Il donne son avis une fois sur deux.
-5. Après le dernier, il remercie et annonce **combien il en voudra l'année suivante**. Il repart quand vous acceptez.
+4. Ils font la queue devant Zebor, qui les dévore **un par un**, de [quatre façons différentes](/wiki/dragon/#comment-il-mange). Il donne son avis une fois sur deux.
+5. Après le dernier, il remercie et annonce **combien il en voudra la prochaine fois**. Il repart quand vous acceptez.
 
 ![La fenêtre du choix : les volontaires en haut, les autres en rouge](/ui/screens/sacrifice-choice.webp)
 
@@ -105,10 +138,10 @@ Chaque adulte répond selon son [courant de pensée](/wiki/factions/). Les volon
 | <img class="pv-icon" src="/icons/factions/liberals.webp" alt="" /> | **Capitaliste** | 30 % |
 | <img class="pv-icon" src="/icons/factions/rebels.webp" alt="" /> | **Révolté** | 0 % |
 
-Vous avez donc **un an pour convaincre** : placez des [sculptures](/wiki/batiments/#sculptures) sur les chemins, et choisissez un [maire](/wiki/factions/#le-maire) dont l'opinion vous arrange.
+Vous avez donc **huit jours au moins pour convaincre** : placez des [sculptures](/wiki/batiments/#sculptures) sur les chemins, et choisissez un [maire](/wiki/factions/#le-maire) dont l'opinion vous arrange.
 
 ### Ce qui peut mal tourner
-- **Pas de place terminée** à l'heure du repas : il attaque.
+- **Pas de place terminée**, ou une place trop abîmée, à l'heure du repas : il attaque.
 - **« Ne pas nourrir Zebor »** : il attaque aussitôt.
 - Un élu qui ne trouve **aucun chemin** vers la place pendant une douzaine de secondes est épargné.
 - Pendant son dernier trajet, un élu ne perd plus de points de vie : ni la faim ni le froid ne l'arrêtent.
@@ -128,8 +161,8 @@ Vous avez donc **un an pour convaincre** : placez des [sculptures](/wiki/batimen
 
 - Zebor vole à **14 m** de haut, à 13 m/s, et crache le feu jusqu'à **26 m**. Il vise les habitants dehors ; quand il n'y en a plus, il brûle **la maison occupée la plus proche** pour les faire sortir.
 - Un habitant touché perd **60 points de vie** et prend feu au premier souffle : il en perd ensuite **5 par seconde**. En pleine santé, il a donc environ **8 secondes** pour atteindre l'eau ; avec 60 points de vie ou moins, il meurt sur le coup.
-- En flammes, il court vers **la rivière ou le lac le plus proche** et plonge : le feu s'éteint, il ressort **mouillé**, donc refroidi. Un pont ou une berge dégagée près des maisons sauve des vies.
-- Le souffle touche aussi les bâtiments, les arbres et les buissons à **2 cases** du point visé. Les plantes s'enflamment tout de suite, les bâtiments après plusieurs coups, selon leur [résistance au feu](#la-résistance-au-feu).
+- En flammes, il court vers **la rivière, le lac ou la [fontaine](/wiki/batiments/#décorations) la plus proche** et y plonge : le feu s'éteint, il ressort **mouillé**, donc refroidi. Une fontaine ou une berge dégagée près des maisons sauve des vies. En hiver, l'eau gelée n'éteint rien.
+- Le souffle touche aussi les bâtiments, les arbres et les buissons à **2 cases** du point visé. Les plantes s'enflamment tout de suite, les bâtiments après un à trois coups, selon leur [résistance au feu](#la-résistance-au-feu). Chaque souffle enlève aussi **60 points de vie** aux bâtiments touchés, même à ceux qui ne brûlent jamais.
 - Les enfants arrêtent de jouer, une musique de combat démarre, et le [maire sonne l'alarme](#lalarme-du-maire).
 
 :::caution[Il ne s'arrête pas]
@@ -150,12 +183,11 @@ Une attaque du dragon ne finit que faute de survivants. Elle n'est pas enregistr
 ![Une maison de pierre en flammes](/ui/screens/fire.webp)
 
 ### La résistance au feu
-<NextVersion lang="fr" since="0.1.192" />
-
 Chaque élément encaisse un certain nombre de **coups de feu** avant de s'enflammer. Un souffle de Zebor compte pour **un coup**, et un seul, pour l'habitant visé et pour chaque bâtiment, arbre ou buisson à **2 cases** ou moins. Contre les bandits, il touche tous ceux à moins de 6 m.
 
 - **1** : il s'enflamme au premier coup. **3** : au troisième. **0** : il ne s'enflamme jamais.
 - Si **30 secondes** passent après le dernier coup, le compte **repart de zéro**.
+- Le bois brûle plus vite que la pierre : une maison simple tient **2 coups**, une maison de pierre **3**.
 - Zebor le sait : il s'acharne sur une maison jusqu'à ce qu'elle brûle, puis passe à la suivante.
 - La résistance ne protège que des souffles. Un feu voisin qui se **propage** enflamme d'un coup, quelle que soit la résistance.
 
@@ -181,7 +213,7 @@ Un **chantier** a la même résistance que son bâtiment fini.
 		['Quand', 'Une fois par an, entre 7 h et 11 h, dès l’année 1'],
 		['Message', '« Des bandits attaquent le village ! »'],
 		['Combien', '20, 50 ou 100 % de la population selon la difficulté'],
-		['Fin', 'Tous brûlés par Zebor, ou repartis faute de victime'],
+		['Fin', 'Tous brûlés par Zebor, ou repartis après avoir abîmé le village'],
 	]}
 />
 
@@ -201,13 +233,11 @@ Un **chantier** a la même résistance que son bâtiment fini.
 />
 
 ### Quand viennent-ils ?
-La première attaque tombe **un des trois matins du printemps de l'année 1**, tiré au hasard. Ensuite, il y en a **une par an**, n'importe quel matin, jamais à moins de **2 jours du repas de Zebor**. Ils arrivent par un point de la carte : la caméra y va et suit l'un d'eux, et le jeu repasse en ×1.
+La première attaque tombe **un des trois matins du printemps de l'année 1**, tiré au hasard. Ensuite, il y en a **une par an**, n'importe quel matin, jamais à moins de **2 jours d'un repas de Zebor**, celui d'avant ou celui d'après. Ils arrivent toujours par un point de la carte, même si votre village est fermé par des barrières : la caméra y va et suit l'un d'eux, et le jeu repasse en ×1.
 
 La bande compte une part des habitants en vie, arrondie **au-dessous** : 20 % en Facile, 50 % en Normal, 100 % en Difficile. À moins de 5 habitants en Facile, personne ne vient.
 
 ### Quatre sortes de bandits
-<NextVersion lang="fr" since="0.1.185" />
-
 Chaque bandit a son arme. Hommes et femmes se battent exactement pareil.
 
 | | Bandit | Portée | Dégâts |
@@ -230,11 +260,22 @@ Chaque bandit a son arme. Hommes et femmes se battent exactement pareil.
 | Dégâts | **25 PV** par coup de gourdin ou d'épée, **20 PV** par flèche, **10 PV** par pierre | aucun : il ne se bat pas |
 
 - À moins de **18 m** d'un bandit, un habitant lâche tout et court **se cacher chez lui**, ou à l'opposé s'il n'a pas de maison à portée. Touché par un tir venu de plus loin, il fuit aussi. Il se calme quand les bandits sont à **28 m**.
-- Un habitant chez lui est à l'abri : les bandits n'attaquent pas les maisons. Ils rôdent autour et repartent après **60 secondes** sans voir personne, sans compter le temps passé à tirer sur Zebor.
-- Une ligne de [barrières](/wiki/batiments/#décorations) les oblige à faire le tour, mais n'arrête pas les tirs.
+- Un habitant chez lui est à l'abri, **tant que sa maison tient** : sous la moitié de ses points de vie, tout le monde en sort.
+- Une ligne de [barrières](/wiki/batiments/#décorations) les oblige à faire le tour, mais n'arrête pas les tirs. Si elle ferme tout le village, ils la cassent.
+
+### Quand ils ne voient personne
+Si plus aucun habitant n'est dehors, les bandits **s'en prennent aux bâtiments**, avec les mêmes armes et les mêmes dégâts :
+
+1. d'abord les **maisons habitées** ;
+2. puis les lieux de travail, les chantiers et les champs ;
+3. les décorations en dernier.
+
+Chacun y passe **60 secondes au plus** pendant toute l'attaque, puis il repart. S'il croise un habitant entre-temps, il se remet à le poursuivre. Un seul bandit peut enlever environ 830 points de vie : de quoi abattre une maison simple. Les flèches restent plantées dans les murs.
 
 ### Zebor s'en charge
-Dès leur arrivée, Zebor s'envole et leur crie dessus : « C'est MA vallée ! » Il ne vise **qu'eux** : 60 PV par souffle, puis le feu dès le premier coup, pour tous ceux à moins de **6 m** du point touché. Les bandits en flammes s'enfuient. Seul le dragon peut les blesser : si Zebor meurt, il ne reste que vos maisons pour vous protéger.
+Dès leur arrivée, Zebor s'envole et leur crie dessus : « C'est MA vallée ! » Il ne vise **qu'eux** : 60 PV par souffle, puis le feu dès le premier coup, pour tous ceux à moins de **6 m** du point touché. Les bandits en flammes s'enfuient. Seul le dragon peut les blesser : si Zebor meurt, il ne reste que vos murs pour vous protéger.
+
+**Son feu abîme aussi les alentours**, à 2 cases du point touché : les arbres et les buissons s'enflamment, et chaque bâtiment perd **60 points de vie** par souffle, sans prendre feu. Vos habitants, eux, ne risquent rien. Après la bataille, pensez à [réparer](/wiki/batiments/#points-de-vie-et-réparation).
 
 Et il peut mourir : les archers et les lance-pierres **ripostent**, et chaque tir lui enlève des points de vie. Son feu porte à **26 m**, plus loin que leurs armes : il garde l'avantage, mais une grande bande l'abîme (voir [La mort de Zebor](#la-mort-de-zebor)).
 
@@ -257,8 +298,6 @@ Le maire abandonne ce qu'il fait, court à l'[hôtel de ville](/wiki/batiments/#
 Le maire se choisit depuis la fiche de l'hôtel de ville, ou d'un clic droit dessus avec un adulte sélectionné. L'élu marche jusqu'à la porte et devient maire **en y arrivant** ; un message l'annonce. Les drapeaux du village prennent sa couleur, et il se met à faire des **sermons** aux habitants qui ne pensent pas comme lui : tout est sur la page [Courants de pensée](/wiki/factions/#le-maire).
 
 ## La mort de Zebor
-<NextVersion lang="fr" since="0.1.184" />
-
 <EventFacts
 	icon="/icons/buildings/ZeborStatue.webp"
 	rows={[
@@ -275,7 +314,16 @@ Zebor a **1000 points de vie**, visibles sur sa fiche d'un clic sur lui. Vos hab
 - **Ses blessures sont enregistrées** avec la partie : la recharger ne le soigne pas.
 - **Sa mort est définitive.** Tué en vol, il tombe et s'écrase ; tué au sol, il s'effondre. Son corps reste un quart d'année, puis s'efface.
 
-Personne ne réclame plus de sacrifice ensuite, mais personne ne vous défend non plus : les bandits, eux, reviennent **chaque année**, et ne repartent que s'ils ne voient plus personne.
+Personne ne réclame plus de sacrifice ensuite, mais personne ne vous défend non plus : les bandits, eux, reviennent **chaque année**, et ne repartent qu'après s'en être pris au village.
+
+## Les bâtiments abîmés
+Les bandits et le feu de Zebor enlèvent des [points de vie](/wiki/batiments/#points-de-vie-et-réparation) aux bâtiments. Des messages, en haut à droite, vous disent lesquels :
+
+| | Message | Quand |
+|---|---|---|
+| <img class="pv-icon" src="/icons/events/broken.webp" alt="" /> | **« … n'est plus habitable ! »** ou **« … ne fonctionne plus ! »** | Le bâtiment passe sous la moitié de ses points de vie |
+| <img class="pv-icon" src="/icons/events/broken.webp" alt="" /> | **« … vient de s'effondrer ! »** | Il n'en a plus aucun : ses matériaux et son stock sont perdus |
+| <img class="pv-icon" src="/icons/events/order-build.webp" alt="" /> | **« Réparation terminée »** | Les bâtisseurs l'ont remis à neuf |
 
 ## Les réserves basses
 Deux messages vous préviennent quand le village manque de tout :
@@ -285,7 +333,7 @@ Deux messages vous préviennent quand le village manque de tout :
 | <img class="pv-icon" src="/icons/events/notification-low-food.webp" alt="" /> | **Nourriture** | 70 calories par habitant |
 | <img class="pv-icon" src="/icons/events/notification-low-firewood.webp" alt="" /> | **Bois de chauffe** | 3 bois de chauffe par maison habitée |
 
-Chaque message revient au plus **toutes les 3 minutes**, et jamais pendant les 3 premières minutes d'une partie.
+Chaque message revient au plus **toutes les 3 minutes**, et jamais pendant les 3 premières minutes d'une partie. Celui du bois de chauffe attend le **premier automne** : personne n'en a besoin avant.
 
 ## La vie du village
 Chaque moment important a son message, en haut à droite ; un clic dessus montre l'habitant.
@@ -296,6 +344,7 @@ Chaque moment important a son message, en haut à droite ; un clic dessus montre
 | <img class="pv-icon" src="/icons/bubbles/pregnant.webp" alt="" /> | **Grossesse** | 30 % de chance par nuit passée dans la même maison ; dure 3 jours |
 | <img class="pv-icon" src="/icons/bubbles/newborn.webp" alt="" /> | **Naissance** | Des jumeaux une fois sur trois ; l'enfant [tient de ses parents](/wiki/caracteristiques/#lhéritage--ce-quun-enfant-tient-de-ses-parents) |
 | <img class="pv-icon" src="/icons/events/notification-adult.webp" alt="" /> | **Majorité** | À 8 jours, l'enfant devient adulte : il peut travailler, se marier… et être sacrifié |
+| <img class="pv-icon" src="/icons/events/notification-jobless.webp" alt="" /> | **Sans emploi** | 3 secondes après la perte de son métier, ou 30 secondes après sa majorité ; pas de message si c'est vous qui l'avez retiré |
 | <img class="pv-icon" src="/icons/bubbles/death.webp" alt="" /> | **Décès** | Faim, froid, feu, bandits ou sacrifice : le message dit pourquoi |
 | <img class="pv-icon" src="/icons/events/building-tree.webp" alt="" /> | **Nouveau bâtiment débloqué** | Au premier bâtiment terminé de chaque sorte (voir l'[arbre](/wiki/arbre-des-batiments/)) |
 
@@ -305,4 +354,5 @@ Le détail est sur la page [Habitants](/wiki/habitants/#couples-et-familles).
 - <img class="pv-res" src="/icons/events/game-butterfly.webp" alt="" /> **Printemps** : des papillons volent au-dessus des fleurs, les enfants les chassent au filet. Six espèces d'oiseaux se posent dans les arbres jusqu'à l'automne et s'envolent quand on approche.
 - **Automne** : des **vols d'oies** en V, de 11 à 21 oiseaux, traversent la carte avec leurs cris et leurs ombres au sol. Le premier passe 8 à 20 secondes après le début de la saison.
 - <img class="pv-res" src="/icons/events/game-snowman.webp" alt="" /> **Hiver** : les enfants font des bonshommes de neige, qui fondent dans les 90 dernières secondes de la saison.
+- <img class="pv-res" src="/icons/events/notification-thaw.webp" alt="" /> **Le dégel** : la glace des rivières et des lacs cède vers **22 h 50, le dernier soir de l'hiver**. Un message vous prévient à 18 h : après, on ne traverse plus que par les [ponts](/wiki/batiments/#voiries).
 - **Toute l'année** : pluie, orage, tempêtes et vent, sur la page [Saisons, jour et météo](/wiki/saisons/#la-météo).

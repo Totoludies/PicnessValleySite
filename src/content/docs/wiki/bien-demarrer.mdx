@@ -5,8 +5,6 @@ sidebar:
   order: 1
 ---
 
-import NextVersion from '../../../components/NextVersion.astro';
-
 ## Le départ
 Une nouvelle partie commence à 6 h, au premier jour du printemps, avec **quelques habitants** (voir [Les villageois de départ](#les-villageois-de-départ)), posés près du drapeau de départ de la carte. **Aucun bâtiment, aucune ressource.** La barre de constructions, à gauche de l'écran, ne propose d'abord que **trois bâtiments** : la route de terre, la maison simple et la petite aire de stockage. Les autres se débloquent en construisant, comme le montre l'[Arbre des bâtiments](/wiki/arbre-des-batiments/).
 
@@ -22,8 +20,6 @@ Une nouvelle partie commence à 6 h, au premier jour du printemps, avec **quelqu
 L'**appétit du dragon** est la part des villageois que Zebor réclame à chaque [repas](/wiki/evenements/#le-repas-de-zebor) ; les **bandits** attaquent avec une bande égale à cette part de votre population. Le détail est sur la page [Mécaniques de jeu](/wiki/mecaniques/#difficulté).
 
 ### Les villageois de départ
-<NextVersion lang="fr" since="0.1.177" />
-
 La difficulté décide aussi de vos premiers habitants et de leur [courant de pensée](/wiki/factions/). L'écran **Nouvelle partie** les affiche :
 
 | Difficulté | Villageois de départ |
@@ -41,23 +37,43 @@ La difficulté décide aussi de vos premiers habitants et de leur [courant de pe
 ## Le tutoriel
 La partie s'ouvre en pause : le dragon [Zebor](/wiki/dragon/) vous accueille dans sa vallée et pose sa condition, **une place du sacrifice dans deux ans**. Son [discours](/wiki/bulles-de-zebor/) peut se passer. La fenêtre du tutoriel vient ensuite : **« D'accord »** le lance, **« Non pas besoin »** relance le jeu.
 
+Une **planche à case**, en bas à gauche de l'écran, l'ouvre et le ferme à tout moment : il reprend là où vous l'avez laissé.
+
 Le tutoriel se lit en haut à gauche de l'écran, une étape à la fois. Les boutons à utiliser sont entourés d'un anneau jaune, et chaque objectif se coche tout seul quand vous l'atteignez.
 
 | Étape | Objectifs |
 |---|---|
+| Accueil | Repérer la planche du tutoriel, puis **« Passer »**. |
 | 1 | Lancer le jeu en vitesse normale (bouton Lecture). |
 | 2 | Bouger la caméra, zoomer et faire tourner la caméra (clic droit maintenu). |
 | 3 | Sélectionner un villageois. |
-| 4 | Envoyer vos villageois couper du bois et récolter 15 bûches. |
+| 4 | Envoyer vos villageois couper du bois et récolter 15 bûches ; celles déjà rangées comptent. |
 | 5 | Poser le chantier d'une maison simple. |
-| 6 | Préparer le terrain, apporter les ressources, avoir un bâtisseur et finir la maison. |
+| 6 | Préparer le terrain, apporter les ressources, avoir un bâtisseur et finir la maison. Si vous en avez déjà une, les étapes 5 et 6 sont acquises. |
 | 7 | Ramasser des baies. |
 | 8 | Construire une petite aire de stockage. |
 | 9 | Construire un atelier de coupe de bois, avoir un fendeur et du bois de chauffe. |
 | 10 | Tracer et construire une route de terre. |
-| 11 | Ouvrir la fenêtre des métiers. |
+| 11 | Ouvrir la fenêtre des métiers, lire son mode d'emploi, puis la fermer. |
 
-Des feux d'artifice saluent la fin du tutoriel. La croix le ferme à tout moment.
+Des feux d'artifice saluent la fin du tutoriel. La croix le ferme aussi.
+
+### Les petits tutoriels
+D'autres explications s'ouvrent toutes seules au fil du jeu, **une fois par partie**, même si le tutoriel est fermé :
+
+| Quand | Ce qu'il explique |
+|---|---|
+| Première cabane du maraîcher | Le cercle de travail, le cadenas, replanter un buisson |
+| Première cabane du garde forestier | Les arbres visés, les gardes forestiers |
+| Deuxième maison | Choisir la maison d'un habitant, la cheminée, renommer |
+| Troisième maison | La [gestion des habitations](/wiki/habitants/#choisir-la-maison-dun-habitant) |
+| Premier repas annoncé | La fiche de la [place du sacrifice](/wiki/evenements/#préparer-le-prochain-repas) |
+| 10 minutes de jeu | La liste des villageois |
+| 20 minutes de jeu | Les [vues de la carte](/wiki/commandes/#les-vues-de-la-carte) |
+| 20 cases de route | La marche sur les routes, détruire et annuler |
+| Premier hôtel de ville | Choisir un [maire](/wiki/factions/#le-maire) |
+| Première statue | Le cercle d'influence |
+| 5 bâtiments | L'[arbre des bâtiments](/wiki/arbre-des-batiments/) |
 
 ## Les premières minutes
 Le tutoriel suit ce chemin ; voici pourquoi :
@@ -67,7 +83,7 @@ Le tutoriel suit ce chemin ; voici pourquoi :
 3. **Nourrissez-les.** Faites cueillir les baies des buissons et rangez-les : une [petite aire de stockage](/wiki/batiments/#stockages), puis le petit cellier qu'elle débloque.
 4. **Préparez l'hiver.** Le bois de chauffe vient de l'[atelier de coupe de bois](/wiki/batiments/), qui fend les bûches. Une année ne dure qu'une heure à vitesse normale, et l'hiver descend sous zéro.
 5. **Pensez à Zebor.** Il vient voir sa [place du sacrifice](/wiki/batiments/#bâtiments-généraux) au début de l'année 2, après deux heures de jeu : votre première maison la débloque, il vous faut **10 pierres**. Sans elle, il brûle le village.
-6. **Attendez-vous aux bandits** dès le printemps de l'année 1 : des maisons pour se cacher valent mieux qu'un camp à la belle étoile.
+6. **Attendez-vous aux bandits** dès le printemps de l'année 1 : des maisons pour se cacher valent mieux qu'un camp à la belle étoile. S'ils ne trouvent personne, ils s'en prennent aux murs : pensez à [réparer](/wiki/batiments/#points-de-vie-et-réparation) ensuite.
 
 :::tip
 La fenêtre de la population (**F3** pour les métiers) répartit vos habitants entre les métiers en quelques clics.

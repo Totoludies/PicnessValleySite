@@ -9,7 +9,7 @@ export const routes = {
 const strings = {
 	fr: {
 		siteDescription:
-			"Picness Valley, un jeu de village en 3D : guidez quatre habitants dans une vallée sauvage, au fil des saisons. Jouable dans le navigateur.",
+			"Picness Valley, un jeu de village en 3D : guidez une poignée d'habitants dans une vallée sauvage, au fil des saisons. Jouable dans le navigateur.",
 		navGame: 'Le jeu',
 		navPlay: 'Jouer',
 		navNotes: 'Notes de version',
@@ -48,11 +48,11 @@ const strings = {
 		],
 		mechanicsWarning: 'Mais trop de révoltés vous condamnera à coup sûr.',
 		threatsTitle: 'Le dragon, les bandits et vous',
-		threatsIntro: "Zebor chasse les bandits qui attaquent le village chaque année. Mais sa protection se paie : une place du sacrifice, puis un repas tous les ans.",
+		threatsIntro: "Zebor chasse les bandits qui attaquent le village chaque année. Mais sa protection se paie : une place du sacrifice, puis des repas de plus en plus copieux.",
 		threats: [
 			{ image: 'zebor-visit', width: 800, height: 450, name: 'Zebor vient voir sa place', text: "Vous avez deux ans pour bâtir sa place du sacrifice. Il vient vérifier, et il parle !", path: 'evenements/#la-visite-de-zebor' },
-			{ image: 'sacrifice-choice', width: 724, height: 452, name: 'Un repas chaque année', text: "Choisissez des volontaires : selon leurs idées, vos villageois acceptent ou refusent.", path: 'evenements/#le-repas-de-zebor' },
-			{ image: 'dragon-attack', width: 880, height: 495, name: 'Le feu du dragon', text: "Pas de place, pas de repas ? Il brûle le village, ses maisons et ses habitants.", path: 'evenements/#lattaque-du-dragon' },
+			{ image: 'sacrifice-choice', width: 724, height: 452, name: 'Zebor passe à table', text: "Choisissez des volontaires : selon leurs idées, vos villageois acceptent ou refusent.", path: 'evenements/#le-repas-de-zebor' },
+			{ image: 'dragon-attack', width: 880, height: 495, name: 'Le feu du dragon', text: "Pas de place, pas de repas ? Il brûle le village, ses maisons et ses habitants. À vous de réparer ce qui tient encore debout.", path: 'evenements/#lattaque-du-dragon' },
 			{ image: 'building-tree', width: 994, height: 678, name: "L'arbre des bâtiments", text: "Chaque bâtiment terminé en débloque d'autres : maison de pierre, hôtel de ville, mine, sculptures.", path: 'arbre-des-batiments/' },
 		],
 		threatsMore: 'Tous les évènements et leurs règles',
@@ -68,7 +68,7 @@ const strings = {
 			{ icon: 'stone', name: 'Pierre', text: 'Ramassée dans les rochers ou tirée des mines, pour construire et paver les routes.' },
 			{ icon: 'iron', name: 'Fer', text: 'Extrait par les mineurs dans les carrières de fer.' },
 			{ icon: 'crystals', name: 'Cristaux', text: 'Extraits par les mineurs dans les carrières de cristaux.' },
-			{ icon: 'berry', name: 'Baies', text: 'Cueillies sur les buissons, qui en regagnent au printemps et en hiver.' },
+			{ icon: 'berry', name: 'Baies', text: 'Cueillies sur les buissons, qui en regagnent au printemps et un peu en hiver.' },
 			{ icon: 'mushroom', name: 'Champignons', text: "Ils poussent près des arbres à l'automne, à ramasser avant l'hiver." },
 			{ icon: 'potato', name: 'Pommes de terre', text: 'Cultivées dans les champs, elles poussent en six jours, en toute saison.' },
 			{ icon: 'stump', name: 'Souches', text: 'Déracinées par les cueilleurs, elles permettent de replanter des buissons.' },
@@ -167,7 +167,7 @@ const strings = {
 	},
 	en: {
 		siteDescription:
-			'Picness Valley, a 3D village game: guide four villagers through a wild valley, season after season. Playable in your browser.',
+			'Picness Valley, a 3D village game: guide a handful of villagers through a wild valley, season after season. Playable in your browser.',
 		navGame: 'The game',
 		navPlay: 'Play',
 		navNotes: 'Patch notes',
@@ -206,11 +206,11 @@ const strings = {
 		],
 		mechanicsWarning: 'But too many Rebels will doom you for sure.',
 		threatsTitle: 'The dragon, the bandits and you',
-		threatsIntro: 'Zebor drives off the bandits who attack the village every year. But his protection has a price: a sacrifice square, then a meal every year.',
+		threatsIntro: 'Zebor drives off the bandits who attack the village every year. But his protection has a price: a sacrifice square, then bigger and bigger meals.',
 		threats: [
 			{ image: 'zebor-visit', width: 800, height: 450, name: 'Zebor comes to see his square', text: 'You have two years to build his sacrifice square. He comes to check, and he talks!', path: 'evenements/#zebors-visit' },
-			{ image: 'sacrifice-choice', width: 724, height: 452, name: 'A meal every year', text: 'Choose volunteers: depending on their ideas, your villagers accept or refuse.', path: 'evenements/#zebors-meal' },
-			{ image: 'dragon-attack', width: 880, height: 495, name: "The dragon's fire", text: 'No square, no meal? He burns the village, its houses and its people.', path: 'evenements/#the-dragon-attack' },
+			{ image: 'sacrifice-choice', width: 724, height: 452, name: 'Zebor sits down to eat', text: 'Choose volunteers: depending on their ideas, your villagers accept or refuse.', path: 'evenements/#zebors-meal' },
+			{ image: 'dragon-attack', width: 880, height: 495, name: "The dragon's fire", text: 'No square, no meal? He burns the village, its houses and its people. Then repair whatever is still standing.', path: 'evenements/#the-dragon-attack' },
 			{ image: 'building-tree', width: 994, height: 678, name: 'The building tree', text: 'Each finished building unlocks others: stone house, town hall, mine, sculptures.', path: 'arbre-des-batiments/' },
 		],
 		threatsMore: 'All events and their rules',
@@ -226,7 +226,7 @@ const strings = {
 			{ icon: 'stone', name: 'Stone', text: 'Collected from rocks or dug out of mines, for building and paving roads.' },
 			{ icon: 'iron', name: 'Iron', text: 'Dug out of iron quarries by miners.' },
 			{ icon: 'crystals', name: 'Crystals', text: 'Dug out of crystal quarries by miners.' },
-			{ icon: 'berry', name: 'Berries', text: 'Picked from bushes, which regrow some in spring and winter.' },
+			{ icon: 'berry', name: 'Berries', text: 'Picked from bushes, which regrow some in spring and a few in winter.' },
 			{ icon: 'mushroom', name: 'Mushrooms', text: 'They grow near the trees in autumn, to pick before winter.' },
 			{ icon: 'potato', name: 'Potatoes', text: 'Grown in fields, they take six days to grow, in any season.' },
 			{ icon: 'stump', name: 'Stumps', text: 'Dug up by gatherers, they let you replant bushes.' },

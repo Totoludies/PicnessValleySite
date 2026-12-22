@@ -151,10 +151,11 @@ for (const [file, id] of Object.entries(TASK_SOUNDS)) {
 const bank = join(game, 'ArtSource/Sounds/Bank');
 for (const file of await wavs(bank)) {
 	const id = basename(file, '.wav').replace(/_\d+$/, '');
-	if (!SKIPPED_BANK.has(id)) await addWav('bank', id, join(bank, file));
+	// A sound with a real recording is never heard from the bank, even when the export holds both.
+	if (!SKIPPED_BANK.has(id) && !manifest.recorded?.[id]) await addWav('bank', id, join(bank, file));
 }
 for (const [id, make] of Object.entries(GAME_SYNTH)) {
-	if (manifest.bank?.[id]) continue;
+	if (manifest.bank?.[id] || manifest.recorded?.[id]) continue;
 	for (const wav of make()) await addSound('bank', id, wav);
 }
 for (const file of await wavs(join(bank, 'Weather'))) {

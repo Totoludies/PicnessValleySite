@@ -136,6 +136,12 @@
 				"seconds": 21.2
 			}
 		],
+		"BuildingPieceFall": [
+			{
+				"file": "/sounds/recorded/BuildingPieceFall1.mp3",
+				"seconds": 2.4
+			}
+		],
 		"ChildLaugh": [
 			{
 				"file": "/sounds/recorded/ChildLaugh1.mp3",
@@ -286,6 +292,12 @@
 				"seconds": 0.4
 			}
 		],
+		"DragonCrunch": [
+			{
+				"file": "/sounds/recorded/DragonCrunch1.mp3",
+				"seconds": 0.7
+			}
+		],
 		"DragonDeath": [
 			{
 				"file": "/sounds/recorded/DragonDeath1.mp3",
@@ -306,6 +318,36 @@
 			{
 				"file": "/sounds/recorded/DragonFire2.mp3",
 				"seconds": 2.4
+			}
+		],
+		"DragonGulp": [
+			{
+				"file": "/sounds/recorded/DragonGulp1.mp3",
+				"seconds": 0.4
+			}
+		],
+		"DragonSlurp": [
+			{
+				"file": "/sounds/recorded/DragonSlurp1.mp3",
+				"seconds": 0.9
+			}
+		],
+		"DragonSplat": [
+			{
+				"file": "/sounds/recorded/DragonSplat1.mp3",
+				"seconds": 0.8
+			}
+		],
+		"DragonTear": [
+			{
+				"file": "/sounds/recorded/DragonTear1.mp3",
+				"seconds": 0.8
+			}
+		],
+		"Eat": [
+			{
+				"file": "/sounds/recorded/Eat1.mp3",
+				"seconds": 0.8
 			}
 		],
 		"FirewoodFall": [
@@ -575,6 +617,12 @@
 				"seconds": 0.8
 			}
 		],
+		"Carnival1": [
+			{
+				"file": "/sounds/zebor/Carnival1.mp3",
+				"seconds": 3.1
+			}
+		],
 		"Coming1": [
 			{
 				"file": "/sounds/zebor/Coming1.mp3",
@@ -603,6 +651,18 @@
 			{
 				"file": "/sounds/zebor/FoodTime1.mp3",
 				"seconds": 2.2
+			}
+		],
+		"FoulWeather1": [
+			{
+				"file": "/sounds/zebor/FoulWeather1.mp3",
+				"seconds": 2.3
+			}
+		],
+		"Freezing1": [
+			{
+				"file": "/sounds/zebor/Freezing1.mp3",
+				"seconds": 2.5
 			}
 		],
 		"Full1": [
@@ -653,6 +713,12 @@
 				"seconds": 6.6
 			}
 		],
+		"Pouring1": [
+			{
+				"file": "/sounds/zebor/Pouring1.mp3",
+				"seconds": 3
+			}
+		],
 		"SquareDestroyed1": [
 			{
 				"file": "/sounds/zebor/SquareDestroyed1.mp3",
@@ -686,7 +752,7 @@
 		"Voice2": [
 			{
 				"file": "/sounds/zebor/Voice2.mp3",
-				"seconds": 4.7
+				"seconds": 5.3
 			}
 		],
 		"Voice3": [
@@ -801,10 +867,52 @@
 		]
 	},
 	"bank": {
+		"ArrowHit": [
+			{
+				"file": "/sounds/bank/ArrowHit1.mp3",
+				"seconds": 0.3
+			},
+			{
+				"file": "/sounds/bank/ArrowHit2.mp3",
+				"seconds": 0.3
+			},
+			{
+				"file": "/sounds/bank/ArrowHit3.mp3",
+				"seconds": 0.3
+			}
+		],
+		"BowShot": [
+			{
+				"file": "/sounds/bank/BowShot1.mp3",
+				"seconds": 0.5
+			},
+			{
+				"file": "/sounds/bank/BowShot2.mp3",
+				"seconds": 0.5
+			},
+			{
+				"file": "/sounds/bank/BowShot3.mp3",
+				"seconds": 0.5
+			}
+		],
 		"BuildingDone": [
 			{
 				"file": "/sounds/bank/BuildingDone1.mp3",
 				"seconds": 1.6
+			}
+		],
+		"ClubHit": [
+			{
+				"file": "/sounds/bank/ClubHit1.mp3",
+				"seconds": 0.4
+			},
+			{
+				"file": "/sounds/bank/ClubHit2.mp3",
+				"seconds": 0.4
+			},
+			{
+				"file": "/sounds/bank/ClubHit3.mp3",
+				"seconds": 0.4
 			}
 		],
 		"Crickets": [
@@ -819,14 +927,32 @@
 				"seconds": 2
 			}
 		],
-		"Eat": [
+		"DoorClose": [
 			{
-				"file": "/sounds/bank/Eat1.mp3",
-				"seconds": 0.5
+				"file": "/sounds/bank/DoorClose1.mp3",
+				"seconds": 0.3
 			},
 			{
-				"file": "/sounds/bank/Eat2.mp3",
-				"seconds": 0.5
+				"file": "/sounds/bank/DoorClose2.mp3",
+				"seconds": 0.3
+			},
+			{
+				"file": "/sounds/bank/DoorClose3.mp3",
+				"seconds": 0.3
+			}
+		],
+		"DoorOpen": [
+			{
+				"file": "/sounds/bank/DoorOpen1.mp3",
+				"seconds": 0.3
+			},
+			{
+				"file": "/sounds/bank/DoorOpen2.mp3",
+				"seconds": 0.3
+			},
+			{
+				"file": "/sounds/bank/DoorOpen3.mp3",
+				"seconds": 0.3
 			}
 		],
 		"Error": [
@@ -939,6 +1065,20 @@
 				"seconds": 0.6
 			}
 		],
+		"SlingShot": [
+			{
+				"file": "/sounds/bank/SlingShot1.mp3",
+				"seconds": 0.3
+			},
+			{
+				"file": "/sounds/bank/SlingShot2.mp3",
+				"seconds": 0.3
+			},
+			{
+				"file": "/sounds/bank/SlingShot3.mp3",
+				"seconds": 0.3
+			}
+		],
 		"Snore": [
 			{
 				"file": "/sounds/bank/Snore1.mp3",
@@ -997,6 +1137,34 @@
 				"seconds": 0.3
 			}
 		],
+		"StoneHit": [
+			{
+				"file": "/sounds/bank/StoneHit1.mp3",
+				"seconds": 0.3
+			},
+			{
+				"file": "/sounds/bank/StoneHit2.mp3",
+				"seconds": 0.3
+			},
+			{
+				"file": "/sounds/bank/StoneHit3.mp3",
+				"seconds": 0.3
+			}
+		],
+		"SwordHit": [
+			{
+				"file": "/sounds/bank/SwordHit1.mp3",
+				"seconds": 0.4
+			},
+			{
+				"file": "/sounds/bank/SwordHit2.mp3",
+				"seconds": 0.4
+			},
+			{
+				"file": "/sounds/bank/SwordHit3.mp3",
+				"seconds": 0.4
+			}
+		],
 		"UiClick": [
 			{
 				"file": "/sounds/bank/UiClick1.mp3",
@@ -1035,30 +1203,16 @@
 				"seconds": 0.4
 			}
 		],
-		"Victory": [
-			{
-				"file": "/sounds/bank/Victory1.mp3",
-				"seconds": 2.2
-			}
-		],
 		"Unlock": [
 			{
 				"file": "/sounds/bank/Unlock1.mp3",
 				"seconds": 2.4
 			}
 		],
-		"ClubHit": [
+		"Victory": [
 			{
-				"file": "/sounds/bank/ClubHit1.mp3",
-				"seconds": 0.4
-			},
-			{
-				"file": "/sounds/bank/ClubHit2.mp3",
-				"seconds": 0.4
-			},
-			{
-				"file": "/sounds/bank/ClubHit3.mp3",
-				"seconds": 0.4
+				"file": "/sounds/bank/Victory1.mp3",
+				"seconds": 2.2
 			}
 		]
 	},

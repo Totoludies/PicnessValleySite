@@ -6,7 +6,6 @@ sidebar:
 ---
 
 import Model3D from '../../../../components/Model3D.astro';
-import NextVersion from '../../../../components/NextVersion.astro';
 import ZeborVoices from '../../../../components/ZeborVoices.astro';
 
 The valley of Picness is guarded by **Zebor the dragon**. In exchange for the right to settle here, he demands to be fed human lives. If he is not satisfied, he will raze your village. It is up to you to organise your society so that your villagers agree to the ultimate sacrifice: that is what the [schools of thought](/en/wiki/factions/) are all about.
@@ -14,7 +13,7 @@ The valley of Picness is guarded by **Zebor the dragon**. In exchange for the ri
 <Model3D
 	title="Zebor"
 	src="dragon"
-	caption="Pick an animation: idle, nap, take-off, flight, landing, or his fall if he loses all his health."
+	caption="Pick an animation: idle, nap, take-off, flight, landing, his meals, or his fall if he loses all his health."
 />
 
 ## What he expects from you
@@ -22,12 +21,22 @@ The valley of Picness is guarded by **Zebor the dragon**. In exchange for the ri
 |---|---|---|
 | When you arrive | That you listen: he welcomes you | |
 | Start of year 2 | A finished [sacrifice square](/en/wiki/batiments/#general-buildings) | He [attacks](/en/wiki/evenements/#the-dragon-attack) |
-| One year later, then every year | A [meal](/en/wiki/evenements/#zebors-meal): 6, 12 or 20 % of the population depending on difficulty | He attacks |
+| 12 days later, then every 8 to 11 days | A [meal](/en/wiki/evenements/#zebors-meal): 6, 12 or 20 % of the population depending on difficulty, and [more and more](/en/wiki/evenements/#how-many-villagers) | He attacks |
 
 In return, he drives off [bandits](/en/wiki/evenements/#the-bandit-raid): he is the only one who can hurt them, even if some of them [shoot at him](#his-card-and-health). All the rules and figures are on the [Events](/en/wiki/evenements/) page.
 
+## How he eats
+Zebor has **four ways** of devouring a villager. He goes through all of them before starting again, in random order:
+
+- he **swallows them whole**;
+- he **nibbles** at them, bite after bite;
+- he **tears them in two**;
+- he **crushes** them flat as a pancake, then swallows them with his tongue.
+
+It is bloody. The stains fade little by little.
+
 ## He talks!
-Zebor comments on village life, with his voice and his bubbles. A sample, while he enjoys his meal:
+Zebor comments on village life, and even on the **weather**, with his voice and his bubbles. A sample, while he enjoys his meal:
 
 <ZeborVoices lang="en" moments={['tastes']} titles={false} />
 
@@ -45,8 +54,6 @@ Zebor has his own spot on the map, sometimes on top of a plateau. There he switc
 His flight always passes **over your villagers' starting point**. He follows the game speed: he stops when paused and races at ×20.
 
 ## His card and health
-<NextVersion lang="en" since="0.1.184" />
-
 A **left click** on Zebor opens his card, with his portrait, what he is doing ("He is watching over his valley.", "He is taking a nap and regaining his strength.") and his **1000 health points**, ten times a villager's.
 
 | What changes his health | Effect |

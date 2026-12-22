@@ -3,6 +3,7 @@
 # Lit les fichiers .blend du dépôt Unity voisin (ArtSource/), les exporte en GLB avec Blender
 # (animations comprises), puis les compresse (meshopt) avec gltf-transform.
 # Usage : bash scripts/export-models.sh   (depuis la racine du site)
+# Seulement certains fichiers .blend : ONLY="TownToonDragon TownToonWalker" bash scripts/export-models.sh
 set -euo pipefail
 GAME="${GAME:-../Picness-Valley}"
 BLENDER="${BLENDER:-/c/Program Files/Blender Foundation/Blender 5.2/blender.exe}"
@@ -12,6 +13,7 @@ mkdir -p "$OUT"
 
 run() {
 	local file="$1"; shift
+	[ -z "${ONLY:-}" ] || [[ " $ONLY " == *" $file "* ]] || return 0
 	"$BLENDER" --background "$GAME/ArtSource/$file.blend" --python scripts/export_glb.py -- "$TMP" "$@" | grep EXPORTED
 }
 

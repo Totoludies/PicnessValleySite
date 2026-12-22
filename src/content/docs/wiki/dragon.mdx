@@ -6,7 +6,6 @@ sidebar:
 ---
 
 import Model3D from '../../../components/Model3D.astro';
-import NextVersion from '../../../components/NextVersion.astro';
 import ZeborVoices from '../../../components/ZeborVoices.astro';
 
 La vallée de Picness est gardée par le **dragon Zebor**. En échange du droit de s'y installer, il exige d'être nourri de vies humaines. S'il n'est pas repu, il rasera votre village. À vous d'organiser votre société pour que vos habitants consentent au sacrifice ultime : c'est tout l'enjeu des [courants de pensée](/wiki/factions/).
@@ -14,7 +13,7 @@ La vallée de Picness est gardée par le **dragon Zebor**. En échange du droit 
 <Model3D
 	title="Zebor"
 	src="dragon"
-	caption="Choisissez une animation : repos, sieste, envol, vol, atterrissage, ou sa chute s'il perd tous ses points de vie."
+	caption="Choisissez une animation : repos, sieste, envol, vol, atterrissage, ses repas, ou sa chute s'il perd tous ses points de vie."
 />
 
 ## Ce qu'il attend de vous
@@ -22,12 +21,22 @@ La vallée de Picness est gardée par le **dragon Zebor**. En échange du droit 
 |---|---|---|
 | À votre arrivée | Que vous l'écoutiez : il vous souhaite la bienvenue | |
 | Début de l'année 2 | Une [place du sacrifice](/wiki/batiments/#bâtiments-généraux) terminée | Il [attaque](/wiki/evenements/#lattaque-du-dragon) |
-| Un an plus tard, puis chaque année | Un [repas](/wiki/evenements/#le-repas-de-zebor) : 6, 12 ou 20 % de la population selon la difficulté | Il attaque |
+| 12 jours plus tard, puis tous les 8 à 11 jours | Un [repas](/wiki/evenements/#le-repas-de-zebor) : 6, 12 ou 20 % de la population selon la difficulté, et [de plus en plus](/wiki/evenements/#combien-de-villageois-) | Il attaque |
 
 En échange, il chasse les [bandits](/wiki/evenements/#lattaque-des-bandits) : il est le seul à pouvoir les blesser, même si certains [lui tirent dessus](#sa-fiche-et-sa-santé). Toutes les règles et les chiffres sont sur la page [Évènements](/wiki/evenements/).
 
+## Comment il mange
+Zebor a **quatre façons** de dévorer un villageois. Il les passe toutes avant de recommencer, dans un ordre tiré au hasard :
+
+- il l'**avale tout rond** ;
+- il le **grignote**, bouchée après bouchée ;
+- il le **déchire en deux** ;
+- il l'**écrase** comme une crêpe, puis l'avale avec la langue.
+
+C'est sanglant. Les taches s'effacent peu à peu.
+
 ## Il parle !
-Zebor commente la vie du village, avec sa voix et ses bulles. Un extrait, pendant son repas :
+Zebor commente la vie du village, et même la **météo**, avec sa voix et ses bulles. Un extrait, pendant son repas :
 
 <ZeborVoices lang="fr" moments={['tastes']} titles={false} />
 
@@ -45,8 +54,6 @@ Zebor a sa place sur la carte, parfois au sommet d'un plateau. Il y alterne :
 Son vol passe toujours **au-dessus du point de départ de vos habitants**. Il suit la vitesse du jeu : il s'arrête en pause et file en ×20.
 
 ## Sa fiche et sa santé
-<NextVersion lang="fr" since="0.1.184" />
-
 Un **clic gauche** sur Zebor ouvre sa fiche, avec son portrait, ce qu'il fait (« Il surveille sa vallée. », « Il fait la sieste et reprend des forces. ») et ses **1000 points de vie**, dix fois ceux d'un habitant.
 
 | Ce qui change sa santé | Effet |

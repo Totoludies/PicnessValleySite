@@ -1,5 +1,5 @@
 ---
-// Tableau de tous les bâtiments : coût, taille, temps de construction, résistance au feu et ce qui les débloque (src/data/buildings.ts).
+// Tableau de tous les bâtiments : coût, taille, temps de construction, résistance au feu, points de vie et ce qui les débloque (src/data/buildings.ts).
 // Usage dans une page .mdx : <BuildingTable lang="fr" />
 import type { Lang } from '../i18n';
 import { BUILDINGS, CATEGORIES, building, buildingLink, workText } from '../data/buildings';
@@ -12,8 +12,8 @@ interface Props {
 
 const { lang } = Astro.props;
 const text = {
-	fr: { name: 'Bâtiment', key: 'Touche', cost: 'Coût', size: 'Taille', time: 'Construction', fire: 'Feu', fireHint: 'Résistance au feu : coups de feu avant de s’enflammer', needs: 'Débloqué par', start: 'Dès le départ', unique: 'un seul par village' },
-	en: { name: 'Building', key: 'Key', cost: 'Cost', size: 'Size', time: 'Building time', fire: 'Fire', fireHint: 'Fire resistance: hits of fire before it catches fire', needs: 'Unlocked by', start: 'From the start', unique: 'one per village' },
+	fr: { name: 'Bâtiment', key: 'Touche', cost: 'Coût', size: 'Taille', time: 'Construction', fire: 'Feu', fireHint: 'Résistance au feu : coups de feu avant de s’enflammer', hp: 'PV', hpHint: 'Points de vie', needs: 'Débloqué par', start: 'Dès le départ', unique: 'un seul par village' },
+	en: { name: 'Building', key: 'Key', cost: 'Cost', size: 'Size', time: 'Building time', fire: 'Fire', fireHint: 'Fire resistance: hits of fire before it catches fire', hp: 'HP', hpHint: 'Health points', needs: 'Unlocked by', start: 'From the start', unique: 'one per village' },
 }[lang];
 ---
 
@@ -27,12 +27,13 @@ const text = {
 				<th>{text.size}</th>
 				<th>{text.time}</th>
 				<th><abbr title={text.fireHint}>{text.fire}</abbr></th>
+				<th><abbr title={text.hpHint}>{text.hp}</abbr></th>
 				<th>{text.needs}</th>
 			</tr>
 		</thead>
 		{CATEGORIES.map((category) => (
 			<tbody>
-				<tr class="category"><th colspan="8" scope="rowgroup">{category.name[lang]}</th></tr>
+				<tr class="category"><th colspan="9" scope="rowgroup">{category.name[lang]}</th></tr>
 				{BUILDINGS.filter((b) => b.category === category.id).map((b) => (
 					<tr>
 						<td class="icon"><img src={`/icons/buildings/${b.icon}.webp`} alt="" width="192" height="198" loading="lazy" /></td>
@@ -45,6 +46,7 @@ const text = {
 						<td>{b.size[lang]}</td>
 						<td class="time">{workText(b, lang)}</td>
 						<td><FireResistance lang={lang} id={b.id} compact /></td>
+						<td class="time">{b.hp ?? <span class="none">–</span>}</td>
 						<td>{b.needs ? building(b.needs).name[lang] : <span class="start">{text.start}</span>}</td>
 					</tr>
 				))}
@@ -65,7 +67,7 @@ const text = {
 
 	table {
 		width: 100%;
-		min-width: 720px;
+		min-width: 780px;
 		border-collapse: collapse;
 		font-size: 0.94rem;
 		line-height: 1.3;

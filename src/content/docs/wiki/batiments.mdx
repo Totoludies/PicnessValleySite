@@ -1,6 +1,6 @@
 ---
 title: Bâtiments
-description: Tous les bâtiments de Picness Valley, leur coût, leur temps de construction, leur résistance au feu, ce qui les débloque, leur raccourci et leur rôle, avec leurs modèles 3D.
+description: Tous les bâtiments de Picness Valley, leur coût, leur temps de construction, leur résistance au feu, leurs points de vie, ce qui les débloque, leur raccourci et leur rôle, avec leurs modèles 3D.
 sidebar:
   order: 3
 ---
@@ -9,7 +9,6 @@ import Model3D from '../../../components/Model3D.astro';
 import BuildingTable from '../../../components/BuildingTable.astro';
 import BuildingFacts from '../../../components/BuildingFacts.astro';
 import FireResistance from '../../../components/FireResistance.astro';
-import NextVersion from '../../../components/NextVersion.astro';
 
 Les bâtiments se posent depuis la **barre de constructions**, au milieu du bord gauche de l'écran : passez la souris sur une catégorie pour voir ses bâtiments, ou appuyez sur la **touche** du bâtiment (la même touche range l'outil). Les modèles 3D de cette page sont ceux du jeu : faites-les tourner à la souris.
 
@@ -28,11 +27,15 @@ Ce sont les temps de travail affichés par le jeu au survol du bouton, pour **un
 Ils valent pour un habitant qui a **10** dans la [caractéristique](/wiki/caracteristiques/) qui compte : la Discipline pour le terrain, l'Habileté pour le bâtiment. Une **démolition** prend deux fois moins de temps et rend la moitié des matériaux.
 :::
 
+**Deux bâtiments ont leur propre temps**, préparation du terrain comprise : **2 min** pour l'hôtel de ville et **1 min 20 s** pour la place du sacrifice, dont les cases se préparent plus vite que les autres.
+
 :::note[Comment lire la résistance au feu]
 Dans la colonne **Feu** et sur chaque fiche, c'est le **nombre de coups de feu** de Zebor avant que le bâtiment s'enflamme : avec 3, il brûle au troisième. S'il se passe **30 secondes** sans nouveau coup, le compte repart de zéro. À **0**, il ne brûle jamais. Un chantier a la même résistance que son bâtiment fini. Les règles complètes sont dans [Évènements](/wiki/evenements/#la-résistance-au-feu).
 :::
 
-<NextVersion lang="fr" since="0.1.192" />
+:::note[Comment lire les points de vie]
+La colonne **PV** donne la solidité du bâtiment. Sous la **moitié**, il ne fonctionne plus ; à **0**, il s'effondre : voyez [Points de vie et réparation](#points-de-vie-et-réparation). Pour une haie ou une barrière, c'est la valeur d'**une case** ; un champ a 10 PV quelle que soit sa taille. Un chantier a les PV de son bâtiment fini. Les routes et les ponts n'en ont pas.
+:::
 
 ## Du chantier au bâtiment
 Un bâtiment posé devient un **chantier**, qui passe par trois étapes. Sa fiche affiche l'avancement (« Construction : N % ») et une jauge par matériau à apporter. Le fantôme transparent du bâtiment reste visible pendant le défrichage et la livraison, puis disparaît quand la construction commence : on ne voit plus que le bâtiment qui monte.
@@ -53,9 +56,28 @@ Un bâtiment posé devient un **chantier**, qui passe par trois étapes. Sa fich
 
 À la fin d'un chantier, un message « Construction terminée » montre l'icône du bâtiment ; un clic dessus y emmène la caméra. Un second message annonce les bâtiments débloqués.
 
+Les maisons, les cabanes du garde forestier et du maraîcher et l'hôtel de ville ont une **porte qui s'ouvre** devant chaque habitant, avec un léger grincement, puis se referme derrière lui.
+
+### Points de vie et réparation
+Les bandits et le feu de Zebor **abîment les bâtiments**. La fiche de chacun montre une barre de points de vie, et la vue **Points de vie** les affiche tous d'un coup (voir [Commandes](/wiki/commandes/#les-vues-de-la-carte)).
+
+| État | Points de vie | Ce qui se passe |
+|---|---|---|
+| **Bon état** | 100 % | Rien à signaler. |
+| **Abîmé** | De 99 à 50 % | De la saleté, des fissures puis des trous, mais tout fonctionne. |
+| **Très abîmé** | De 49 à 20 % | Des morceaux sont tombés. Le bâtiment **ne fonctionne plus** : ses habitants en sortent, même avec des bandits autour, et ses mineurs aussi. |
+| **Presque détruit** | De 19 à 1 % | Une ruine : presque plus rien ne tient debout. |
+| **Détruit** | 0 | Il s'effondre. Ses matériaux et son stock sont **perdus**. |
+
+- **Réparer** : le bouton au marteau, au bout de la barre de points de vie, appelle les bâtisseurs, ou les habitants libres. Un second clic annule.
+- **Ce que ça coûte** : la moitié des matériaux du bâtiment et 65 % de son temps de construction, en proportion des points de vie perdus. Une maison simple à 45 % demande **5 bûches et 20 s** de travail ; à 15 %, **7 bûches et 30 s**. Un champ ne demande que du temps.
+- Chaque matériau posé rend une part des points de vie. Au-dessus de la **moitié**, le bâtiment fonctionne de nouveau et ses habitants peuvent revenir.
+- L'**Habileté** des réparateurs règle leur vitesse. Ils attendent la fin d'un incendie. Un chantier ne se répare pas : une fois fini, le bâtiment est neuf.
+- Un stockage très abîmé garde son contenu, mais **ne le donne plus** : ayez-en un deuxième pour pouvoir le réparer.
+
 ### Suspendre, détruire, brûler
-- Chaque bâtiment peut être **suspendu** depuis sa fiche (coche verte ou croix rouge) : ses tâches s'arrêtent et ses habitants perdent leur logement. Un parchemin marqué d'une croix flotte alors au-dessus.
-- Il peut être **détruit** depuis sa fiche, ou en zone avec le bouton **Détruire**, en bas de la barre de constructions. Des **bâtisseurs** viennent le démolir **pièce par pièce** ; il laisse au sol **la moitié de ses matériaux**, arrondie au-dessus. Son contenu est perdu. Le champ, les chantiers, les routes et les ponts disparaissent d'un coup, sans rien rendre.
+- Chaque bâtiment peut être **suspendu** depuis sa fiche (coche verte ou croix rouge) : ses tâches s'arrêtent et ses habitants perdent leur logement. Un parchemin marqué d'une croix flotte alors au-dessus. Un chantier suspendu reprend là où il en était.
+- Il peut être **détruit** depuis sa fiche, ou en zone avec le bouton **Détruire**, en bas de la barre de constructions. Juste à côté, le bouton **Annuler la destruction** trace une zone **verte** autour de ce que vous voulez garder : même une destruction déjà commencée s'arrête. Des **bâtisseurs** viennent le démolir **pièce par pièce** ; il laisse au sol **la moitié de ses matériaux**, arrondie au-dessus. Son contenu est perdu. Le champ, les chantiers, les routes et les ponts disparaissent d'un coup, sans rien rendre.
 - Un bâtiment en **feu** s'effondre après 25 secondes et ne rend rien (voir [Évènements](/wiki/evenements/#les-incendies)). Il prend feu après autant de coups que sa **résistance au feu**, donnée dans le tableau et sur chaque fiche de cette page ; ceux à 0 ne brûlent jamais.
 
 ## Voiries
@@ -86,8 +108,6 @@ Le **banc** est dans le menu Voiries ; les autres décorations sont derrière so
 - Le sapin du milieu suit les saisons et le vent, et les oiseaux s'y posent.
 
 #### La vie sur la place
-<NextVersion lang="fr" since="0.1.190" />
-
 - **Un sapin de Noël en hiver** : le premier habitant libre qui passe à côté, enfant ou adulte, pose ce qu'il porte et le décore en **10 secondes** : la guirlande, les lumières, les boules de bas en haut, puis l'étoile. La nuit, il éclaire la place.
 - **Rangé au printemps** : dès le premier jour, un passant retire les décorations en **9 secondes**. Si personne ne passe pendant 30 secondes, l'habitant libre le plus proche vient s'en charger.
 - **Elle se traverse comme une route pavée**, donc **35 % plus vite** que dans l'herbe. Seuls le sapin et les bancs se contournent.
@@ -123,15 +143,14 @@ Le **banc** est dans le menu Voiries ; les autres décorations sont derrière so
 
 - **Décorative.** Une grande fontaine au milieu d'une place pavée. Son eau coule, et **gèle en hiver** en même temps que les rivières.
 
-<NextVersion lang="fr" since="0.1.190" />
-
 - Ses pavés **se traversent comme une route pavée**, 35 % plus vite que dans l'herbe. Seuls le bassin et les quatre coins d'herbe se contournent.
 - Les enfants viennent y jouer à chat, autour du bassin.
+- **Elle éteint les habitants en feu** : ils sautent dans le bassin s'il est plus près que la rivière. Pas en hiver, quand il est gelé, ni si la fontaine est en ruine.
 
 <Model3D title="Barrière" src="fence" />
 <BuildingFacts lang="fr" id="fence" />
 
-- Elle se trace en ligne, comme la haie. **Ni les bandits ni les habitants ne la traversent** : de quoi gagner du temps pendant une [attaque](/wiki/evenements/#lattaque-des-bandits). Laissez un passage à vos habitants.
+- Elle se trace en ligne, comme la haie. **Ni les bandits ni les habitants ne la traversent** : de quoi gagner du temps pendant une [attaque](/wiki/evenements/#lattaque-des-bandits). Mais si elle ferme tout le village, les bandits la **cassent** pour entrer. Laissez un passage à vos habitants.
 
 ## Habitation
 
@@ -151,7 +170,7 @@ Le **banc** est dans le menu Voiries ; les autres décorations sont derrière so
 - Loge jusqu'à **5 habitants**. C'est là qu'ils mangent, se réchauffent, se reposent et dorment, et que naissent les bébés.
 - Garde **5 bois de chauffe et 5 nourritures** en tout.
 - **Chauffage** : ses murs gardent toujours **5 °C** de plus que dehors. Quand il fait moins de **9 °C**, la maison allume un bois de chauffe, qui brûle **12 heures** et la réchauffe de **10 °C** de plus. La cheminée fume et les fenêtres s'allument la nuit. La température d'allumage se règle dans la fiche, de −30 à 40 °C.
-- Chaque maison a un **nom** (« Maison simple #1 »…), à changer d'un clic sur la plume. Sa fiche liste ses habitants, avec une croix pour en **expulser** un et un bouton **« … »** qui ouvre la [fenêtre des maisons](/wiki/habitants/#choisir-la-maison-dun-habitant) pour le faire déménager.
+- Chaque maison a un **nom** (« Maison simple #1 »…), à changer d'un clic sur la plume. Sa fiche liste ses habitants, avec une croix pour en **expulser** un et un bouton **« … »** qui ouvre la [fenêtre des maisons](/wiki/habitants/#choisir-la-maison-dun-habitant) pour le faire déménager. Une maison que vous avez renommée garde son nom quand elle est améliorée.
 - En hiver, la neige couvre le chaume par plaques, avec des glaçons au bord du toit.
 
 <Model3D title="Maison de pierre" src="stone-house" />
@@ -201,10 +220,11 @@ Le **banc** est dans le menu Voiries ; les autres décorations sont derrière so
 <BuildingFacts lang="fr" id="sacrifice-square" />
 
 - **Le bâtiment le plus important de votre village** : [Zebor](/wiki/dragon/) vous laisse **deux années** pour la construire. Sans elle, il attaque le village (voir [Évènements](/wiki/evenements/#la-visite-de-zebor)).
-- C'est là qu'il se pose chaque année pour son repas. Si vous la détruisez, il vous le fait savoir.
-- Avec ses 144 cases, c'est de loin le chantier le plus long : mettez-y plusieurs habitants. Ses **deux lanternes** s'allument la nuit.
+- C'est là qu'il se pose pour chacun de ses repas. Si vous la détruisez, il vous le fait savoir. Très abîmée, elle compte comme **absente** : réparez-la avant le repas.
+- **Sa fiche prépare le prochain sacrifice** : son numéro, le nombre d'habitants demandé, le temps restant et une estimation de vos volontaires, courant par courant (voir [Évènements](/wiki/evenements/#le-repas-de-zebor)).
+- Avec ses 144 cases, c'est le plus grand chantier du jeu : mettez-y plusieurs habitants. Ses **deux lanternes** s'allument la nuit, et une route qui arrive devant son entrée se prolonge jusqu'au seuil.
 
-<Model3D title="Centre logistique" src="logistics-center" />
+<Model3D title="Petit centre logistique" src="logistics-center" />
 <BuildingFacts lang="fr" id="logistics-center" />
 
 - **Ne stocke rien** : c'est le lieu des **logisticiens**, **deux au plus**, un par brouette. Un clic droit dessus y attribue les habitants sélectionnés ; la fiche les liste.
@@ -235,6 +255,8 @@ Quatre statues de pierre, derrière le bouton **Sculptures** du menu Bâtiments 
 
 Chacune coûte **5 pierres**, occupe 2 × 2 cases, demande **17 s** de travail et se débloque avec l'**hôtel de ville**. La première de chaque sorte compte aussi dans le [bonus d'opinions](/wiki/factions/#le-bonus-dopinions) de son courant.
 
+Très abîmée, une statue n'influence plus personne et ne donne plus de bonus.
+
 ## Nourriture
 
 <BuildingFacts lang="fr" id="potato-field" />
@@ -252,11 +274,15 @@ Chacune coûte **5 pierres**, occupe 2 × 2 cases, demande **17 s** de travail e
 
 ## Ressources
 
+:::tip[Vos lieux de travail ont un nom et un cadenas]
+Chaque cabane, atelier, mine ou centre logistique porte un nom (« Mine de fer #1 »…), à changer d'un clic sur la plume de sa fiche, comme une maison. À côté de chacun de ses travailleurs, un **cadenas** lui garde sa place : voyez [Métiers](/wiki/metiers/#garder-un-habitant-à-son-poste).
+:::
+
 <Model3D title="Mine" src="stone-mine" caption="L'entrée de la mine, à poser contre une carrière." />
 <BuildingFacts lang="fr" id="stone-mine" />
 
 - Elle se pose **seulement sur l'entrée d'une [carrière](/wiki/ressources/#carrières)** de pierre, de fer ou de cristaux, et prend son nom.
-- **2 mineurs** attachés au plus. Ils descendent dans le tunnel, qui s'éclaire tant que quelqu'un est dedans, et en ressortent à chaque trajet avec **1 pierre, 1 fer ou 1 cristal**. Une carrière ne s'épuise jamais.
+- **2 mineurs** attachés au plus. Ils descendent dans le tunnel, qui s'éclaire tant que quelqu'un est dedans, et en ressortent à chaque trajet avec **1 pierre, 1 fer ou 1 cristal**. Une carrière ne s'épuise jamais. Une route posée devant se prolonge jusqu'à l'entrée.
 - Un mineur descendu finit toujours son trajet, même s'il a faim, froid ou sommeil.
 
 <Model3D title="Cabane du garde forestier" src="ranger-cabin" />
