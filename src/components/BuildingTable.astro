@@ -1,5 +1,6 @@
 ---
 // Tableau de tous les bâtiments : coût, taille, temps de construction, résistance au feu, points de vie et ce qui les débloque (src/data/buildings.ts).
+// Dans un cadre trop étroit pour les neuf colonnes (téléphone, fenêtre réduite), chaque bâtiment devient une fiche : rien n'est coupé.
 // Usage dans une page .mdx : <BuildingTable lang="fr" />
 import type { Lang } from '../i18n';
 import { BUILDINGS, CATEGORIES, building, buildingLink, workText } from '../data/buildings';
@@ -35,19 +36,19 @@ const text = {
 			<tbody>
 				<tr class="category"><th colspan="9" scope="rowgroup">{category.name[lang]}</th></tr>
 				{BUILDINGS.filter((b) => b.category === category.id).map((b) => (
-					<tr>
+					<tr class="building">
 						<td class="icon"><img src={`/icons/buildings/${b.icon}.webp`} alt="" width="192" height="198" loading="lazy" /></td>
 						<td class="name">
 							<a href={buildingLink(b, lang)}>{b.name[lang]}</a>
 							{b.unique && <small>{text.unique}</small>}
 						</td>
-						<td>{b.hotkey ? <kbd>{b.hotkey}</kbd> : <span class="none">–</span>}</td>
-						<td><BuildingCost lang={lang} id={b.id} /></td>
-						<td>{b.size[lang]}</td>
-						<td class="time">{workText(b, lang)}</td>
-						<td><FireResistance lang={lang} id={b.id} compact /></td>
-						<td class="time">{b.hp ?? <span class="none">–</span>}</td>
-						<td>{b.needs ? building(b.needs).name[lang] : <span class="start">{text.start}</span>}</td>
+						<td data-label={text.key}>{b.hotkey ? <kbd>{b.hotkey}</kbd> : <span class="none">–</span>}</td>
+						<td data-label={text.cost}><BuildingCost lang={lang} id={b.id} /></td>
+						<td data-label={text.size}>{b.size[lang]}</td>
+						<td class="time" data-label={text.time}>{workText(b, lang)}</td>
+						<td data-label={text.fire}><FireResistance lang={lang} id={b.id} compact /></td>
+						<td class="time" data-label={text.hp}>{b.hp ?? <span class="none">–</span>}</td>
+						<td data-label={text.needs}>{b.needs ? building(b.needs).name[lang] : <span class="start">{text.start}</span>}</td>
 					</tr>
 				))}
 			</tbody>
@@ -57,6 +58,7 @@ const text = {
 
 <style>
 	.table {
+		container-type: inline-size;
 		margin: 1.25rem 0 1.5rem;
 		overflow-x: auto;
 		border: 2px solid var(--pv-ink);
@@ -67,18 +69,21 @@ const text = {
 
 	table {
 		width: 100%;
-		min-width: 780px;
 		border-collapse: collapse;
-		font-size: 0.94rem;
+		font-size: 0.9rem;
 		line-height: 1.3;
 		color: var(--pv-ink);
 	}
 
+	/* On the whole row: one background per cell leaves thin light lines between the columns. */
+	thead {
+		background: var(--pv-wood);
+	}
+
 	thead th {
-		padding: 10px;
+		padding: 10px 6px;
 		text-align: left;
 		color: var(--pv-parchment-light);
-		background: var(--pv-wood);
 	}
 
 	thead th:first-child {
@@ -96,14 +101,14 @@ const text = {
 	}
 
 	td {
-		padding: 5px 10px;
+		padding: 5px 6px;
 		border-top: 1px solid #ead9b5;
 		vertical-align: middle;
 	}
 
 	.icon {
-		width: 56px;
-		padding: 5px 0 5px 12px;
+		width: 52px;
+		padding: 5px 0 5px 10px;
 	}
 
 	.icon img {
@@ -148,5 +153,58 @@ const text = {
 		border: 1px solid var(--pv-ink);
 		border-bottom-width: 3px;
 		border-radius: 6px;
+	}
+
+	/* Below the narrowest width of the nine columns (601px in French): one card per building.
+	   A container query, because the wiki column does not follow the window width (489px in a 1160px window). */
+	@container (max-width: 604px) {
+		table,
+		tbody,
+		.category,
+		.category th {
+			display: block;
+		}
+
+		thead {
+			display: none;
+		}
+
+		.building {
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			gap: 8px 10px;
+			padding: 10px 14px 12px;
+			border-top: 1px solid #ead9b5;
+		}
+
+		.building td {
+			padding: 0;
+			border: 0;
+		}
+
+		.building .icon,
+		.building .name {
+			grid-column: 1 / -1;
+			grid-row: 1;
+		}
+
+		.building .name {
+			align-self: center;
+			padding-left: 56px;
+			font-size: 1rem;
+		}
+
+		.building [data-label]::before {
+			content: attr(data-label);
+			display: block;
+			margin-bottom: 1px;
+			font-size: 0.78rem;
+			font-weight: 700;
+			color: var(--pv-ink-soft);
+		}
+
+		.building [data-label]:last-child {
+			grid-column: 1 / -1;
+		}
 	}
 </style>

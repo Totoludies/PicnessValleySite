@@ -1,5 +1,5 @@
 // Lecteur 3D du Picness Wiki : affiche un modèle du jeu (GLB exporté de Blender),
-// en rendu cartoon (aplats + contour), avec rotation à la souris et boutons d'animation.
+// en rendu cartoon (aplats + contour), avec rotation à la souris et menu déroulant des animations.
 import * as THREE from 'three';
 import { GLTFLoader, type GLTF } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -8,8 +8,8 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
 /** Clips joués une seule fois (le personnage reste sur la dernière pose). */
 const ONCE_CLIPS = new Set(['Death', 'TakeOff', 'Land', 'Crash', 'Collapse', 'Dive']);
-/** Ordre d'affichage des boutons ; les clips inconnus suivent, par ordre alphabétique. */
-const CLIP_ORDER = ['Idle', 'Walk', 'Run', 'Carry', 'Push', 'Work', 'Hammer', 'HammerGround', 'Chop', 'Fell', 'Split', 'Mine', 'Dig', 'Uproot', 'Rake', 'Forage', 'Pick', 'Plant', 'PlantTree', 'TakeTool', 'Pave', 'Kiss', 'Sit', 'SitBench', 'WarmHands', 'SleepGround', 'Cheer', 'NetSwing', 'Splash', 'Kick', 'PatSnow', 'Throw', 'Pray', 'Clap', 'Sermon', 'Nod', 'BurnRun', 'Dive', 'BanditIdle', 'BanditWalk', 'BanditRun', 'BanditAttack', 'Death', 'Sleep', 'TakeOff', 'Fly', 'Land', 'Struck', 'Fall', 'Crash', 'Collapse'];
+/** Ordre des animations dans le menu ; les clips inconnus suivent, par ordre alphabétique. */
+const CLIP_ORDER = ['Idle', 'Walk', 'Run', 'Carry', 'Push', 'Work', 'Hammer', 'HammerGround', 'Chop', 'Fell', 'Split', 'Mine', 'Dig', 'Uproot', 'Rake', 'Forage', 'Pick', 'Plant', 'PlantTree', 'TakeTool', 'Pave', 'Kiss', 'Sit', 'SitBench', 'WarmHands', 'SleepGround', 'Cheer', 'NetSwing', 'Splash', 'Kick', 'PatSnow', 'Throw', 'DecorateFir', 'UndecorateFir', 'Pray', 'Clap', 'Sermon', 'Nod', 'BurnRun', 'Dive', 'BanditIdle', 'BanditWalk', 'BanditRun', 'BanditAttack', 'Death', 'Sleep', 'EatNibble', 'EatTear', 'EatCrush', 'TakeOff', 'Fly', 'Land', 'Struck', 'Fall', 'Crash', 'Collapse'];
 /** Matériaux sans contour (feuilles fines : le contour de la face arrière traverserait la face avant). */
 const NO_OUTLINE = new Set(['TownToonDragonWing']);
 /** Villager growth, as in the game (TownWalker, ADR 0133): 1/3 of the adult size at birth, adult after 8 of the 12 days of a year (TownWalker.ADULT_DAYS). */
@@ -132,6 +132,7 @@ class Viewer {
 	private mixer: THREE.AnimationMixer | null = null;
 	private action: THREE.AnimationAction | null = null;
 	private clips: THREE.AnimationClip[] = [];
+	private clipList: HTMLSelectElement;
 	private sun: THREE.DirectionalLight;
 	private ground: THREE.Mesh;
 	/** URL of the model shown or loading ('' after an error, to try again at the next approach). */
@@ -150,6 +151,7 @@ class Viewer {
 		this.el = el;
 		this.stage = el.querySelector('.pv-model__stage')!;
 		this.labels = JSON.parse(el.dataset.labels ?? '{}');
+		this.clipList = el.querySelector<HTMLSelectElement>('[data-clips]')!;
 
 		this.scene.add(new THREE.HemisphereLight(0xfff6e0, 0x8a7a5a, 1.6));
 		this.sun = new THREE.DirectionalLight(0xfff1d6, 2.2);
@@ -191,6 +193,9 @@ class Viewer {
 			this.setAutoRotate(!this.controls.autoRotate),
 		);
 		el.querySelector<HTMLButtonElement>('[data-reset]')?.addEventListener('click', () => this.resetView());
+		this.clipList.addEventListener('change', () => this.playChosen());
+		// The list says nothing when the same animation is chosen again: this button replays it (death, take-off…).
+		el.querySelector<HTMLButtonElement>('[data-replay]')?.addEventListener('click', () => this.playChosen());
 		el.querySelectorAll<HTMLButtonElement>('[data-style]').forEach((b) =>
 			b.addEventListener('click', () => {
 				this.hairstyle = Number(b.dataset.style);
@@ -342,8 +347,8 @@ class Viewer {
 		this.src = src;
 		this.el.classList.add('is-loading');
 		this.el.classList.remove('is-error');
-		// The old buttons drive the old model: hide them until the new one is ready.
-		this.el.querySelector<HTMLElement>('.pv-model__clips')?.replaceChildren();
+		// The old list drives the old model: lock it until the new one is ready (it keeps its place on the page).
+		this.clipList.disabled = true;
 		let gltf: GLTF;
 		try {
 			gltf = await load(src);
@@ -377,7 +382,7 @@ class Viewer {
 		});
 		this.mixer = this.clips.length ? new THREE.AnimationMixer(model) : null;
 		this.action = null;
-		this.buildClipButtons();
+		this.fillClipList();
 		// Pose the model on its first clip before measuring it (the bind pose can be much wider).
 		if (this.clips.length) {
 			this.play(this.clips.find((c) => c.name === 'Idle') ?? this.clips[0]);
@@ -423,20 +428,16 @@ class Viewer {
 		this.controls.update();
 	}
 
-	private buildClipButtons() {
-		const bar = this.el.querySelector<HTMLElement>('.pv-model__clips')!;
-		bar.replaceChildren();
-		bar.hidden = this.clips.length === 0;
-		for (const clip of this.clips) {
-			const b = document.createElement('button');
-			b.type = 'button';
-			b.className = 'pv-model__chip';
-			b.dataset.clip = clip.name;
-			b.setAttribute('aria-pressed', 'false');
-			b.textContent = this.labels[clip.name] ?? clip.name;
-			b.addEventListener('click', () => this.play(clip, true));
-			bar.append(b);
-		}
+	private fillClipList() {
+		this.clipList.replaceChildren(...this.clips.map((clip) => new Option(this.labels[clip.name] ?? clip.name, clip.name)));
+		this.clipList.disabled = false;
+		this.el.querySelector<HTMLElement>('.pv-model__clips')!.hidden = this.clips.length === 0;
+	}
+
+	/** Plays the animation chosen in the list, from its start. */
+	private playChosen() {
+		const clip = this.clips.find((c) => c.name === this.clipList.value);
+		if (clip && !this.clipList.disabled) this.play(clip, true);
 	}
 
 	private play(clip: THREE.AnimationClip, restart = false) {
@@ -451,9 +452,7 @@ class Viewer {
 		if (this.action && this.action !== next) next.crossFadeFrom(this.action, 0.25, false);
 		next.play();
 		this.action = next;
-		this.el.querySelectorAll('[data-clip]').forEach((b) =>
-			b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.clip === clip.name)),
-		);
+		this.clipList.value = clip.name;
 	}
 
 	private frame(effect: OutlineEffect) {
