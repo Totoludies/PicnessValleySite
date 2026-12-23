@@ -19,15 +19,14 @@ Une partie commence avec **trois bâtiments** : la route de terre, la maison sim
 <BuildingTable lang="fr" />
 
 :::note[Comment lire les temps de construction]
-Ce sont les temps de travail affichés par le jeu au survol du bouton, pour **un habitant** à la **vitesse ×1**, une fois sur place :
-- **1,75 s par case** pour préparer le terrain à la pelle, plus **10 s** pour monter le bâtiment ;
-- plusieurs habitants peuvent préparer le terrain ensemble, et **deux bâtisseurs** au plus montent le bâtiment : le chantier va alors plus vite ;
-- le trajet, le transport des matériaux et les arbres, rochers ou buissons à retirer s'ajoutent.
+C'est le temps pour **monter le bâtiment**, une fois le terrain prêt et les matériaux livrés, pour **un bâtisseur** à la **vitesse ×1** :
+- **10 s, plus 1 s par ressource** du coût : avec 10 bûches et 5 pierres, 25 s ; **deux bâtisseurs** au plus travaillent ensemble, et vont alors plus vite ;
+- la **préparation du terrain** n'est pas comprise : **1,75 s par case** à la pelle (0,5 s pour la place du sacrifice, qui en a 144), à plusieurs si vous voulez ;
+- le trajet, le transport des matériaux et les arbres, rochers ou buissons à retirer s'ajoutent aussi ;
+- un champ n'a pas d'étape de construction : il est prêt dès que ses cases sont préparées.
 
-Ils valent pour un habitant qui a **10** dans la [caractéristique](/wiki/caracteristiques/) qui compte : la Discipline pour le terrain, l'Habileté pour le bâtiment. Une **démolition** prend deux fois moins de temps et rend la moitié des matériaux.
+Ils valent pour un habitant qui a **10** dans la [caractéristique](/wiki/caracteristiques/) qui compte : la Discipline pour le terrain, l'Habileté pour le bâtiment. Une **démolition** prend la moitié du travail du chantier, préparation du terrain comprise, et rend la moitié des matériaux.
 :::
-
-**Deux bâtiments ont leur propre temps**, préparation du terrain comprise : **2 min** pour l'hôtel de ville et **1 min 20 s** pour la place du sacrifice, dont les cases se préparent plus vite que les autres.
 
 :::note[Comment lire la résistance au feu]
 Dans la colonne **Feu** et sur chaque fiche, c'est le **nombre de coups de feu** de Zebor avant que le bâtiment s'enflamme : avec 3, il brûle au troisième. S'il se passe **30 secondes** sans nouveau coup, le compte repart de zéro. À **0**, il ne brûle jamais. Un chantier a la même résistance que son bâtiment fini. Les règles complètes sont dans [Évènements](/wiki/evenements/#la-résistance-au-feu).
@@ -47,7 +46,7 @@ Un bâtiment posé devient un **chantier**, qui passe par trois étapes. Sa fich
 | 3. Construction | Les bâtisseurs montent le bâtiment pièce par pièce, en 10 étapes (le champ, lui, sort de terre case par case dès le défrichage). | 50 % |
 
 - Les habitants sans métier se chargent du défrichage et de la livraison ; il faut un **bâtisseur** pour la construction : faites un clic droit sur le chantier avec des habitants sélectionnés.
-- Au survol d'un bouton de construction, l'infobulle détaille le bâtiment : **coût**, **travail** du chantier, **taille**, **métier et places**, rayon de travail, puis sa description.
+- Au survol d'un bouton de construction, l'infobulle détaille le bâtiment : **coût**, **temps de construction**, **taille**, **métier et places**, rayon de travail, puis sa description.
 - Pendant la pose, la **touche R** tourne le bâtiment ; il commence avec sa porte tournée vers la caméra. Chaque pose place **un seul bâtiment**, là où vous relâchez le clic. Gardez **Maj** enfoncée en relâchant le clic pour enchaîner plusieurs poses. Les **haies** et les **barrières** se tracent en glissant, comme une route.
 - La zone de pose est **verte** là où le bâtiment peut aller ; dès qu'une case est **rouge**, les autres passent en **jaune**. Une **flèche** au sol montre chaque entrée : bleue, ou **verte** quand une route passe devant.
 - Rien ne peut être posé sur une route commandée qui n'est pas encore tracée.
@@ -70,7 +69,7 @@ Les bandits et le feu de Zebor **abîment les bâtiments**. La fiche de chacun m
 | **Détruit** | 0 | Il s'effondre. Ses matériaux et son stock sont **perdus**. |
 
 - **Réparer** : le bouton au marteau, au bout de la barre de points de vie, appelle les bâtisseurs, ou les habitants libres. Un second clic annule.
-- **Ce que ça coûte** : la moitié des matériaux du bâtiment et 65 % de son temps de construction, en proportion des points de vie perdus. Une maison simple à 45 % demande **5 bûches et 20 s** de travail ; à 15 %, **7 bûches et 30 s**. Un champ ne demande que du temps.
+- **Ce que ça coûte** : la moitié des matériaux du bâtiment et 65 % du travail de son chantier (préparation du terrain comprise), en proportion des points de vie perdus. Une maison simple à 45 % demande **5 bûches et 25 s** de travail ; à 15 %, **7 bûches et 38 s**. Un champ ne demande que du temps.
 - Chaque matériau posé rend une part des points de vie. Au-dessus de la **moitié**, le bâtiment fonctionne de nouveau et ses habitants peuvent revenir.
 - L'**Habileté** des réparateurs règle leur vitesse. Ils attendent la fin d'un incendie. Un chantier ne se répare pas : une fois fini, le bâtiment est neuf.
 - Un stockage très abîmé garde son contenu, mais **ne le donne plus** : ayez-en un deuxième pour pouvoir le réparer.
@@ -177,7 +176,7 @@ Le **banc** est dans le menu Voiries ; les autres décorations sont derrière so
 <BuildingFacts lang="fr" id="stone-house" />
 
 - Comme la maison simple (5 habitants, 5 bois de chauffe, 5 nourritures), mais ses murs de pierre gardent **8 °C** au lieu de 5 °C : elle se refroidit moins et reste confortable plus longtemps sans feu.
-- **Améliorer une maison simple** : une fois la maison de pierre débloquée, la fiche d'une maison simple a un bouton à flèche. Les bâtisseurs la changent en maison de pierre, élément par élément, pour **10 pierres** et **10 s** de travail, sans préparer le terrain. Ses habitants logent ailleurs pendant les travaux ; un second clic sur le bouton annule.
+- **Améliorer une maison simple** : une fois la maison de pierre débloquée, la fiche d'une maison simple a un bouton à flèche. Les bâtisseurs la changent en maison de pierre, élément par élément, pour **10 pierres** et **20 s** de travail, sans préparer le terrain. Ses habitants logent ailleurs pendant les travaux ; un second clic sur le bouton annule.
 
 <Model3D
 	title="Feu de camp"
@@ -253,7 +252,7 @@ Quatre statues de pierre, derrière le bouton **Sculptures** du menu Bâtiments 
 | <img class="pv-icon" src="/icons/buildings/ScholarStatue.webp" alt="" /> | **Statue de Solomonoff** | bayésien | <FireResistance lang="fr" id="scholar-statue" compact /> |
 | <img class="pv-icon" src="/icons/buildings/LibertyStatue.webp" alt="" /> | **Statue de la Liberté** | révolté | <FireResistance lang="fr" id="liberty-statue" compact /> |
 
-Chacune coûte **5 pierres**, occupe 2 × 2 cases, demande **17 s** de travail et se débloque avec l'**hôtel de ville**. La première de chaque sorte compte aussi dans le [bonus d'opinions](/wiki/factions/#le-bonus-dopinions) de son courant.
+Chacune coûte **5 pierres**, occupe 2 × 2 cases, demande **15 s** de construction et se débloque avec l'**hôtel de ville**. La première de chaque sorte compte aussi dans le [bonus d'opinions](/wiki/factions/#le-bonus-dopinions) de son courant.
 
 Très abîmée, une statue n'influence plus personne et ne donne plus de bonus.
 

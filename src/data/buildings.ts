@@ -1,7 +1,7 @@
 // Tous les bâtiments du jeu : coût, taille, temps de construction, résistance au feu, points de vie, touche et ce qui les débloque.
 // Une seule source pour la page Bâtiments (BuildingTable, BuildingFacts) et la page Arbre des bâtiments (BuildingTree).
-// Dans le jeu : coûts et tailles des BuildingInfo, travail affiché par TownBuildingTooltip (défrichage 1,75 s par case,
-// puis 10 s de construction, sauf l'hôtel de ville et la place du sacrifice : temps propre de TownSiteWork, ADR 0503), déblocages de TownBuildingUnlocks, résistance au feu et points de vie de la table
+// Dans le jeu : coûts et tailles des BuildingInfo, temps de l'étape de construction affiché par TownBuildingTooltip, sans la préparation des cases
+// (TownDismantling.GetBuildTime : 10 s, plus 1 s par ressource du coût, ADR 0551 ; routes, ponts et champs à part), déblocages de TownBuildingUnlocks, résistance au feu et points de vie de la table
 // TownBuildingHealth.STRENGTHS (champs `fire` et `hp`, un de chaque par bâtiment ; les routes et les ponts n'ont pas de points de vie).
 import type { Lang } from '../i18n';
 
@@ -20,7 +20,7 @@ export interface Building {
 	/** Cost and work are for one cell (roads, bridges, fields). */
 	perCell?: boolean;
 	size: Text;
-	/** Work of one villager at speed ×1, in seconds, as shown by the tooltip of the game. */
+	/** Building stage alone, without preparing the ground: work of one villager at speed ×1, in seconds, as shown by the tooltip of the game. 0: no such stage (fields). */
 	work: number;
 	/** Fire resistance: hits of fire before it catches fire, 0 when it never burns (TownBuildingHealth.STRENGTHS in the game). */
 	fire: number;
@@ -62,38 +62,38 @@ export const BUILDINGS: Building[] = [
 	{ id: 'paved-road', name: { fr: 'Route pavée', en: 'Paved road' }, icon: 'PavedRoad', category: 'roads', hotkey: 'P', stone: 1, perCell: true, size: one, work: 10, fire: 0, needs: 'dirt-road', anchor: { fr: 'voiries', en: 'roads' } },
 	{ id: 'bridge', name: { fr: 'Pont', en: 'Bridge' }, icon: 'Bridge', category: 'roads', hotkey: 'O', log: 2, perCell: true, size: water, work: 2, fire: 0, needs: 'dirt-road', anchor: { fr: 'voiries', en: 'roads' } },
 	{ id: 'stone-bridge', name: { fr: 'Pont de pierre', en: 'Stone bridge' }, icon: 'StoneBridge', category: 'roads', hotkey: 'I', stone: 2, perCell: true, size: water, work: 2, fire: 0, needs: 'paved-road', anchor: { fr: 'voiries', en: 'roads' } },
-	{ id: 'bench', name: { fr: 'Banc', en: 'Bench' }, icon: 'Bench', category: 'roads', hotkey: 'N', log: 2, size: cells('2 × 1'), work: 14, fire: 1, hp: 200, needs: 'dirt-road', anchor: { fr: 'décorations', en: 'decorations' } },
-	{ id: 'flower-box', name: { fr: 'Bac à fleurs', en: 'Flower Box' }, icon: 'FlowerBox', category: 'roads', hotkey: 'F', log: 3, size: cells('1 × 1'), work: 12, fire: 1, hp: 100, needs: 'bench', anchor: { fr: 'décorations', en: 'decorations' } },
-	{ id: 'hedge', name: { fr: 'Haie taillée', en: 'Trimmed Hedge' }, icon: 'Hedge', category: 'roads', log: 1, size: cells('1 × 1'), work: 12, fire: 1, hp: 50, needs: 'bench', anchor: { fr: 'décorations', en: 'decorations' } },
-	{ id: 'lamp-post', name: { fr: 'Lampadaire', en: 'Lamp Post' }, icon: 'LampPost', category: 'roads', hotkey: 'Y', stone: 1, log: 3, size: cells('1 × 1'), work: 12, fire: 1, hp: 100, needs: 'bench', anchor: { fr: 'décorations', en: 'decorations' } },
-	{ id: 'square', name: { fr: 'Place de ville', en: 'Town Square' }, icon: 'Square', category: 'roads', stone: 8, log: 8, size: cells('6 × 6'), work: 73, fire: 3, hp: 1000, needs: 'bench', anchor: { fr: 'décorations', en: 'decorations' } },
+	{ id: 'bench', name: { fr: 'Banc', en: 'Bench' }, icon: 'Bench', category: 'roads', hotkey: 'N', log: 2, size: cells('2 × 1'), work: 12, fire: 1, hp: 200, needs: 'dirt-road', anchor: { fr: 'décorations', en: 'decorations' } },
+	{ id: 'flower-box', name: { fr: 'Bac à fleurs', en: 'Flower Box' }, icon: 'FlowerBox', category: 'roads', hotkey: 'F', log: 3, size: cells('1 × 1'), work: 13, fire: 1, hp: 100, needs: 'bench', anchor: { fr: 'décorations', en: 'decorations' } },
+	{ id: 'hedge', name: { fr: 'Haie taillée', en: 'Trimmed Hedge' }, icon: 'Hedge', category: 'roads', log: 1, size: cells('1 × 1'), work: 11, fire: 1, hp: 50, needs: 'bench', anchor: { fr: 'décorations', en: 'decorations' } },
+	{ id: 'lamp-post', name: { fr: 'Lampadaire', en: 'Lamp Post' }, icon: 'LampPost', category: 'roads', hotkey: 'Y', stone: 1, log: 3, size: cells('1 × 1'), work: 14, fire: 1, hp: 100, needs: 'bench', anchor: { fr: 'décorations', en: 'decorations' } },
+	{ id: 'square', name: { fr: 'Place de ville', en: 'Town Square' }, icon: 'Square', category: 'roads', stone: 8, log: 8, size: cells('6 × 6'), work: 26, fire: 3, hp: 1000, needs: 'bench', anchor: { fr: 'décorations', en: 'decorations' } },
 	{ id: 'flag', name: { fr: 'Drapeau', en: 'Flag' }, icon: 'Flag', category: 'roads', log: 2, size: cells('1 × 1'), work: 12, fire: 1, hp: 50, needs: 'stone-house', anchor: { fr: 'décorations', en: 'decorations' } },
-	{ id: 'flower-bed', name: { fr: 'Parterre de fleurs', en: 'Flower Bed' }, icon: 'FlowerBed', category: 'roads', stone: 1, size: cells('1 × 1'), work: 12, fire: 1, hp: 100, needs: 'stone-house', anchor: { fr: 'décorations', en: 'decorations' } },
-	{ id: 'fountain', name: { fr: 'Fontaine', en: 'Fountain' }, icon: 'Fountain', category: 'roads', stone: 8, log: 8, size: cells('6 × 6'), work: 73, fire: 0, hp: 1000, needs: 'stone-house', anchor: { fr: 'décorations', en: 'decorations' } },
-	{ id: 'fence', name: { fr: 'Barrière', en: 'Fence' }, icon: 'Fence', category: 'roads', log: 1, size: cells('1 × 1'), work: 12, fire: 1, hp: 100, needs: 'stone-house', anchor: { fr: 'décorations', en: 'decorations' } },
+	{ id: 'flower-bed', name: { fr: 'Parterre de fleurs', en: 'Flower Bed' }, icon: 'FlowerBed', category: 'roads', stone: 1, size: cells('1 × 1'), work: 11, fire: 1, hp: 100, needs: 'stone-house', anchor: { fr: 'décorations', en: 'decorations' } },
+	{ id: 'fountain', name: { fr: 'Fontaine', en: 'Fountain' }, icon: 'Fountain', category: 'roads', stone: 8, log: 8, size: cells('6 × 6'), work: 26, fire: 0, hp: 1000, needs: 'stone-house', anchor: { fr: 'décorations', en: 'decorations' } },
+	{ id: 'fence', name: { fr: 'Barrière', en: 'Fence' }, icon: 'Fence', category: 'roads', log: 1, size: cells('1 × 1'), work: 11, fire: 1, hp: 100, needs: 'stone-house', anchor: { fr: 'décorations', en: 'decorations' } },
 
-	{ id: 'simple-house', name: { fr: 'Maison simple', en: 'Simple House' }, icon: 'SimpleHouse', category: 'housing', hotkey: 'H', log: 15, size: cells('5 × 5'), work: 54, fire: 2, hp: 750, anchor: { fr: 'habitation', en: 'housing' } },
-	{ id: 'stone-house', name: { fr: 'Maison de pierre', en: 'Stone House' }, icon: 'StoneHouse', category: 'housing', stone: 10, log: 5, size: cells('5 × 5'), work: 54, fire: 3, hp: 1200, needs: 'city-hall', anchor: { fr: 'habitation', en: 'housing' } },
-	{ id: 'campfire', name: { fr: 'Feu de camp', en: 'Campfire' }, icon: 'Campfire', category: 'housing', hotkey: 'V', stone: 5, size: cells('2 × 2'), work: 17, fire: 0, hp: 300, needs: 'simple-house', anchor: { fr: 'habitation', en: 'housing' } },
+	{ id: 'simple-house', name: { fr: 'Maison simple', en: 'Simple House' }, icon: 'SimpleHouse', category: 'housing', hotkey: 'H', log: 15, size: cells('5 × 5'), work: 25, fire: 2, hp: 750, anchor: { fr: 'habitation', en: 'housing' } },
+	{ id: 'stone-house', name: { fr: 'Maison de pierre', en: 'Stone House' }, icon: 'StoneHouse', category: 'housing', stone: 10, log: 5, size: cells('5 × 5'), work: 25, fire: 3, hp: 1200, needs: 'city-hall', anchor: { fr: 'habitation', en: 'housing' } },
+	{ id: 'campfire', name: { fr: 'Feu de camp', en: 'Campfire' }, icon: 'Campfire', category: 'housing', hotkey: 'V', stone: 5, size: cells('2 × 2'), work: 15, fire: 0, hp: 300, needs: 'simple-house', anchor: { fr: 'habitation', en: 'housing' } },
 
-	{ id: 'small-storage', name: { fr: 'Petite aire de stockage', en: 'Small Storage Area' }, icon: 'SmallStorageArea', category: 'storage', hotkey: 'K', log: 5, size: cells('3 × 3'), work: 26, fire: 1, hp: 400, anchor: { fr: 'stockages', en: 'storage' } },
-	{ id: 'small-cellar', name: { fr: 'Petit cellier', en: 'Small Cellar' }, icon: 'BarnBuilding', category: 'storage', hotkey: 'C', log: 10, stone: 5, size: cells('3 × 6'), work: 42, fire: 3, hp: 700, needs: 'small-storage', anchor: { fr: 'stockages', en: 'storage' } },
+	{ id: 'small-storage', name: { fr: 'Petite aire de stockage', en: 'Small Storage Area' }, icon: 'SmallStorageArea', category: 'storage', hotkey: 'K', log: 5, size: cells('3 × 3'), work: 15, fire: 1, hp: 400, anchor: { fr: 'stockages', en: 'storage' } },
+	{ id: 'small-cellar', name: { fr: 'Petit cellier', en: 'Small Cellar' }, icon: 'BarnBuilding', category: 'storage', hotkey: 'C', log: 10, stone: 5, size: cells('3 × 6'), work: 25, fire: 3, hp: 700, needs: 'small-storage', anchor: { fr: 'stockages', en: 'storage' } },
 
-	{ id: 'city-hall', name: { fr: 'Hôtel de ville', en: 'Town Hall' }, icon: 'CityHall', category: 'general', stone: 15, log: 15, size: cells('8 × 5'), work: 120, fire: 3, hp: 2000, needs: 'simple-house', unique: true, anchor: { fr: 'bâtiments-généraux', en: 'general-buildings' } },
-	{ id: 'sacrifice-square', name: { fr: 'Place du sacrifice', en: 'Sacrifice Square' }, icon: 'SacrificeSquare', category: 'general', stone: 10, size: cells('12 × 12'), work: 80, fire: 0, hp: 1000, needs: 'simple-house', unique: true, anchor: { fr: 'bâtiments-généraux', en: 'general-buildings' } },
-	{ id: 'logistics-center', name: { fr: 'Petit centre logistique', en: 'Small Logistics Center' }, icon: 'LogisticsCenter', category: 'general', hotkey: 'L', log: 5, stone: 5, size: cells('5 × 5'), work: 54, fire: 3, hp: 800, needs: 'small-storage', anchor: { fr: 'bâtiments-généraux', en: 'general-buildings' } },
-	{ id: 'zebor-statue', name: { fr: 'Statue de Zebor', en: 'Zebor Statue' }, icon: 'ZeborStatue', category: 'general', hotkey: 'U', stone: 5, size: cells('2 × 2'), work: 17, fire: 0, hp: 1000, needs: 'city-hall', anchor: { fr: 'sculptures', en: 'sculptures' } },
-	{ id: 'liberty-statue', name: { fr: 'Statue de la Liberté', en: 'Liberty Statue' }, icon: 'LibertyStatue', category: 'general', stone: 5, size: cells('2 × 2'), work: 17, fire: 0, hp: 1000, needs: 'city-hall', anchor: { fr: 'sculptures', en: 'sculptures' } },
-	{ id: 'scholar-statue', name: { fr: 'Statue de Solomonoff', en: 'Solomonoff Statue' }, icon: 'ScholarStatue', category: 'general', stone: 5, size: cells('2 × 2'), work: 17, fire: 0, hp: 1000, needs: 'city-hall', anchor: { fr: 'sculptures', en: 'sculptures' } },
-	{ id: 'thumb-statue', name: { fr: 'Statue de Mr Truth', en: 'Mr Truth Statue' }, icon: 'ThumbStatue', category: 'general', stone: 5, size: cells('2 × 2'), work: 17, fire: 0, hp: 1000, needs: 'city-hall', anchor: { fr: 'sculptures', en: 'sculptures' } },
+	{ id: 'city-hall', name: { fr: 'Hôtel de ville', en: 'Town Hall' }, icon: 'CityHall', category: 'general', stone: 15, log: 15, size: cells('8 × 5'), work: 40, fire: 3, hp: 2000, needs: 'simple-house', unique: true, anchor: { fr: 'bâtiments-généraux', en: 'general-buildings' } },
+	{ id: 'sacrifice-square', name: { fr: 'Place du sacrifice', en: 'Sacrifice Square' }, icon: 'SacrificeSquare', category: 'general', stone: 10, size: cells('12 × 12'), work: 20, fire: 0, hp: 1000, needs: 'simple-house', unique: true, anchor: { fr: 'bâtiments-généraux', en: 'general-buildings' } },
+	{ id: 'logistics-center', name: { fr: 'Petit centre logistique', en: 'Small Logistics Center' }, icon: 'LogisticsCenter', category: 'general', hotkey: 'L', log: 5, stone: 5, size: cells('5 × 5'), work: 20, fire: 3, hp: 800, needs: 'small-storage', anchor: { fr: 'bâtiments-généraux', en: 'general-buildings' } },
+	{ id: 'zebor-statue', name: { fr: 'Statue de Zebor', en: 'Zebor Statue' }, icon: 'ZeborStatue', category: 'general', hotkey: 'U', stone: 5, size: cells('2 × 2'), work: 15, fire: 0, hp: 1000, needs: 'city-hall', anchor: { fr: 'sculptures', en: 'sculptures' } },
+	{ id: 'liberty-statue', name: { fr: 'Statue de la Liberté', en: 'Liberty Statue' }, icon: 'LibertyStatue', category: 'general', stone: 5, size: cells('2 × 2'), work: 15, fire: 0, hp: 1000, needs: 'city-hall', anchor: { fr: 'sculptures', en: 'sculptures' } },
+	{ id: 'scholar-statue', name: { fr: 'Statue de Solomonoff', en: 'Solomonoff Statue' }, icon: 'ScholarStatue', category: 'general', stone: 5, size: cells('2 × 2'), work: 15, fire: 0, hp: 1000, needs: 'city-hall', anchor: { fr: 'sculptures', en: 'sculptures' } },
+	{ id: 'thumb-statue', name: { fr: 'Statue de Mr Truth', en: 'Mr Truth Statue' }, icon: 'ThumbStatue', category: 'general', stone: 5, size: cells('2 × 2'), work: 15, fire: 0, hp: 1000, needs: 'city-hall', anchor: { fr: 'sculptures', en: 'sculptures' } },
 
-	{ id: 'potato-field', name: { fr: 'Champ de pommes de terre', en: 'Potato Field' }, icon: 'PotatoField', category: 'food', hotkey: 'J', perCell: true, size: { fr: 'de 2 × 2 à 10 × 10', en: 'from 2 × 2 to 10 × 10' }, work: 2, fire: 0, hp: 10, needs: 'small-storage', anchor: { fr: 'nourriture', en: 'food' } },
-	{ id: 'berry-hut', name: { fr: 'Cabane du maraîcher', en: "Market Gardener's Hut" }, icon: 'BerryHut', category: 'food', hotkey: 'B', log: 10, stone: 5, size: cells('4 × 4'), work: 38, fire: 2, hp: 450, needs: 'small-storage', anchor: { fr: 'nourriture', en: 'food' } },
+	{ id: 'potato-field', name: { fr: 'Champ de pommes de terre', en: 'Potato Field' }, icon: 'PotatoField', category: 'food', hotkey: 'J', perCell: true, size: { fr: 'de 2 × 2 à 10 × 10', en: 'from 2 × 2 to 10 × 10' }, work: 0, fire: 0, hp: 10, needs: 'small-storage', anchor: { fr: 'nourriture', en: 'food' } },
+	{ id: 'berry-hut', name: { fr: 'Cabane du maraîcher', en: "Market Gardener's Hut" }, icon: 'BerryHut', category: 'food', hotkey: 'B', log: 10, stone: 5, size: cells('4 × 4'), work: 25, fire: 2, hp: 450, needs: 'small-storage', anchor: { fr: 'nourriture', en: 'food' } },
 
-	{ id: 'ranger-cabin', name: { fr: 'Cabane du garde forestier', en: "Ranger's Cabin" }, icon: 'RangerCabin', category: 'resources', hotkey: 'G', log: 20, size: cells('4 × 4'), work: 38, fire: 2, hp: 550, needs: 'small-storage', anchor: { fr: 'ressources', en: 'resources' } },
-	{ id: 'stone-mine', name: { fr: 'Mine', en: 'Mine' }, icon: 'StoneMine', category: 'resources', log: 15, size: { fr: "l'entrée d'une carrière", en: 'the entrance of a quarry' }, work: 12, fire: 2, hp: 450, needs: 'city-hall', anchor: { fr: 'ressources', en: 'resources' } },
+	{ id: 'ranger-cabin', name: { fr: 'Cabane du garde forestier', en: "Ranger's Cabin" }, icon: 'RangerCabin', category: 'resources', hotkey: 'G', log: 20, size: cells('4 × 4'), work: 30, fire: 2, hp: 550, needs: 'small-storage', anchor: { fr: 'ressources', en: 'resources' } },
+	{ id: 'stone-mine', name: { fr: 'Mine', en: 'Mine' }, icon: 'StoneMine', category: 'resources', log: 15, size: { fr: "l'entrée d'une carrière", en: 'the entrance of a quarry' }, work: 25, fire: 2, hp: 450, needs: 'city-hall', anchor: { fr: 'ressources', en: 'resources' } },
 
-	{ id: 'woodcutting-workshop', name: { fr: 'Atelier de coupe de bois', en: 'Woodcutting Workshop' }, icon: 'WoodcuttingWorkshop', category: 'craft', hotkey: 'X', log: 10, size: cells('4 × 4'), work: 38, fire: 2, hp: 400, needs: 'small-storage', anchor: { fr: 'artisanat', en: 'crafting' } },
+	{ id: 'woodcutting-workshop', name: { fr: 'Atelier de coupe de bois', en: 'Woodcutting Workshop' }, icon: 'WoodcuttingWorkshop', category: 'craft', hotkey: 'X', log: 10, size: cells('4 × 4'), work: 20, fire: 2, hp: 400, needs: 'small-storage', anchor: { fr: 'artisanat', en: 'crafting' } },
 ];
 
 export const building = (id: string): Building => {
@@ -105,8 +105,9 @@ export const building = (id: string): Building => {
 /** Buildings unlocked by finishing this one. */
 export const unlockedBy = (id: string) => BUILDINGS.filter((b) => b.needs === id);
 
-/** 70 → "1 min 10 s"; per cell: "5 s par case". */
+/** 70 → "1 min 10 s"; per cell: "5 s par case"; empty without a building stage. */
 export function workText(b: Building, lang: Lang): string {
+	if (!b.work) return '';
 	const minutes = Math.floor(b.work / 60);
 	const seconds = b.work % 60;
 	const time = [minutes && `${minutes} min`, seconds && `${seconds} s`].filter(Boolean).join(' ');

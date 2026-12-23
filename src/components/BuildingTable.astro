@@ -45,7 +45,7 @@ const text = {
 						<td data-label={text.key}>{b.hotkey ? <kbd>{b.hotkey}</kbd> : <span class="none">–</span>}</td>
 						<td data-label={text.cost}><BuildingCost lang={lang} id={b.id} /></td>
 						<td data-label={text.size}>{b.size[lang]}</td>
-						<td class="time" data-label={text.time}>{workText(b, lang)}</td>
+						<td class="time" data-label={text.time}>{workText(b, lang) || <span class="none">–</span>}</td>
 						<td data-label={text.fire}><FireResistance lang={lang} id={b.id} compact /></td>
 						<td class="time" data-label={text.hp}>{b.hp ?? <span class="none">–</span>}</td>
 						<td data-label={text.needs}>{b.needs ? building(b.needs).name[lang] : <span class="start">{text.start}</span>}</td>

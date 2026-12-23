@@ -19,15 +19,14 @@ A game starts with **three buildings**: the dirt road, the simple house and the 
 <BuildingTable lang="en" />
 
 :::note[How to read the building times]
-These are the work times the game shows when you hover the button, for **one villager** at **speed ×1**, once on site:
-- **1.75 s per tile** to prepare the ground with a shovel, plus **10 s** to raise the building;
-- several villagers can prepare the ground together, and up to **two carpenters** raise the building: the site then goes faster;
-- walking, bringing the materials, and clearing trees, rocks or bushes come on top.
+This is the time to **raise the building**, once the ground is ready and the materials are delivered, for **one carpenter** at **speed ×1**:
+- **10 s, plus 1 s per material** of the cost: with 10 logs and 5 stones, 25 s; up to **two carpenters** work together, and are then faster;
+- **preparing the ground** is not included: **1.75 s per tile** with a shovel (0.5 s for the sacrifice square, which has 144), with several villagers if you like;
+- walking, bringing the materials, and clearing trees, rocks or bushes come on top too;
+- a field has no construction stage: it is ready as soon as its tiles are prepared.
 
-They are for a villager with **10** in the [ability](/en/wiki/caracteristiques/) that counts: Discipline for the ground, Dexterity for the building. **Demolition** takes half the time and gives back half of the materials.
+They are for a villager with **10** in the [ability](/en/wiki/caracteristiques/) that counts: Discipline for the ground, Dexterity for the building. **Demolition** takes half of the work of the building site, ground included, and gives back half of the materials.
 :::
-
-**Two buildings have their own time**, ground included: **2 min** for the town hall and **1 min 20 s** for the sacrifice square, whose tiles are prepared faster than the others.
 
 :::note[How to read the fire resistance]
 In the **Fire** column and on each card, it is the **number of hits** of Zebor's fire before the building catches fire: with 3, it burns on the third. After **30 seconds** without a new hit, the count starts again from zero. At **0**, it never burns. A building site has the same resistance as the finished building. The full rules are in [Events](/en/wiki/evenements/#fire-resistance).
@@ -47,7 +46,7 @@ A placed building becomes a **building site**, which goes through three stages. 
 | 3. Construction | Carpenters raise the building piece by piece, in 10 stages (a field instead rises tile by tile as soon as it is cleared). | 50 % |
 
 - Jobless villagers handle clearing and delivery; construction needs a **carpenter**: right-click the site with villagers selected.
-- Hovering a build button shows a tooltip that details the building: **cost**, building site **work**, **size**, **job and places**, work radius, then its description.
+- Hovering a build button shows a tooltip that details the building: **cost**, **building time**, **size**, **job and places**, work radius, then its description.
 - While placing, the **R key** turns the building; it starts with its door facing the camera. Each placement puts down **a single building**, where you release the click. Hold **Shift** when releasing the click to place several in a row. **Hedges** and **fences** are drawn by dragging, like a road.
 - The placement area is **green** where the building can go; as soon as one tile is **red**, the others turn **yellow**. An **arrow** on the ground marks each entrance: blue, or **green** when a road runs in front.
 - Nothing can be placed on an ordered road that has not been laid yet.
@@ -70,7 +69,7 @@ Bandits and Zebor's fire **damage buildings**. Each building's card shows a heal
 | **Destroyed** | 0 | It collapses. Its materials and its stock are **lost**. |
 
 - **Repairing**: the hammer button at the end of the health bar calls the carpenters, or free villagers. A second click cancels.
-- **What it costs**: half of the building's materials and 65 % of its building time, in proportion to the health lost. A simple house at 45 % needs **5 logs and 20 s** of work; at 15 %, **7 logs and 30 s**. A field only needs time.
+- **What it costs**: half of the building's materials and 65 % of the work of its building site (ground included), in proportion to the health lost. A simple house at 45 % needs **5 logs and 25 s** of work; at 15 %, **7 logs and 38 s**. A field only needs time.
 - Each material put in place gives back a share of the health. Above **half**, the building works again and its residents can come back.
 - The **Dexterity** of the villagers repairing it sets their speed. They wait for a fire to end. A building site is never repaired: once finished, the building is as good as new.
 - A badly damaged storage keeps its contents, but **no longer gives them out**: have a second one so that you can repair it.
@@ -177,7 +176,7 @@ The **bench** is in the Roads menu; the other decorations are behind its **Decor
 <BuildingFacts lang="en" id="stone-house" />
 
 - Like the simple house (5 villagers, 5 firewood, 5 food), but its stone walls keep **8 °C** instead of 5 °C: it cools down less and stays comfortable longer without a fire.
-- **Upgrading a simple house**: once the stone house is unlocked, the card of a simple house has an arrow button. Carpenters turn it into a stone house, piece by piece, for **10 stones** and **10 s** of work, with no ground to prepare. Its residents stay elsewhere during the works; clicking the button again cancels.
+- **Upgrading a simple house**: once the stone house is unlocked, the card of a simple house has an arrow button. Carpenters turn it into a stone house, piece by piece, for **10 stones** and **20 s** of work, with no ground to prepare. Its residents stay elsewhere during the works; clicking the button again cancels.
 
 <Model3D
 	title="Campfire"
@@ -253,7 +252,7 @@ Four stone statues, behind the **Sculptures** button of the General Buildings me
 | <img class="pv-icon" src="/icons/buildings/ScholarStatue.webp" alt="" /> | **Solomonoff Statue** | Bayesian | <FireResistance lang="en" id="scholar-statue" compact /> |
 | <img class="pv-icon" src="/icons/buildings/LibertyStatue.webp" alt="" /> | **Liberty Statue** | rebellious | <FireResistance lang="en" id="liberty-statue" compact /> |
 
-Each one costs **5 stones**, takes up 2 × 2 tiles, needs **17 s** of work and is unlocked by the **town hall**. The first of each kind also counts in the [opinion bonus](/en/wiki/factions/#the-opinion-bonus) of its school.
+Each one costs **5 stones**, takes up 2 × 2 tiles, takes **15 s** to build and is unlocked by the **town hall**. The first of each kind also counts in the [opinion bonus](/en/wiki/factions/#the-opinion-bonus) of its school.
 
 Badly damaged, a statue no longer influences anyone and no longer gives a bonus.
 

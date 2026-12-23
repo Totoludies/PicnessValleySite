@@ -58,7 +58,7 @@ export const WORKS: Work[] = [
 	{ name: { fr: 'Labourer une case de champ', en: 'Plough a field tile' }, ability: 'discipline', seconds: 2 },
 	{ name: { fr: 'Récolter une case de champ', en: 'Harvest a field tile' }, ability: 'discipline', seconds: 1 },
 	{ name: { fr: 'Préparer une case de chantier', en: 'Clear a building site tile' }, ability: 'discipline', seconds: 1.75 },
-	{ name: { fr: 'Monter un bâtiment', en: 'Raise a building' }, ability: 'dexterity', seconds: 10 },
+	{ name: { fr: 'Monter un bâtiment de 15 ressources', en: 'Raise a building made of 15 materials' }, ability: 'dexterity', seconds: 25 },
 	{ name: { fr: 'Tracer une case de route de terre', en: 'Lay a tile of dirt road' }, ability: 'dexterity', seconds: 5 },
 	{ name: { fr: 'Paver une case de route', en: 'Pave a road tile' }, ability: 'dexterity', seconds: 10 },
 	{ name: { fr: 'Poser une case de pont', en: 'Lay a bridge tile' }, ability: 'dexterity', seconds: 2 },

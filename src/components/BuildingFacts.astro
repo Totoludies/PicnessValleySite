@@ -29,7 +29,7 @@ const size = /\d$/.test(b.size[lang]) ? `${b.size[lang]} ${text.cells}` : b.size
 		<dl>
 			<div><dt>{text.cost}</dt><dd><BuildingCost lang={lang} id={id} /></dd></div>
 			<div><dt>{text.size}</dt><dd>{size}</dd></div>
-			<div><dt>{text.time}</dt><dd>{workText(b, lang)}</dd></div>
+			{b.work > 0 && <div><dt>{text.time}</dt><dd>{workText(b, lang)}</dd></div>}
 			<div><dt>{text.fire}</dt><dd class="fire"><FireResistance lang={lang} id={id} compact /> <span>{catchText(b.fire, lang)}</span></dd></div>
 			{b.hp && <div><dt>{text.hp}</dt><dd>{b.hp}</dd></div>}
 			{b.hotkey && <div><dt>{text.key}</dt><dd><kbd>{b.hotkey}</kbd></dd></div>}

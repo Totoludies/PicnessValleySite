@@ -30,7 +30,7 @@ const width = (n: TreeNode): number => n.children.reduce((sum, child) => sum + w
 		</span>
 		<span class="text">
 			<span class="name">{name}</span>
-			{b && <span class="facts"><BuildingCost lang={lang} id={b.id} /><span class="time">{workText(b, lang)}</span></span>}
+			{b && <span class="facts"><BuildingCost lang={lang} id={b.id} />{b.work > 0 && <span class="time">{workText(b, lang)}</span>}</span>}
 			{b?.unique && <span class="unique">{unique}</span>}
 			{group && (
 				<span class="members">
