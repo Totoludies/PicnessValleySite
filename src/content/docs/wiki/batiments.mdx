@@ -9,6 +9,7 @@ import Model3D from '../../../components/Model3D.astro';
 import BuildingTable from '../../../components/BuildingTable.astro';
 import BuildingFacts from '../../../components/BuildingFacts.astro';
 import FireResistance from '../../../components/FireResistance.astro';
+import NextVersion from '../../../components/NextVersion.astro';
 
 Les bâtiments se posent depuis la **barre de constructions**, au milieu du bord gauche de l'écran : passez la souris sur une catégorie pour voir ses bâtiments, ou appuyez sur la **touche** du bâtiment (la même touche range l'outil). Les modèles 3D de cette page sont ceux du jeu : faites-les tourner à la souris.
 
@@ -33,8 +34,10 @@ Dans la colonne **Feu** et sur chaque fiche, c'est le **nombre de coups de feu**
 :::
 
 :::note[Comment lire les points de vie]
-La colonne **PV** donne la solidité du bâtiment. Sous la **moitié**, il ne fonctionne plus ; à **0**, il s'effondre : voyez [Points de vie et réparation](#points-de-vie-et-réparation). Pour une haie ou une barrière, c'est la valeur d'**une case** ; un champ a 10 PV quelle que soit sa taille. Un chantier a les PV de son bâtiment fini. Les routes et les ponts n'en ont pas.
+La colonne **PV** donne la solidité du bâtiment, qui dépend de son coût : **50 par bûche et 100 par pierre**. Une maison de pierre (5 bûches et 10 pierres) a donc 1250 PV. Sous la **moitié**, il ne fonctionne plus ; à **0**, il s'effondre : voyez [Points de vie et réparation](#points-de-vie-et-réparation). Pour une haie ou une barrière, c'est la valeur d'**une case**. Un chantier a les PV de son bâtiment fini. Les champs, les routes et les ponts n'ont pas de points de vie : rien ne les abîme.
 :::
+
+<NextVersion lang="fr" since="0.2.005" />
 
 ## Du chantier au bâtiment
 Un bâtiment posé devient un **chantier**, qui passe par trois étapes. Sa fiche affiche l'avancement (« Construction : N % ») et une jauge par matériau à apporter. Le fantôme transparent du bâtiment reste visible pendant le défrichage et la livraison, puis disparaît quand la construction commence : on ne voit plus que le bâtiment qui monte.
@@ -69,7 +72,7 @@ Les bandits et le feu de Zebor **abîment les bâtiments**. La fiche de chacun m
 | **Détruit** | 0 | Il s'effondre. Ses matériaux et son stock sont **perdus**. |
 
 - **Réparer** : le bouton au marteau, au bout de la barre de points de vie, appelle les bâtisseurs, ou les habitants libres. Un second clic annule.
-- **Ce que ça coûte** : la moitié des matériaux du bâtiment et 65 % du travail de son chantier (préparation du terrain comprise), en proportion des points de vie perdus. Une maison simple à 45 % demande **5 bûches et 25 s** de travail ; à 15 %, **7 bûches et 38 s**. Un champ ne demande que du temps.
+- **Ce que ça coûte** : la moitié des matériaux du bâtiment et 65 % du travail de son chantier (préparation du terrain comprise), en proportion des points de vie perdus. Une maison simple à 45 % demande **5 bûches et 25 s** de travail ; à 15 %, **7 bûches et 38 s**.
 - Chaque matériau posé rend une part des points de vie. Au-dessus de la **moitié**, le bâtiment fonctionne de nouveau et ses habitants peuvent revenir.
 - L'**Habileté** des réparateurs règle leur vitesse. Ils attendent la fin d'un incendie. Un chantier ne se répare pas : une fois fini, le bâtiment est neuf.
 - Un stockage très abîmé garde son contenu, mais **ne le donne plus** : ayez-en un deuxième pour pouvoir le réparer.
