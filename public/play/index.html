@@ -4,9 +4,9 @@
     <script>
       // Added by scripts/import-build.mjs of the website: the data file is stored in several parts.
       (function () {
-        const DATA = "Build/WebGL.5434293f61.data";
-        const PARTS = ["Build/WebGL.5434293f61.1.data.br","Build/WebGL.5434293f61.2.data.br","Build/WebGL.5434293f61.3.data.br","Build/WebGL.5434293f61.4.data.br"];
-        const SIZE = 208599624;
+        const DATA = "Build/WebGL.ec7ae82369.data";
+        const PARTS = ["Build/WebGL.ec7ae82369.1.data.br","Build/WebGL.ec7ae82369.2.data.br","Build/WebGL.ec7ae82369.3.data.br","Build/WebGL.ec7ae82369.4.data.br"];
+        const SIZE = 208520957;
         const fetchFile = window.fetch.bind(window);
         const whole = new URL(DATA, document.baseURI).href;
         window.fetch = function (input, init) {
@@ -165,15 +165,15 @@
       var loaderUrl = buildUrl + "/WebGL.loader.js";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/WebGL.5434293f61.data",
-        cacheControl: (url) => url.endsWith("/WebGL.5434293f61.data") ? "immutable" : "no-store",
+        dataUrl: buildUrl + "/WebGL.ec7ae82369.data",
+        cacheControl: (url) => url.endsWith("/WebGL.ec7ae82369.data") ? "immutable" : "no-store",
         frameworkUrl: buildUrl + "/WebGL.framework.js.gz",
-        codeUrl: buildUrl + "/WebGL.6721467b7b.wasm.br",
+        codeUrl: buildUrl + "/WebGL.92d86be924.wasm.br",
         streamingAssetsUrl: "StreamingAssets",
         fullscreenElementID: "unity-fullscreen-container",
         companyName: "Totoludies",
         productName: "Picness Valley",
-        productVersion: "0.2.029",
+        productVersion: "0.2.032",
         showBanner: unityShowBanner,
         // saves and maps are files in Application.persistentDataPath (ADR 0336):
         // write them to the browser storage (IndexedDB) as soon as they change

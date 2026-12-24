@@ -76,7 +76,7 @@ Bandits and Zebor's fire **damage buildings**. Each building's card shows a heal
 
 ### Suspend, destroy, burn
 - Each building can be **suspended** from its card (green tick or red cross): its tasks stop and its residents lose their home. A parchment marked with a cross then floats above it. A suspended building site picks up where it left off.
-- It can be **destroyed** from its card, or over an area with the **Destroy** button, at the bottom of the building bar. Right next to it, the **Cancel demolition** button draws a **green** zone around what you want to keep: even a demolition already under way stops. **Carpenters** come to take it down **piece by piece**; it leaves **half of its materials** on the ground, rounded up. Its contents are lost. Fields, building sites, roads and bridges vanish at once and give nothing back.
+- It can be **destroyed** from its card, or over an area with the **Destroy** button, at the bottom of the building bar. Right next to it, the **Cancel demolition** button draws a **green** zone around what you want to keep: even a demolition already under way stops. A parchment with a **hammer** floats above whatever is due to be destroyed. Roads, hedges, fences and everything that makes an enclosure (walls, palisades, gates, stairs) also turn **red**, with a single parchment for those that touch each other. **Carpenters** come to take it down **piece by piece**; it leaves **half of its materials** on the ground, rounded up. Its contents are lost. Fields, building sites, roads and bridges vanish at once and give nothing back.
 - A building on **fire** collapses after 25 seconds and gives nothing back, unless a [well](#resources) puts it out in time (see [Events](/en/wiki/evenements/#fires)). It catches fire after as many hits as its **fire resistance**, given in the table and on each card of this page; those at 0 never burn.
 
 ## Roads
@@ -250,6 +250,14 @@ Bandits go around to look for a way in. If there is none, they **break** what st
 - It is drawn like the palisade, has **twice** the health points, and takes **4 hits of fire** to burn.
 - There is no way across at the top between a wall and a palisade: they are not the same height.
 
+#### An outer side and an inner side
+A wall and a palisade have **two different sides**: a **raised edge** (battlements or spikes), to turn outwards, and a **flush** side, towards the village.
+
+- The **R** key switches the edge to the other side, also while drawing: the whole line follows.
+- Once the first line faces the right way, go around the village **clockwise**: the edge stays outside without pressing R again.
+- Stairs can only be placed on the **flush** side: that is the one that must face the village.
+- The walls of an older game may have their edge facing inwards: they have to be rebuilt to change it.
+
 #### Going up on the walls
 <Model3D
 	title="Stairs"
@@ -264,9 +272,9 @@ Bandits go around to look for a way in. If there is none, they **break** what st
 |---|---|---|---|---|
 | **Stairs** | 5 logs | 15 s | 1 | 250 |
 
-- Stairs are not in any menu: click a **finished** piece of wall or palisade, then the **"Stairs"** button on its card. They place themselves on the first free side.
-- They need **3 free tiles** on one side of the wall, one of them in front to reach them, and there is only one flight per piece. Otherwise the button is greyed out, and its tooltip says why.
-- **Sending villagers up**: select them, then right-click a wall connected to stairs. Each of them takes a spot, one per metre of wall, and stays there until your next order or until they are hungry, cold or sleepy.
+- Stairs are not in any menu: click a **finished** piece of wall or palisade, then the **"Stairs"** button on its card. They place themselves on the **flush** side, the one without a raised edge.
+- They need **3 free tiles** on that side of the wall, one of them in front to reach them, and there is only one flight per piece. Otherwise the button is greyed out, and its tooltip says why.
+- **Sending villagers up**: select them, then right-click a wall connected to stairs. Each of them takes a spot, one per metre of wall, facing the raised edge, and stays there until your next order or until they are hungry, cold or sleepy.
 - Walls that follow one another, gates included, form a single **wall walk**. An adult with nothing to do sometimes strolls along it.
 - For now, being up there gives **no advantage** in fighting or seeing.
 

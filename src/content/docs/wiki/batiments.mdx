@@ -76,7 +76,7 @@ Les bandits et le feu de Zebor **abîment les bâtiments**. La fiche de chacun m
 
 ### Suspendre, détruire, brûler
 - Chaque bâtiment peut être **suspendu** depuis sa fiche (coche verte ou croix rouge) : ses tâches s'arrêtent et ses habitants perdent leur logement. Un parchemin marqué d'une croix flotte alors au-dessus. Un chantier suspendu reprend là où il en était.
-- Il peut être **détruit** depuis sa fiche, ou en zone avec le bouton **Détruire**, en bas de la barre de constructions. Juste à côté, le bouton **Annuler la destruction** trace une zone **verte** autour de ce que vous voulez garder : même une destruction déjà commencée s'arrête. Des **bâtisseurs** viennent le démolir **pièce par pièce** ; il laisse au sol **la moitié de ses matériaux**, arrondie au-dessus. Son contenu est perdu. Le champ, les chantiers, les routes et les ponts disparaissent d'un coup, sans rien rendre.
+- Il peut être **détruit** depuis sa fiche, ou en zone avec le bouton **Détruire**, en bas de la barre de constructions. Juste à côté, le bouton **Annuler la destruction** trace une zone **verte** autour de ce que vous voulez garder : même une destruction déjà commencée s'arrête. Un parchemin au **marteau** flotte au-dessus de ce qui doit être détruit. Les routes, les haies, les barrières et tout ce qui fait une enceinte (murs, palissades, portes, escaliers) se teintent aussi de **rouge**, avec un seul parchemin pour ceux qui se touchent. Des **bâtisseurs** viennent le démolir **pièce par pièce** ; il laisse au sol **la moitié de ses matériaux**, arrondie au-dessus. Son contenu est perdu. Le champ, les chantiers, les routes et les ponts disparaissent d'un coup, sans rien rendre.
 - Un bâtiment en **feu** s'effondre après 25 secondes et ne rend rien, sauf si un [puits](#ressources) l'éteint à temps (voir [Évènements](/wiki/evenements/#les-incendies)). Il prend feu après autant de coups que sa **résistance au feu**, donnée dans le tableau et sur chaque fiche de cette page ; ceux à 0 ne brûlent jamais.
 
 ## Voiries
@@ -250,6 +250,14 @@ Les bandits font le tour pour trouver une entrée. S'il n'y en a aucune, ils **c
 - Il se trace comme la palissade, avec **deux fois plus** de points de vie, et il faut **4 coups de feu** pour qu'il brûle.
 - Aucun passage en hauteur entre un mur et une palissade : leurs sommets ne sont pas au même niveau.
 
+#### Un côté dehors, un côté dedans
+Un mur et une palissade ont **deux côtés différents** : un **bord surélevé** (créneaux ou pointes), à tourner vers le dehors, et un côté **à ras**, vers le village.
+
+- La touche **R** change le bord de côté, aussi pendant le tracé : toute la ligne suit.
+- Une fois la première ligne du bon côté, tournez autour du village **dans le sens des aiguilles d'une montre** : le bord reste dehors sans retoucher à R.
+- L'escalier ne se pose que du côté **à ras** : c'est lui qui doit donner sur le village.
+- Les murs d'une ancienne partie peuvent avoir le bord vers l'intérieur : il faut les reconstruire pour le changer.
+
 #### Monter sur les murs
 <Model3D
 	title="Escalier"
@@ -264,9 +272,9 @@ Les bandits font le tour pour trouver une entrée. S'il n'y en a aucune, ils **c
 |---|---|---|---|---|
 | **Escalier** | 5 bûches | 15 s | 1 | 250 |
 
-- L'escalier n'est dans aucun menu : cliquez sur un morceau de mur ou de palissade **fini**, puis sur le bouton **« Escalier »** de sa fiche. Il se pose tout seul du premier côté libre.
-- Il lui faut **3 cases libres** d'un côté du mur, dont une devant pour y accéder, et il n'y en a qu'un par morceau. Sinon le bouton est grisé, et son infobulle dit pourquoi.
-- **Envoyer des habitants en haut** : sélectionnez-les, puis clic droit sur un mur relié à un escalier. Chacun prend sa place, un par mètre de mur, et y reste jusqu'à votre prochain ordre ou jusqu'à ce qu'il ait faim, froid ou sommeil.
+- L'escalier n'est dans aucun menu : cliquez sur un morceau de mur ou de palissade **fini**, puis sur le bouton **« Escalier »** de sa fiche. Il se pose tout seul du côté **à ras**, sans bord surélevé.
+- Il lui faut **3 cases libres** de ce côté du mur, dont une devant pour y accéder, et il n'y en a qu'un par morceau. Sinon le bouton est grisé, et son infobulle dit pourquoi.
+- **Envoyer des habitants en haut** : sélectionnez-les, puis clic droit sur un mur relié à un escalier. Chacun prend sa place, un par mètre de mur, tourné vers le bord surélevé, et y reste jusqu'à votre prochain ordre ou jusqu'à ce qu'il ait faim, froid ou sommeil.
 - Les murs qui se suivent, portes comprises, forment un seul **chemin de ronde**. Un adulte sans occupation vient parfois s'y promener.
 - Pour l'instant, être en haut ne donne **aucun avantage** au combat ou à la vue.
 

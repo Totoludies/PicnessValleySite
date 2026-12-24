@@ -35,14 +35,26 @@ The game has **twelve tutorials**: the starting one, which guides your first min
 - A step with nothing to do is completed with its **"Next"** button.
 
 ### When a short tutorial opens
-- It opens **by itself**, about a second and a half after its trigger, even if you closed the starting tutorial.
+- It opens **by itself**, about a second and a half after its trigger, if tutorials are [turned on](#turning-tutorials-on-or-off).
 - **One at a time.** If it comes during the starting tutorial, that one waits, then picks up where it was.
 - It holds back while a large window, a loading screen or Zebor fills the screen.
 - It is dropped if the building it explains no longer exists.
 - Loading a game that is **already past** the trigger does not open it.
 
-### Closing, reopening, not seeing it again
-- The **checkbox plank**, at the bottom left of the screen, closes the tutorial and reopens it **at the same step**.
+### Turning tutorials on or off
+The **checkbox plank**, at the bottom left of the screen, is a switch. The game remembers your choice for **all your games**.
+
+| | What happens |
+|---|---|
+| **Ticked** | The starting tutorial and the short tutorials open when their time comes. |
+| **Unticked** | **No tutorial opens.** |
+
+- **What ticks it**: clicking it, or **"OK"** in the welcome window. A tutorial in progress reopens **at the same step**.
+- **What unticks it**: clicking it, the cross of an unfinished tutorial, **"No need"** or the cross of the welcome window.
+- A short tutorial whose time comes while it is unticked is **lost for this game**. It will come back in another one.
+- Finishing a tutorial leaves the plank ticked: the next ones will open.
+
+### Not seeing them again
 - The step of the starting tutorial is **kept in the save**; that of a short tutorial is not.
 - Each short tutorial is offered **only once per game**.
 - A tutorial followed **to the end** never comes back, in any game.
@@ -58,11 +70,11 @@ The game has **twelve tutorials**: the starting one, which guides your first min
 	]}
 />
 
-**"No need"** turns it down and starts the game. The game stays **paused** until the first step.
+**"No need"** turns tutorials off and starts the game. The game stays **paused** until the first step.
 
 | Step | What it explains | To complete it |
 |---|---|---|
-| Welcome | The plank that closes and reopens the tutorial | Click **"Skip"** |
+| Welcome | The plank that turns tutorials on or off | Click **"Skip"** |
 | 1 | The time buttons | Set the game to **normal speed** (Play button) |
 | 2 | The camera: WASD (ZQSD on a French keyboard), arrows, edge of the screen, wheel, holding right click | **Move** the camera; **zoom**; **rotate** it |
 | 3 | Selecting: left click, or an area while holding the button | **Select** a villager |
