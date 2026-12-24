@@ -6,6 +6,7 @@ sidebar:
 ---
 
 import Model3D from '../../../../components/Model3D.astro';
+import NextVersion from '../../../../components/NextVersion.astro';
 
 As your village grows, you must make sure that enough of your villagers are ready to sacrifice themselves to appease the dragon [Zebor](/en/wiki/dragon/). But everyone sees the world their own way: your villagers belong to **four schools of thought**.
 
@@ -83,6 +84,27 @@ Unlocked by the town hall, four [sculptures](/en/wiki/batiments/#sculptures) eac
 | <img class="pv-icon" src="/icons/buildings/ThumbStatue.webp" alt="" /> | **Mr Truth Statue** | Capitalist |
 
 These points are taken from another school, at random. A "+3 %" or "+1 %" bubble, with the school's emblem, shows each gain.
+
+### A family in revolt
+<NextVersion lang="en" since="0.2.032" />
+
+When [Zebor](/en/wiki/dragon/) **devours** a villager, their family revolts: each close relative still alive gains **10 points** of Rebel.
+
+| Relation to the devoured villager | Gain |
+|---|---|
+| Their **husband** or **wife** | **+10 %** Rebel |
+| Their **children**, young or already adults | **+10 %** Rebel each |
+| Their **father** and **mother** | **+10 %** Rebel each |
+| Their siblings, parents-in-law and friends | nothing |
+
+- These points are taken at random from the other schools. A relative can therefore **change colour** and become a Rebel.
+- **Losses add up**: a child whose two parents are devoured gains 20 points.
+- Only the meal counts: a villager who is burned, killed by a bandit, starved or frozen turns nobody into a Rebel.
+- Your first villagers have no parents in the village: early on, only couples and their children react.
+
+:::caution[A family does not sacrifice itself twice]
+A Rebel **always refuses** the sacrifice. Taking several members of the same family means losing willing villagers for the next meal. The **Social** tab of a villager's card shows their partner, parents and children: look at it before you choose.
+:::
 
 ## The mayor
 <Model3D

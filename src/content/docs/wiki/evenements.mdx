@@ -8,6 +8,7 @@ sidebar:
 import EventFacts from '../../../components/EventFacts.astro';
 import FireTable from '../../../components/FireTable.astro';
 import Model3D from '../../../components/Model3D.astro';
+import NextVersion from '../../../components/NextVersion.astro';
 
 Cette page décrit chaque évènement du jeu : ce qui le déclenche, comment il se déroule et ce que vous pouvez y faire. Sauf mention contraire, les durées sont en **temps de jeu à la vitesse ×1** : une journée dure 5 minutes, une année 12 jours, soit 1 heure. La partie commence à l'**année 0, jour 0**.
 
@@ -139,6 +140,11 @@ Chaque adulte répond selon son [courant de pensée](/wiki/factions/). Les volon
 | <img class="pv-icon" src="/icons/factions/rebels.webp" alt="" /> | **Révolté** | 0 % |
 
 Vous avez donc **huit jours au moins pour convaincre** : placez des [sculptures](/wiki/batiments/#sculptures) sur les chemins, et choisissez un [maire](/wiki/factions/#le-maire) dont l'opinion vous arrange.
+
+### La colère des familles
+<NextVersion lang="fr" since="0.2.032" />
+
+Chaque villageois dévoré **révolte ses proches** : son conjoint, ses enfants et ses parents gagnent **10 points** de Révolté chacun, et un révolté refuse le sacrifice. Évitez de toujours prendre dans la même famille ; la règle complète est dans [La révolte des proches](/wiki/factions/#la-révolte-des-proches).
 
 ### Ce qui peut mal tourner
 - **Pas de place terminée**, ou une place trop abîmée, à l'heure du repas : il attaque.

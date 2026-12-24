@@ -6,6 +6,7 @@ sidebar:
 ---
 
 import Model3D from '../../../components/Model3D.astro';
+import NextVersion from '../../../components/NextVersion.astro';
 
 Lors de votre développement, vous devez vous assurer qu'un nombre suffisant de vos habitants soient prêts à se sacrifier pour apaiser le dragon [Zebor](/wiki/dragon/). Mais chacun voit le monde à sa façon : vos habitants se rangent en **quatre courants de pensée**.
 
@@ -83,6 +84,27 @@ Débloquées par l'hôtel de ville, quatre [sculptures](/wiki/batiments/#sculptu
 | <img class="pv-icon" src="/icons/buildings/ThumbStatue.webp" alt="" /> | **Statue de Mr Truth** | Capitaliste |
 
 Ces points sont pris à un autre courant, au hasard. Une bulle « +3 % » ou « +1 % », avec l'emblème du courant, montre chaque gain.
+
+### La révolte des proches
+<NextVersion lang="fr" since="0.2.032" />
+
+Quand [Zebor](/wiki/dragon/) **dévore** un villageois, sa famille se révolte : chacun de ses proches encore vivants gagne **10 points** de Révolté.
+
+| Lien avec le villageois dévoré | Gain |
+|---|---|
+| Son **époux** ou son **épouse** | **+10 %** Révolté |
+| Ses **enfants**, petits ou déjà adultes | **+10 %** Révolté chacun |
+| Son **père** et sa **mère** | **+10 %** Révolté chacun |
+| Ses frères et sœurs, ses beaux-parents, ses amis | rien |
+
+- Ces points sont pris au hasard aux autres courants. Un proche peut donc **changer de couleur** et devenir un révolté.
+- **Les pertes s'ajoutent** : un enfant dont les deux parents sont dévorés gagne 20 points.
+- Seul le repas compte : un villageois brûlé, tué par un bandit, mort de faim ou de froid ne révolte personne.
+- Vos premiers habitants n'ont pas de parents au village : au début, seuls les couples et leurs enfants réagissent.
+
+:::caution[Une famille ne se sacrifie pas deux fois]
+Un révolté **refuse toujours** le sacrifice. Prendre plusieurs membres d'une même famille, c'est perdre des volontaires pour le repas suivant. L'onglet **Social** de la fiche d'un habitant montre son conjoint, ses parents et ses enfants : regardez-le avant de choisir.
+:::
 
 ## Le maire
 <Model3D
