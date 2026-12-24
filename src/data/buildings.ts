@@ -1,8 +1,9 @@
 // Tous les bâtiments du jeu : coût, taille, temps de construction, résistance au feu, points de vie, touche et ce qui les débloque.
 // Une seule source pour la page Bâtiments (BuildingTable, BuildingFacts) et la page Arbre des bâtiments (BuildingTree).
 // Dans le jeu : coûts et tailles des BuildingInfo, temps de l'étape de construction affiché par TownBuildingTooltip, sans la préparation des cases
-// (TownDismantling.GetBuildTime : 10 s, plus 1 s par ressource du coût, ADR 0551 ; routes, ponts et champs à part), déblocages de TownBuildingUnlocks, résistance au feu de la table
-// TownBuildingHealth.FIRE_RESISTANCES (champ `fire`), points de vie de TownBuildingHealth.GetMaxHealth (champ `hp` : 50 par bûche et 100 par pierre du coût, ADR 0553 ; les champs, les routes et les ponts n'en ont pas).
+// (TownDismantling.GetBuildTime : 10 s, plus 1 s par ressource du coût, ADR 0551 ; routes, ponts et champs à part), déblocages de TownBuildingUnlocks (un bâtiment sans règle y est
+// caché au joueur, ADR 0552 : il n'a pas sa place ici ; l'escalier d'un mur non plus, il se pose depuis la fiche du mur), résistance au feu de la table
+// TownBuildingHealth.FIRE_RESISTANCES, ou de TownVillage pour les bâtiments du village (champ `fire`), points de vie de TownBuildingHealth.GetMaxHealth (champ `hp` : 50 par bûche et 100 par pierre du coût, ADR 0553 ; les champs, les routes et les ponts n'en ont pas).
 import type { Lang } from '../i18n';
 
 type Text = Record<Lang, string>;
@@ -46,7 +47,7 @@ export const CATEGORIES: { id: CategoryId; name: Text }[] = [
 	{ id: 'craft', name: { fr: 'Artisanat', en: 'Crafting' } },
 ];
 
-/** One building of the tree, or a group of them shown together (decorations, sculptures). */
+/** One building of the tree, or a group of them shown together (decorations, sculptures, defenses). */
 export interface TreeNode {
 	building?: Building;
 	group?: { name: Text; icon: string; ids: string[] };
@@ -86,12 +87,20 @@ export const BUILDINGS: Building[] = [
 	{ id: 'liberty-statue', name: { fr: 'Statue de la Liberté', en: 'Liberty Statue' }, icon: 'LibertyStatue', category: 'general', stone: 5, size: cells('2 × 2'), work: 15, fire: 0, hp: 500, needs: 'city-hall', anchor: { fr: 'sculptures', en: 'sculptures' } },
 	{ id: 'scholar-statue', name: { fr: 'Statue de Solomonoff', en: 'Solomonoff Statue' }, icon: 'ScholarStatue', category: 'general', stone: 5, size: cells('2 × 2'), work: 15, fire: 0, hp: 500, needs: 'city-hall', anchor: { fr: 'sculptures', en: 'sculptures' } },
 	{ id: 'thumb-statue', name: { fr: 'Statue de Mr Truth', en: 'Mr Truth Statue' }, icon: 'ThumbStatue', category: 'general', stone: 5, size: cells('2 × 2'), work: 15, fire: 0, hp: 500, needs: 'city-hall', anchor: { fr: 'sculptures', en: 'sculptures' } },
+	{ id: 'palisade', name: { fr: 'Palissade', en: 'Palisade' }, icon: 'Palisade', category: 'general', log: 5, size: cells('1 × 2'), work: 15, fire: 1, hp: 250, needs: 'city-hall', anchor: { fr: 'défense', en: 'defense' } },
+	{ id: 'wooden-gate', name: { fr: 'Porte de bois', en: 'Wooden Gate' }, icon: 'WoodenGate', category: 'general', log: 15, size: cells('2 × 2'), work: 25, fire: 2, hp: 750, needs: 'palisade', anchor: { fr: 'défense', en: 'defense' } },
+	{ id: 'rampart-wall', name: { fr: "Mur d'enceinte", en: 'Rampart Wall' }, icon: 'RampartWall', category: 'general', stone: 5, size: cells('1 × 2'), work: 15, fire: 4, hp: 500, needs: 'palisade', anchor: { fr: 'défense', en: 'defense' } },
+	{ id: 'stone-gate', name: { fr: 'Porte de pierre', en: 'Stone Gate' }, icon: 'StoneGate', category: 'general', stone: 10, log: 5, size: cells('2 × 2'), work: 25, fire: 4, hp: 1250, needs: 'rampart-wall', anchor: { fr: 'défense', en: 'defense' } },
+	{ id: 'guard-tower', name: { fr: 'Tour de garde', en: 'Guard Tower' }, icon: 'GuardTower', category: 'general', stone: 10, log: 10, size: cells('4 × 4'), work: 30, fire: 3, hp: 1500, needs: 'rampart-wall', anchor: { fr: 'défense', en: 'defense' } },
 
 	{ id: 'potato-field', name: { fr: 'Champ de pommes de terre', en: 'Potato Field' }, icon: 'PotatoField', category: 'food', hotkey: 'J', perCell: true, size: { fr: 'de 2 × 2 à 10 × 10', en: 'from 2 × 2 to 10 × 10' }, work: 0, fire: 0, needs: 'small-storage', anchor: { fr: 'nourriture', en: 'food' } },
 	{ id: 'berry-hut', name: { fr: 'Cabane du maraîcher', en: "Market Gardener's Hut" }, icon: 'BerryHut', category: 'food', hotkey: 'B', log: 10, stone: 5, size: cells('4 × 4'), work: 25, fire: 2, hp: 1000, needs: 'small-storage', anchor: { fr: 'nourriture', en: 'food' } },
+	{ id: 'fisherman-hut', name: { fr: 'Cabane du pêcheur', en: "Fisherman's Hut" }, icon: 'FishermanHut', category: 'food', log: 15, size: cells('4 × 4'), work: 25, fire: 1, hp: 750, needs: 'berry-hut', anchor: { fr: 'nourriture', en: 'food' } },
 
 	{ id: 'ranger-cabin', name: { fr: 'Cabane du garde forestier', en: "Ranger's Cabin" }, icon: 'RangerCabin', category: 'resources', hotkey: 'G', log: 20, size: cells('4 × 4'), work: 30, fire: 2, hp: 1000, needs: 'small-storage', anchor: { fr: 'ressources', en: 'resources' } },
 	{ id: 'stone-mine', name: { fr: 'Mine', en: 'Mine' }, icon: 'StoneMine', category: 'resources', log: 15, size: { fr: "l'entrée d'une carrière", en: 'the entrance of a quarry' }, work: 25, fire: 2, hp: 750, needs: 'city-hall', anchor: { fr: 'ressources', en: 'resources' } },
+	{ id: 'blast-furnace', name: { fr: 'Haut fourneau', en: 'Blast Furnace' }, icon: 'BlastFurnace', category: 'resources', stone: 15, log: 5, size: cells('5 × 7'), work: 30, fire: 2, hp: 1750, needs: 'stone-mine', anchor: { fr: 'ressources', en: 'resources' } },
+	{ id: 'well', name: { fr: 'Puits', en: 'Well' }, icon: 'Well', category: 'resources', stone: 8, log: 4, size: cells('4 × 4'), work: 22, fire: 0, hp: 1000, needs: 'stone-house', anchor: { fr: 'ressources', en: 'resources' } },
 
 	{ id: 'woodcutting-workshop', name: { fr: 'Atelier de coupe de bois', en: 'Woodcutting Workshop' }, icon: 'WoodcuttingWorkshop', category: 'craft', hotkey: 'X', log: 10, size: cells('4 × 4'), work: 20, fire: 2, hp: 500, needs: 'small-storage', anchor: { fr: 'artisanat', en: 'crafting' } },
 ];

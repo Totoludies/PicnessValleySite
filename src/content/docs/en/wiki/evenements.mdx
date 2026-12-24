@@ -160,8 +160,8 @@ So you have **at least eight days to convince them**: place [sculptures](/en/wik
 
 - Zebor flies **14 m** up, at 13 m/s, and breathes fire up to **26 m** away. He aims at villagers outside; when there are none left, he burns **the nearest occupied house** to drive them out.
 - A villager who is hit loses **60 health points** and catches fire on the first breath, then loses **5 per second**. In full health, they have about **8 seconds** to reach water; with 60 health points or less, they die at once.
-- On fire, they run to **the nearest river, lake or [fountain](/en/wiki/batiments/#decorations)** and jump in: the fire goes out, and they come out **wet**, hence colder. A fountain or a clear bank near the houses saves lives. In winter, frozen water puts nothing out.
-- The breath also hits buildings, trees and bushes within **2 tiles** of its target. Plants catch fire at once, buildings after one to three hits, depending on their [fire resistance](#fire-resistance). Each breath also takes **60 health points** off the buildings it hits, even those that never burn.
+- On fire, they run to the nearest water, **river, lake, [fountain](/en/wiki/batiments/#decorations) or [well](/en/wiki/batiments/#resources)**, and jump in: the fire goes out, and they come out **wet**, hence colder. A well, a fountain or a clear bank near the houses saves lives. In winter, frozen water puts nothing out.
+- The breath also hits buildings, trees and bushes within **2 tiles** of its target. Plants catch fire at once, buildings after one to four hits, depending on their [fire resistance](#fire-resistance). Each breath also takes **60 health points** off the buildings it hits, even those that never burn.
 - Children stop playing, battle music starts, and the [mayor rings the alarm](#the-mayors-alarm).
 
 :::caution[He does not stop]
@@ -174,7 +174,7 @@ A dragon attack only ends for want of survivors. It is not stored in saves: load
 	rows={[
 		['Cause', 'Zebor’s breath'],
 		['Resistance', 'A number of hits before catching fire, forgotten after 30 s'],
-		['Building', 'Destroyed in 25 s, gives nothing back'],
+		['Building', 'Destroyed in 25 s, gives nothing back, unless a well puts it out in time'],
 		['Spread', '35 % chance per neighbour touching the fire, half of that in winter'],
 	]}
 />
@@ -205,6 +205,14 @@ A **building site** has the same resistance as the finished building.
 - Fire moves from neighbour to neighbour, **three times at most** from the point Zebor hit. An empty gap between two buildings is enough to stop it.
 - The residents of a burning house **come out unburnt**.
 
+### Putting out a fire
+Only a [well](/en/wiki/batiments/#resources) puts out a fire, and it does so **on its own**:
+
+- A fire within **25 tiles** calls the closest available adults, **two at most**, one per bucket. They drop their work, then go back to it. Not children, nor anyone asleep, hungry, cold, in danger or following your order.
+- **1 bucket** is enough for a tree or a bush. A building needs **2 to 4** depending on its size.
+- A building that is saved keeps the health points that did not burn, and can be [repaired](/en/wiki/batiments/#health-and-repairs). If the water comes too late, it collapses like any other.
+- Distance decides everything: **within 10 tiles** of the well, a house usually makes it; at 20, hardly anything is left.
+
 ## The bandit raid
 <EventFacts
 	icon="/icons/events/bandit-flag.webp"
@@ -231,7 +239,7 @@ A **building site** has the same resistance as the finished building.
 />
 
 ### When do they come?
-The first raid falls on **one of the three spring mornings of year 1**, at random. After that there is **one a year**, on any morning, never within **2 days of one of Zebor's meals**, before or after. They always arrive from a point on the map, even if fences close off your village: the camera goes there and follows one of them, and the game goes back to ×1.
+The first raid falls on **one of the three spring mornings of year 1**, at random. After that there is **one a year**, on any morning, never within **2 days of one of Zebor's meals**, before or after. They always arrive from a point on the map, even if fences or walls close off your village: the camera goes there and follows one of them, and the game goes back to ×1.
 
 The band is a share of the living villagers, rounded **down**: 20 % on Easy, 50 % on Normal, 100 % on Hard. With fewer than 5 villagers on Easy, nobody comes.
 
@@ -247,7 +255,7 @@ Each bandit has their own weapon. Men and women fight in exactly the same way.
 
 - **The band is mixed**: each group of four has the four weapons and two women. From eight up, you meet the eight different bandits.
 - **Shooters aim at Zebor first**, as soon as he is within range, and at your villagers otherwise.
-- **Nothing stops an arrow or a stone**: it follows its target, over fences and rivers. The shot is lost if the target dies, takes shelter or is too far away when it leaves (28 m for the bow, 18 m for the slingshot).
+- **Nothing stops an arrow or a stone**: it follows its target, over fences, walls and rivers. The shot is lost if the target dies, takes shelter or is too far away when it leaves (28 m for the bow, 18 m for the slingshot).
 - **Shooters spread out**: they stay 8 m from all the others, so that Zebor does not burn two of them with one breath. Burly and Sword bandits charge in a group.
 
 ### How they fight
@@ -259,7 +267,7 @@ Each bandit has their own weapon. Men and women fight in exactly the same way.
 
 - Within **18 m** of a bandit, a villager drops everything and runs to **hide at home**, or the other way if no house is within reach. Hit by a shot from further away, they flee too. They calm down once the bandits are **28 m** away.
 - A villager at home is safe, **as long as the house holds**: below half of its health, everyone comes out.
-- A line of [fences](/en/wiki/batiments/#decorations) forces them to go around, but does not stop their shots. If it closes off the whole village, they break it.
+- A line of [fences](/en/wiki/batiments/#decorations) or an [enclosure](/en/wiki/batiments/#defense) of palisades and walls forces them to go around, but does not stop their shots. They come in through any **gate left open**; if everything is closed, they break what blocks them.
 
 ### When they cannot see anyone
 If no villager is left outside, the bandits **turn on the buildings**, with the same weapons and the same damage:

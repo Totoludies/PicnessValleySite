@@ -31,7 +31,7 @@ On death, a message with a skull says why: "… has starved to death!", "… has
 A **bubble** above their head announces each need: roast chicken for hunger, snowflake for cold, fatigue, deckchair for rest, Zzz for sleep. Other bubbles flag a shortage: **no food**, **no heating**, **no house**. Their priorities are detailed on the [Villagers](/en/wiki/habitants/) page.
 
 ### Eating
-- They eat at home, or from a reachable storage, one food after another until their gauge is back to 60 %. Each food gives its calories: **berries 50, mushrooms 40, potatoes 30**, 100 = full gauge.
+- They eat at home, or from a reachable storage, one food after another until their gauge is back to 60 %. Each food gives its calories: **fish 100, berries 50, mushrooms 40, potatoes 30**, 100 = full gauge.
 - A villager **without a house**, or who cannot reach it, goes to eat at the nearest storage or workshop that has food (never in someone else's house), up to 60 % of their gauge.
 - With nothing in the stores, they go and eat **food left on the ground** within 30 tiles.
 - With full hands, they first eat the food they carry, then store the rest, or drop it on the ground if no storage has room. Below 50 % food, if they can find something to eat, they eat before following your orders.
@@ -81,10 +81,12 @@ With no storage or building site that has room, harvested items stay **on the gr
 
 | Storage | What it holds |
 |---|---|
-| Small Storage Area | Stone, iron, crystals, logs, firewood: 9 stacks of 4 |
+| Small Storage Area | Stone, iron ore, crystals, logs, firewood: 9 stacks of 4 |
 | Small Cellar | 100 food |
 | Market Gardener's Hut | 12 berries and 20 stumps |
+| Fisherman's Hut | 10 fish |
 | Woodcutting Workshop | 10 logs and 40 firewood |
+| Blast Furnace | 20 logs, 20 iron ore and 20 iron |
 | Simple House, Stone House | 5 firewood and 5 food |
 | Campfire | 5 firewood (for itself only) |
 
@@ -95,7 +97,7 @@ Every resource on the map can be harvested without marking it: a **right-click**
 
 - **Trees**: once cut, they leave **5 logs** on the ground, lined up along the fall. Picking up logs on the ground is the lumberjacks' first task. A young tree takes **one year** to become cuttable.
 - **Rocks**: 10, 5 or 1 stone depending on size, 1 per strike. The rock shrinks, then disappears.
-- **[Quarries](/en/wiki/ressources/#quarries)**: a mine placed on one gives 1 stone, 1 iron or 1 crystal per trip, and never runs out.
+- **[Quarries](/en/wiki/ressources/#quarries)**: a mine placed on one gives 1 stone, 1 iron ore or 1 crystal per trip, and never runs out.
 - **Berry bushes**: 5 berries, 1 per picking. +4 in spring, +2 in winter.
 - **Mushrooms**: 1 per cluster, in autumn only.
 - **Fields**: 1 potato per tile, 6 days after ploughing, in any season.
@@ -109,7 +111,7 @@ Every item has a weight, and every villager a carrying capacity:
 | Item | Weight |
 |---|---|
 | Log, stone, stump | 2 kg |
-| Iron, crystal, potato, berry, mushroom, firewood | 1 kg |
+| Iron ore, iron, crystal, potato, berry, mushroom, fish, firewood | 1 kg |
 
 | Villager | Capacity |
 |---|---|
@@ -137,9 +139,9 @@ Each building has its own **health points**, depending on its materials: 50 per 
 Villagers take a detour along roads as soon as it saves a little time, walk down the middle, go around buildings and do not cross fields. They enter buildings through the door.
 
 ### A villager who is stuck
-A villager **only acts where they can walk to**. Cut off from the village by a river, or shut in between a wall and a building, they only work, eat and warm up with what they can reach. They wander around the place where they are stuck, sleep outside, and may end up hungry or cold. **No message warns you.**
+A villager **only acts where they can walk to**. Cut off from the village by a river, or shut in by an enclosure whose gates are closed, they only work, eat and warm up with what they can reach. They wander around the place where they are stuck, sleep outside, and may end up hungry or cold. **No message warns you.**
 
-They set off again as soon as there is a way through: a [bridge](/en/wiki/batiments/#roads), a [frozen](/en/wiki/saisons/) river, a fence or a building removed.
+They set off again as soon as there is a way through: a [bridge](/en/wiki/batiments/#roads), a [frozen](/en/wiki/saisons/) river, an [open gate](/en/wiki/batiments/#opening-and-closing-a-gate), a fence, a wall or a building removed.
 
 ### Crossing squares and fountains
 The paving of a finished [town square](/en/wiki/batiments/#life-on-the-square) or **fountain** is as good as a paved road: your villagers walk **35 % faster** on it and cut across. They only go around the square's fir and benches, and the fountain's basin and four grass corners.
@@ -161,16 +163,16 @@ These points are taken from another school, at random. A "+3 %" bubble with the 
 Each school also has a **bonus** for the whole village: **+1** per adult of this school, **+1** if the mayor belongs to it, and **+1** if its sculpture is finished and in working order, only once per village. It is shown at the top left of the [Building tree](/en/wiki/arbre-des-batiments/) and has **no effect yet**. Details are on the [Schools of thought](/en/wiki/factions/#the-opinion-bonus) page.
 
 ## Difficulty
-Picked on the **New game** screen, it sets three sensitivities and two threats. For sensitivities, 100 % is the game's original speed.
+Picked on the **New game** screen, it sets three sensitivities, two threats and the hunger immunity of the first days. For sensitivities, 100 % is the game's original speed.
 
-| Level | Cold | Hunger | Fatigue | Dragon's appetite | Bandits |
-|---|---|---|---|---|---|
-| Easy | 20 % | 20 % | 20 % | 6 % | 20 % |
-| Normal (default) | 50 % | 50 % | 50 % | 12 % | 50 % |
-| Hard | 100 % | 100 % | 100 % | 20 % | 100 % |
-| Custom | your choice | your choice | your choice | your choice | your choice |
+| Level | Cold | Hunger | Fatigue | Dragon's appetite | Bandits | Hunger immunity |
+|---|---|---|---|---|---|---|
+| Easy | 20 % | 20 % | 20 % | 6 % | 20 % | 3 days |
+| Normal (default) | 50 % | 50 % | 50 % | 12 % | 50 % | 1 day |
+| Hard | 100 % | 100 % | 100 % | 20 % | 100 % | none |
+| Custom | your choice | your choice | your choice | your choice | your choice | 0 to 10 days |
 
-Cold sensitivity slows warmth loss, hunger sensitivity food loss, fatigue sensitivity energy spent. Resting does not change. The **dragon's appetite** is the share of the population Zebor asks for at each meal, rounded up (from the third meal on, he wants [a few more](/en/wiki/evenements/#how-many-villagers)); **bandits** is the size of their band compared with your population, rounded down.
+Cold sensitivity slows warmth loss, hunger sensitivity food loss, fatigue sensitivity energy spent. Resting does not change. The **dragon's appetite** is the share of the population Zebor asks for at each meal, rounded up (from the third meal on, he wants [a few more](/en/wiki/evenements/#how-many-villagers)); **bandits** is the size of their band compared with your population, rounded down. During the first days, **hunger immunity** protects the village: nobody's food gauge goes down.
 
 ### Starting villagers
 Difficulty also picks your first villagers: **5 Deists** on Easy, **3 Deists and 1 at random** on Normal, **4 at random** on Hard, and whoever you like on Custom. Details are on the [First steps](/en/wiki/bien-demarrer/#starting-villagers) page.

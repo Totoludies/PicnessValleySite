@@ -1,0 +1,66 @@
+---
+title: Gibier
+description: Les cerfs de Picness Valley, où les trouver, ce qui les fait fuir, leurs points de vie et ce qu'on peut en faire.
+sidebar:
+  order: 2
+---
+
+import EventFacts from '../../../components/EventFacts.astro';
+import FireResistance from '../../../components/FireResistance.astro';
+import Model3D from '../../../components/Model3D.astro';
+
+La vallée a ses animaux sauvages. Pour l'instant, le gibier compte une seule espèce : le **cerf**.
+
+:::note[Pas encore de chasse]
+Vos habitants ne chassent pas encore : un cerf ne donne **ni viande ni nourriture**. Il fait vivre les forêts, en attendant la suite.
+:::
+
+## Le cerf
+<Model3D title="Cerf" src="deer" caption="Un cerf adulte et ses bois. Choisissez une animation : il broute, regarde autour de lui, marche ou s'enfuit." />
+
+<EventFacts
+	tone="calm"
+	icon="/icons/animals/deer.webp"
+	rows={[
+		['Où', 'Dans les forêts, loin des humains'],
+		['Combien', '3 au plus sur la carte'],
+		['Points de vie', '150'],
+		['Il a peur', 'De tout humain à moins de 30 cases'],
+		['Ce qu’il donne', 'Rien pour l’instant'],
+	]}
+/>
+
+### Où et quand le voir
+- Le premier arrive **15 à 60 secondes** après le début de la partie, les suivants **1 à 4 minutes** l'un après l'autre, à la vitesse ×1.
+- Il lui faut une vraie **forêt** : au moins **9 arbres adultes** à 16 cases à la ronde, et un chemin vers une autre forêt.
+- Il apparaît toujours **hors de votre vue**, à plus de **35 cases** de tout humain.
+- Plus vous coupez les forêts éloignées du village, plus il se fait **rare**. Une [cabane du garde forestier](/wiki/batiments/#ressources) replante les siennes, mais ses gardes y passent la journée : il préfère les bois où personne ne va.
+
+### Ce qu'il fait
+Un clic sur lui ouvre sa **fiche**, avec son portrait, ses points de vie et ce qu'il est en train de faire :
+
+| Il est écrit | Ce qui se passe |
+|---|---|
+| « Il mange de l'herbe. » | Il broute au même endroit, de 8 à 26 secondes |
+| « Il se promène dans la forêt. » | Il marche entre les arbres, tranquillement (1,1 m/s) |
+| « Il regarde autour de lui. » | Il relève la tête et surveille les environs |
+| « Il a peur des humains et s'enfuit ! » | Il court vers une autre forêt (7,5 m/s) |
+| « Le cerf brûle et s'enfuit ! » | Il a été touché par le feu de Zebor |
+| « Le cerf est mort. » | Son corps reste 25 secondes, puis disparaît |
+
+### Ce qui le fait fuir
+- Un habitant dehors ou un [bandit](/wiki/evenements/#lattaque-des-bandits) à moins de **30 cases** le fait détaler. Il va plus vite qu'un bandit : personne ne le rattrape.
+- Il choisit une forêt **loin de tous les humains**, sans passer près d'eux, et se calme quand ils sont à plus de **35 cases**.
+- Un habitant **dans un bâtiment ou dans une mine** ne lui fait pas peur.
+
+:::tip[Pour l'observer]
+Laissez vos habitants au village et faites voyager la **caméra** : elle ne l'effraie pas, même de tout près.
+:::
+
+### Ce qui peut le blesser
+Seul le **feu de Zebor** le blesse, quand le dragon crache tout près de lui. Un souffle lui enlève **60 points de vie**, puis il brûle **6 secondes** : il lui en reste **60 sur 150**. Un deuxième souffle le tue. Ni vos habitants ni les bandits ne l'attaquent.
+
+<FireResistance lang="fr" element="deer" />
+
+### Dans vos sauvegardes
+Les cerfs ne sont **pas enregistrés** : quand vous chargez une partie, ceux d'avant ont disparu et d'autres arrivent peu à peu.

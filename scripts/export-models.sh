@@ -68,7 +68,7 @@ run TownToonQuarryCrystal quarry-crystal=TownToonQuarryCrystal,TownToonQuarryCry
 # The mine stands in the entrance of a quarry, the lantern of the lamp post under its lintel (TownStoneMineSetup.HOOK).
 lantern="TownToonLampPost/TownToonLampPostLantern@-1.2:-2.018:1.74:0:0:0:1.5"
 run TownToonStoneMine stone-mine=TownToonStoneMine,TownToonQuarry/TownToonQuarry,TownToonQuarry/TownToonQuarryGround,$lantern
-run TownToonOres crystals=TownCrystals iron=TownIron
+run TownToonOres crystals=TownCrystals iron=TownIron iron-ore=TownIronOre
 run TownToonStatueLiberty liberty-statue=TownToonStatueLiberty
 run TownToonStatueScholar scholar-statue=TownToonStatueScholar
 run TownToonStatueThumb thumb-statue=TownToonStatueThumb
@@ -79,6 +79,25 @@ run TownToonFountain fountain=TownToonFountain,TownToonFountainWater
 run TownToonFlowerBed flower-bed=TownToonFlowerBed
 # The pole leans by 5 degrees, the cloth hangs from its top (TownDecorationSetup).
 run TownToonFlag flag=TownToonFlag@0.13:0:0:0:-5:0,TownToonFlagCloth@-0.1014:0:2.6449:0:-5:0
+# Buildings of the village (ADR 0554 and 0567 of the game): their moving parts at the origins given by ArtSource/village/<Name>.json
+# (Unity x, y, z = Blender -x, z, -y: hence the half turn of every piece, which also shows the front first). The gates are closed, the buckets of the well stand next to it, the furnace is lit.
+v=TownToonVillage
+run "${v}Palisade" "palisade=${v}Palisade"
+run "${v}PalisadeStairs" "palisade-stairs=${v}PalisadeStairs"
+run "${v}RampartWall" "rampart-wall=${v}RampartWall"
+run "${v}WallStairs" "wall-stairs=${v}WallStairs"
+flame="${v}WoodenGate/Flame15"
+run "${v}WoodenGate" "wooden-gate=${v}WoodenGate@0:0:0:0:0:180,LeafLeft@-0.62:-0.765:0:0:0:180,LeafRight@0.62:-0.765:0:0:0:180,$flame@-0.8125:-0.921:1.57:0:0:180,$flame@0.8125:-0.921:1.57:0:0:180"
+run "${v}StoneGate" "stone-gate=${v}StoneGate@0:0:0:0:0:180,GridLow@0:-0.03:0.05:0:0:180,GridHigh@0:0.03:1.09:0:0:180"
+flame="${v}GuardTower/Flame17"
+run "${v}GuardTower" "guard-tower=${v}GuardTower@0:0:0:0:0:180,Hatch@0:0.37:5.935:0:0:180,Flag@1.1:1.1:11.77:0:0:180,$flame@-1.48:-1.9072:1.68:0:0:180,$flame@0.44:-1.7:1.68:0:0:180"
+run "${v}Well" "well=${v}Well@0:0:0:0:0:180,${v}WellWater,Bucket1@0.27:-1.36:0.6695:0:0:180,Bucket2@1.33:-0.22:0.6695:0:0:180"
+run "${v}FishermanHut" "fisherman-hut=${v}FishermanHut"
+low="${v}BlastFurnace/Flame30"; flame="${v}BlastFurnace/Flame17"
+run "${v}BlastFurnace" "blast-furnace=${v}BlastFurnace@0:0:0:0:0:180,Embers@-0.25:-1.7:0.52:0:0:180,Flame46@-0.27:-1.86:0.58:0:0:180,$low@-0.54:-1.76:0.58:0:0:180,$low@0:-1.76:0.58:0:0:180,$flame@-1.36:-2.64:2.04:0:0:180,$flame@0.86:-2.64:2.04:0:0:180,BellowsLeather@1.18:-0.35:0.49:0:0:180,BellowsTop@1.18:-0.35:0.59:0:0:180"
+# The stag of the forests (ADR 0577 of the game), with its four animations.
+run TownToonDeer deer=Armature,Deer
+run TownToonFishing fish=TownFish
 # A short run of hedge and of fence with a corner: the pieces join by themselves in the game.
 for piece in Hedge Fence; do
 	p="TownToon$piece"
@@ -87,8 +106,8 @@ done
 
 for f in "$TMP"/*.glb; do
 	name="$(basename "$f")"
-	# The dragon's texture is already WebP: re-encoding it fails, so it is kept as is.
-	tex=webp; [ "$name" = dragon.glb ] && tex=false
+	# The textures of the dragon and of the stag are already WebP: re-encoding them fails, so they are kept as is.
+	tex=webp; case "$name" in dragon.glb | deer.glb) tex=false ;; esac
 	case "$name" in
 	villager-*)
 		# "optimize" merges identical materials (dedup): the viewer needs the villagers' Hair and Eyes

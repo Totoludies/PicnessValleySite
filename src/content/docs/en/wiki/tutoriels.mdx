@@ -1,0 +1,266 @@
+---
+title: Tutorials
+description: The twelve tutorials of Picness Valley, what triggers them, what they explain and what to do to complete each step.
+sidebar:
+  order: 1
+---
+
+import EventFacts from '../../../../components/EventFacts.astro';
+
+The game has **twelve tutorials**: the starting one, which guides your first minutes, and **eleven short tutorials**, which open when you need them. For each of them, this page tells **what triggers it**, **what it explains** and **what completes** its steps.
+
+## All tutorials at a glance
+
+| | Tutorial | What triggers it | Steps |
+|---|---|---|---|
+| <img class="pv-icon" src="/ui/tutorial-mouse.webp" alt="" /> | [Starting tutorial](#the-starting-tutorial) | A new game, after Zebor's speech | Welcome + 11 |
+| <img class="pv-icon" src="/icons/buildings/BerryHut.webp" alt="" /> | [Market Gardener's Hut](#market-gardeners-hut) | First Market Gardener's Hut finished | 6 |
+| <img class="pv-icon" src="/icons/buildings/RangerCabin.webp" alt="" /> | [Ranger's Cabin](#rangers-cabin) | First Ranger's Cabin finished | 4 |
+| <img class="pv-icon" src="/icons/buildings/StoneHouse.webp" alt="" /> | [House](#house) | First stone house finished | 7 |
+| <img class="pv-icon" src="/icons/events/hud-homes.webp" alt="" /> | [Housing management](#housing-management) | Third house finished, simple or stone | 2 |
+| <img class="pv-icon" src="/icons/buildings/SacrificeSquare.webp" alt="" /> | [Sacrifice Square](#sacrifice-square) | Zebor announces his first meal | 4 |
+| <img class="pv-icon" src="/icons/jobs/builder.webp" alt="" /> | [Villagers menu](#villagers-menu) | 10 villagers, children included | 3 |
+| <img class="pv-icon" src="/icons/events/focus-button.webp" alt="" /> | [Views bar](#views-bar) | 1 hour of play | 1 |
+| <img class="pv-icon" src="/icons/buildings/DirtRoad.webp" alt="" /> | [Roads](#roads) | 20 road tiles built | 3 |
+| <img class="pv-icon" src="/icons/events/order-mayor.webp" alt="" /> | [Mayor](#mayor) | Town hall finished | 5 |
+| <img class="pv-icon" src="/icons/buildings/Sculpture.webp" alt="" /> | [Statues](#statues) | First statue finished | 3 |
+| <img class="pv-icon" src="/icons/events/building-tree.webp" alt="" /> | [Building tree](#building-tree) | 5 buildings finished | 2 |
+
+## Rules they share
+### How a step is completed
+- The window is at the **top left** of the screen. Each step has one or more **checkboxes**: they tick themselves when you do the action. The button to use is circled in **yellow**.
+- When every box is ticked, confetti and a short tune celebrate the step, and the next one comes **4 seconds** later.
+- What you have **already done in this game** is ticked in advance. If everything is, the step only shows a **"Next"** button (or **"Got it"** on the last one): read it, then click.
+- A step that explains a **window** (jobs, list of houses, tree…) is completed when you **close** that window.
+- A step with nothing to do is completed with its **"Next"** button.
+
+### When a short tutorial opens
+- It opens **by itself**, about a second and a half after its trigger, even if you closed the starting tutorial.
+- **One at a time.** If it comes during the starting tutorial, that one waits, then picks up where it was.
+- It holds back while a large window, a loading screen or Zebor fills the screen.
+- It is dropped if the building it explains no longer exists.
+- Loading a game that is **already past** the trigger does not open it.
+
+### Closing, reopening, not seeing it again
+- The **checkbox plank**, at the bottom left of the screen, closes the tutorial and reopens it **at the same step**.
+- The step of the starting tutorial is **kept in the save**; that of a short tutorial is not.
+- Each short tutorial is offered **only once per game**.
+- A tutorial followed **to the end** never comes back, in any game.
+
+## The starting tutorial
+<EventFacts
+	tone="calm"
+	icon="/ui/tutorial-mouse.webp"
+	rows={[
+		['Trigger', 'A new game: after Zebor’s speech, click “OK”'],
+		['Contents', 'The camera, villagers, wood, the first house, food, winter, roads and jobs'],
+		['End', 'The jobs window closed: “Tutorial complete!”, with fireworks'],
+	]}
+/>
+
+**"No need"** turns it down and starts the game. The game stays **paused** until the first step.
+
+| Step | What it explains | To complete it |
+|---|---|---|
+| Welcome | The plank that closes and reopens the tutorial | Click **"Skip"** |
+| 1 | The time buttons | Set the game to **normal speed** (Play button) |
+| 2 | The camera: WASD (ZQSD on a French keyboard), arrows, edge of the screen, wheel, holding right click | **Move** the camera; **zoom**; **rotate** it |
+| 3 | Selecting: left click, or an area while holding the button | **Select** a villager |
+| 4 | The villagers' needs, and cutting trees | **Send** villagers to cut wood (right-click a tree); have **15 logs**, on the ground or stored |
+| 5 | Picking the simple house in the building bar; **R** turns it | **Place the site** of the house |
+| 6 | The three stages of a building site, and the carpenter's role | Prepare the **ground**; bring the **resources**; have at least one **carpenter** (right-click the site); **finish** the house |
+| 7 | Hunger, and berry bushes | **Pick berries** (right-click a bush; the closest one is circled) |
+| 8 | Storing resources | **Build** a small storage area |
+| 9 | Getting ready for winter: firewood | **Build** a woodcutting workshop; have a **woodcutter**; have **firewood** |
+| 10 | Roads, on which villagers walk faster | **Draw** a dirt road; have it **built** |
+| 11 | The ranger's cabin and the market gardener's hut, then the jobs window | **Open** the jobs window, read how it works, **close** it |
+
+If your house is already built, steps 5 and 6 are done.
+
+## Buildings
+### Market Gardener's Hut
+<EventFacts
+	tone="calm"
+	icon="/icons/buildings/BerryHut.webp"
+	rows={[
+		['Trigger', 'The first Market Gardener’s Hut finished'],
+		['Contents', 'Assigning a market gardener, keeping them at their post, moving a bush'],
+	]}
+/>
+
+| Step | What it explains | To complete it |
+|---|---|---|
+| 1 | The work circle of the hut | **Open the card** of the hut |
+| 2 | Without a market gardener, the hut does nothing | Have a **market gardener** in the hut (right-click it) |
+| 3 | The [padlock](/en/wiki/metiers/#keeping-a-villager-at-their-post) that keeps a villager at their post | **Close the padlock** of a market gardener |
+| 4 | Moving a bush that is too far away; its berries are lost | Ask for a **stump to be dug up** from the card of a bush; have a **stump** in the hut |
+| 5 | Planting the stump again with "Plant a bush" | **Place a bush** inside the circle; wait for a market gardener to **plant** it |
+| 6 | Berries come back twice a year: 4 in spring, 2 in winter, 5 at most | Read, then click the button |
+
+### Ranger's Cabin
+<EventFacts
+	tone="calm"
+	icon="/icons/buildings/RangerCabin.webp"
+	rows={[
+		['Trigger', 'The first Ranger’s Cabin finished'],
+		['Contents', 'The size of the forest, and what rangers do'],
+	]}
+/>
+
+| Step | What it explains | To complete it |
+|---|---|---|
+| 1 | The circle in which rangers work | **Open the card** of the cabin |
+| 2 | The "Target trees" slider, from 50 to 100: it makes the circle larger or smaller | **Move the slider** |
+| 3 | Without a ranger, the cabin does nothing | Have a **ranger** in the cabin |
+| 4 | Picking up, cutting, replanting; a young tree takes a year to grow | Read, then click the button |
+
+### House
+<EventFacts
+	tone="calm"
+	icon="/icons/buildings/StoneHouse.webp"
+	rows={[
+		['Trigger', 'The first stone house finished'],
+		['Contents', 'Everything that can be set on the card of a house'],
+	]}
+/>
+
+| Step | What it explains | To complete it |
+|---|---|---|
+| 1 | Opening a house | **Open the card** of a house |
+| 2 | Places and residents | Click the **3 dots** of a resident |
+| 3 | The list of houses: "Move in" and "Swap" | **Close** the list of houses |
+| 4 | The cross that evicts a resident | Read, then click the button |
+| 5 | The fireplace and the temperature that lights it | **Change the temperature** of the fireplace |
+| 6 | Giving your house a name | **Rename** a house, with a click on the quill |
+| 7 | The pantry, demolition, pausing and upgrading | Read, then click the button |
+
+### Sacrifice Square
+<EventFacts
+	icon="/icons/buildings/SacrificeSquare.webp"
+	rows={[
+		['Trigger', 'Zebor announces his first meal, once his window is closed and his square is built'],
+		['Contents', 'Getting ready for the meal: how many he wants, and your volunteers'],
+	]}
+/>
+
+| Step | What it explains | To complete it |
+|---|---|---|
+| 1 | What the square is for | **Open the card** of the sacrifice square |
+| 2 | The number of the sacrifice, how many villagers Zebor wants, and when | Read, then click the button |
+| 3 | The table of volunteers, [opinion by opinion](/en/wiki/evenements/#who-accepts) | Read, then click the button |
+| 4 | The green, orange or red band, and Zebor's statue to get more Deists | Read, then click the button |
+
+### Mayor
+<EventFacts
+	tone="calm"
+	icon="/icons/events/order-mayor.webp"
+	rows={[
+		['Trigger', 'The town hall finished'],
+		['Contents', 'Choosing a mayor, and what they do for the village'],
+	]}
+/>
+
+| Step | What it explains | To complete it |
+|---|---|---|
+| 1 | Opening the town hall | **Open the card** of the town hall |
+| 2 | The "Choose a mayor" button | **Open the list** of villagers |
+| 3 | Whom to choose: an adult, by their opinion | **Choose a mayor**; right-clicking the town hall works too |
+| 4 | Their sermons (3 points of their opinion), the alarm and the colour of the flags | Read, then click the button |
+| 5 | Their purple sash, and how to change mayor | Read, then click the button |
+
+### Statues
+<EventFacts
+	tone="calm"
+	icon="/icons/buildings/Sculpture.webp"
+	rows={[
+		['Trigger', 'The first statue finished, whichever it is'],
+		['Contents', 'Changing the villagers’ opinions'],
+	]}
+/>
+
+| Step | What it explains | To complete it |
+|---|---|---|
+| 1 | The circle of influence | **Click the statue** |
+| 2 | 1 point of opinion each time someone enters the circle: place it where people often pass | Read, then click the button |
+| 3 | The four statues, and the share of volunteers in each opinion | Read, then click the button |
+
+### Roads
+<EventFacts
+	tone="calm"
+	icon="/icons/buildings/DirtRoad.webp"
+	rows={[
+		['Trigger', '20 road tiles built, dirt or paved'],
+		['Contents', 'Why roads help, demolishing and cancelling'],
+	]}
+/>
+
+| Step | What it explains | To complete it |
+|---|---|---|
+| 1 | Walking is 20 % faster on dirt, 35 % on paving | Read, then click the button |
+| 2 | The **Destroy** button, at the bottom of the building bar | **Ask for a demolition** |
+| 3 | The **Cancel demolition** button, right next to it | **Cancel a demolition** |
+
+:::tip
+The tile disappeared before you could cancel? Pause the game, ask for another demolition, then cancel it.
+:::
+
+## Game windows
+### Housing management
+<EventFacts
+	tone="calm"
+	icon="/icons/events/hud-homes.webp"
+	rows={[
+		['Trigger', 'The third house finished, simple or stone'],
+		['Contents', 'Seeing every house and its residents at once'],
+	]}
+/>
+
+| Step | What it explains | To complete it |
+|---|---|---|
+| 1 | Its button, the last one in the frame at the top right | **Open** Housing management |
+| 2 | Dragging a villager to another house, swapping two places, finding the homeless | **Close** Housing management |
+
+### Villagers menu
+<EventFacts
+	tone="calm"
+	icon="/icons/jobs/builder.webp"
+	rows={[
+		['Trigger', '10 living villagers, children included'],
+		['Contents', 'Reading and sorting the list of villagers'],
+	]}
+/>
+
+| Step | What it explains | To complete it |
+|---|---|---|
+| 1 | Its button, in the frame at the top right, and its **F2** key | **Open** the Villagers menu |
+| 2 | What each row tells: opinion, job, [abilities](/en/wiki/caracteristiques/), statuses | Read, then click the button |
+| 3 | Sorting by column, and finding a villager on the map | **Close** the Villagers menu |
+
+### Views bar
+<EventFacts
+	tone="calm"
+	icon="/icons/events/focus-button.webp"
+	rows={[
+		['Trigger', '1 hour of play: time stops when paused and goes faster at higher speeds'],
+		['Contents', 'Showing information above villagers and buildings'],
+	]}
+/>
+
+A single page with two boxes: **add some information**, then **remove some**. All the views are described on the [Controls](/en/wiki/commandes/#map-views) page.
+
+### Building tree
+<EventFacts
+	tone="calm"
+	icon="/icons/events/building-tree.webp"
+	rows={[
+		['Trigger', '5 buildings finished; decorations do not count'],
+		['Contents', 'Knowing what to build next'],
+	]}
+/>
+
+| Step | What it explains | To complete it |
+|---|---|---|
+| 1 | Its button, at the very top of the building bar, which glows when there is something new | **Open** the building tree |
+| 2 | Reading the tree from the bottom up, the padlocks, the opinion bonus | **Close** the building tree |
+
+The complete tree is also [in this wiki](/en/wiki/arbre-des-batiments/).

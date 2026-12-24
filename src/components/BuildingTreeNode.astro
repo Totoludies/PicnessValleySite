@@ -276,6 +276,18 @@ const width = (n: TreeNode): number => n.children.reduce((sum, child) => sum + w
 			justify-items: center;
 		}
 
+		/* Seven buildings side by side above the simple house: small labels, and the members of a group two by two. */
+		.name {
+			padding-inline: 6px;
+			font-size: 0.86rem;
+		}
+
+		.members {
+			flex-wrap: wrap;
+			justify-content: center;
+			max-width: 64px;
+		}
+
 		.facts {
 			justify-content: center;
 		}

@@ -52,6 +52,7 @@ export default defineConfig({
 					items: [
 						{ slug: 'wiki' },
 						{ slug: 'wiki/bien-demarrer' },
+						{ slug: 'wiki/tutoriels' },
 						{ slug: 'wiki/commandes' },
 						{ slug: 'wiki/mecaniques' },
 					],
@@ -76,6 +77,7 @@ export default defineConfig({
 						{ slug: 'wiki/evenements' },
 						{ slug: 'wiki/dragon' },
 						{ slug: 'wiki/bulles-de-zebor' },
+						{ slug: 'wiki/gibier' },
 						{ slug: 'wiki/saisons' },
 						{ slug: 'wiki/sons' },
 					],

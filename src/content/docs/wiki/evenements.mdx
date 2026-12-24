@@ -161,8 +161,8 @@ Vous avez donc **huit jours au moins pour convaincre** : placez des [sculptures]
 
 - Zebor vole à **14 m** de haut, à 13 m/s, et crache le feu jusqu'à **26 m**. Il vise les habitants dehors ; quand il n'y en a plus, il brûle **la maison occupée la plus proche** pour les faire sortir.
 - Un habitant touché perd **60 points de vie** et prend feu au premier souffle : il en perd ensuite **5 par seconde**. En pleine santé, il a donc environ **8 secondes** pour atteindre l'eau ; avec 60 points de vie ou moins, il meurt sur le coup.
-- En flammes, il court vers **la rivière, le lac ou la [fontaine](/wiki/batiments/#décorations) la plus proche** et y plonge : le feu s'éteint, il ressort **mouillé**, donc refroidi. Une fontaine ou une berge dégagée près des maisons sauve des vies. En hiver, l'eau gelée n'éteint rien.
-- Le souffle touche aussi les bâtiments, les arbres et les buissons à **2 cases** du point visé. Les plantes s'enflamment tout de suite, les bâtiments après un à trois coups, selon leur [résistance au feu](#la-résistance-au-feu). Chaque souffle enlève aussi **60 points de vie** aux bâtiments touchés, même à ceux qui ne brûlent jamais.
+- En flammes, il court vers le point d'eau le plus proche, **rivière, lac, [fontaine](/wiki/batiments/#décorations) ou [puits](/wiki/batiments/#ressources)**, et y plonge : le feu s'éteint, il ressort **mouillé**, donc refroidi. Un puits, une fontaine ou une berge dégagée près des maisons sauve des vies. En hiver, l'eau gelée n'éteint rien.
+- Le souffle touche aussi les bâtiments, les arbres et les buissons à **2 cases** du point visé. Les plantes s'enflamment tout de suite, les bâtiments après un à quatre coups, selon leur [résistance au feu](#la-résistance-au-feu). Chaque souffle enlève aussi **60 points de vie** aux bâtiments touchés, même à ceux qui ne brûlent jamais.
 - Les enfants arrêtent de jouer, une musique de combat démarre, et le [maire sonne l'alarme](#lalarme-du-maire).
 
 :::caution[Il ne s'arrête pas]
@@ -175,7 +175,7 @@ Une attaque du dragon ne finit que faute de survivants. Elle n'est pas enregistr
 	rows={[
 		['Cause', 'Le souffle de Zebor'],
 		['Résistance', 'Un nombre de coups de feu avant de s’enflammer, oubliés après 30 s'],
-		['Bâtiment', 'Détruit en 25 s, sans rien rendre'],
+		['Bâtiment', 'Détruit en 25 s, sans rien rendre, sauf si un puits l’éteint à temps'],
 		['Propagation', '35 % de chance par voisin qui touche le feu, moitié moins en hiver'],
 	]}
 />
@@ -206,6 +206,14 @@ Un **chantier** a la même résistance que son bâtiment fini.
 - Le feu passe de proche en proche, **trois fois au plus** depuis le point touché par Zebor. Un espace vide entre deux bâtiments suffit à l'arrêter.
 - Les habitants d'une maison en feu **sortent sans brûler**.
 
+### Éteindre un incendie
+Seul un [puits](/wiki/batiments/#ressources) éteint un feu, et il s'en occupe **tout seul** :
+
+- Un feu à moins de **25 cases** appelle les adultes disponibles les plus proches, **deux au plus**, un par seau. Ils lâchent leur travail, puis y retournent. Ni les enfants, ni ceux qui dorment, ont faim ou froid, sont en danger ou suivent votre ordre.
+- **1 seau** suffit pour un arbre ou un buisson. Un bâtiment en demande **de 2 à 4** selon sa taille.
+- Le bâtiment sauvé garde les points de vie qui n'ont pas brûlé, et se [répare](/wiki/batiments/#points-de-vie-et-réparation). Si l'eau arrive trop tard, il s'effondre comme les autres.
+- Tout se joue à la distance : à **moins de 10 cases** du puits, une maison s'en sort le plus souvent ; à 20, il ne reste presque rien.
+
 ## L'attaque des bandits
 <EventFacts
 	icon="/icons/events/bandit-flag.webp"
@@ -233,7 +241,7 @@ Un **chantier** a la même résistance que son bâtiment fini.
 />
 
 ### Quand viennent-ils ?
-La première attaque tombe **un des trois matins du printemps de l'année 1**, tiré au hasard. Ensuite, il y en a **une par an**, n'importe quel matin, jamais à moins de **2 jours d'un repas de Zebor**, celui d'avant ou celui d'après. Ils arrivent toujours par un point de la carte, même si votre village est fermé par des barrières : la caméra y va et suit l'un d'eux, et le jeu repasse en ×1.
+La première attaque tombe **un des trois matins du printemps de l'année 1**, tiré au hasard. Ensuite, il y en a **une par an**, n'importe quel matin, jamais à moins de **2 jours d'un repas de Zebor**, celui d'avant ou celui d'après. Ils arrivent toujours par un point de la carte, même si votre village est fermé par des barrières ou des murs : la caméra y va et suit l'un d'eux, et le jeu repasse en ×1.
 
 La bande compte une part des habitants en vie, arrondie **au-dessous** : 20 % en Facile, 50 % en Normal, 100 % en Difficile. À moins de 5 habitants en Facile, personne ne vient.
 
@@ -249,7 +257,7 @@ Chaque bandit a son arme. Hommes et femmes se battent exactement pareil.
 
 - **La bande est mélangée** : chaque groupe de quatre compte les quatre armes et deux femmes. À partir de huit, vous croisez les huit bandits différents.
 - **Les tireurs visent Zebor d'abord**, dès qu'il est à leur portée, et vos habitants sinon.
-- **Rien n'arrête une flèche ni une pierre** : elle suit sa cible, par-dessus les barrières et les rivières. Le tir est perdu si la cible meurt, se met à l'abri ou s'est trop éloignée quand il part (28 m à l'arc, 18 m au lance-pierre).
+- **Rien n'arrête une flèche ni une pierre** : elle suit sa cible, par-dessus les barrières, les murs et les rivières. Le tir est perdu si la cible meurt, se met à l'abri ou s'est trop éloignée quand il part (28 m à l'arc, 18 m au lance-pierre).
 - **Les tireurs s'écartent** : ils restent à 8 m de tous les autres, pour que Zebor n'en brûle pas deux d'un seul souffle. Les Massifs et les Épéistes, eux, chargent groupés.
 
 ### Comment ils se battent
@@ -261,7 +269,7 @@ Chaque bandit a son arme. Hommes et femmes se battent exactement pareil.
 
 - À moins de **18 m** d'un bandit, un habitant lâche tout et court **se cacher chez lui**, ou à l'opposé s'il n'a pas de maison à portée. Touché par un tir venu de plus loin, il fuit aussi. Il se calme quand les bandits sont à **28 m**.
 - Un habitant chez lui est à l'abri, **tant que sa maison tient** : sous la moitié de ses points de vie, tout le monde en sort.
-- Une ligne de [barrières](/wiki/batiments/#décorations) les oblige à faire le tour, mais n'arrête pas les tirs. Si elle ferme tout le village, ils la cassent.
+- Une ligne de [barrières](/wiki/batiments/#décorations) ou une [enceinte](/wiki/batiments/#défense) de palissades et de murs les oblige à faire le tour, mais n'arrête pas les tirs. Ils passent par toute **porte laissée ouverte** ; si tout est fermé, ils cassent ce qui les bloque.
 
 ### Quand ils ne voient personne
 Si plus aucun habitant n'est dehors, les bandits **s'en prennent aux bâtiments**, avec les mêmes armes et les mêmes dégâts :

@@ -1,6 +1,7 @@
 ---
 // Arbre des bâtiments, comme la fenêtre du jeu : trois souches au départ, et chaque bâtiment terminé ouvre les suivants.
-// Tout vient de src/data/buildings.ts (champ `needs`) ; les décorations et les sculptures y sont groupées, comme dans le jeu.
+// Tout vient de src/data/buildings.ts (champ `needs`) ; les décorations, les sculptures et les défenses y sont groupées, comme dans le jeu
+// (TREE_PARTS de TownBuildingUnlocks).
 // Usage dans une page .mdx : <BuildingTree lang="fr" />
 import type { Lang } from '../i18n';
 import { BUILDINGS, unlockedBy, type TreeNode } from '../data/buildings';
@@ -16,15 +17,18 @@ const GROUPS: NonNullable<TreeNode['group']>[] = [
 	{ name: { fr: 'Décoration I', en: 'Decoration I' }, icon: 'Decoration', ids: ['flower-box', 'hedge', 'lamp-post', 'square'] },
 	{ name: { fr: 'Décoration II', en: 'Decoration II' }, icon: 'Decoration2', ids: ['flag', 'flower-bed', 'fountain', 'fence'] },
 	{ name: { fr: 'Sculptures', en: 'Sculptures' }, icon: 'Sculpture', ids: ['zebor-statue', 'liberty-statue', 'scholar-statue', 'thumb-statue'] },
+	{ name: { fr: 'Défense I', en: 'Defense I' }, icon: 'Palisade', ids: ['palisade'] },
+	{ name: { fr: 'Défense II', en: 'Defense II' }, icon: 'RampartWall', ids: ['rampart-wall', 'wooden-gate'] },
+	{ name: { fr: 'Défense III', en: 'Defense III' }, icon: 'GuardTower', ids: ['guard-tower', 'stone-gate'] },
 ];
 
-/** Buildings opened by this one; those of a group are shown as one node. */
-function children(id: string): TreeNode[] {
+/** Buildings opened by these ones; those of a group are shown as one node, which carries what each of them opens. */
+function children(...ids: string[]): TreeNode[] {
 	const nodes: TreeNode[] = [];
-	for (const b of unlockedBy(id)) {
+	for (const b of ids.flatMap(unlockedBy)) {
 		const group = GROUPS.find((g) => g.ids.includes(b.id));
 		if (!group) nodes.push({ building: b, children: children(b.id) });
-		else if (!nodes.some((n) => n.group === group)) nodes.push({ group, children: [] });
+		else if (!nodes.some((n) => n.group === group)) nodes.push({ group, children: children(...group.ids) });
 	}
 	return nodes;
 }

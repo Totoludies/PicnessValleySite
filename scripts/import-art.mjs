@@ -45,6 +45,7 @@ const images = [
 		'GameButterfly', 'GameSnowman', 'NotificationSpring',
 		'BanditWoman', 'BanditSword', 'BanditSwordWoman', 'BanditArcher', 'BanditArcherWoman', 'BanditSling', 'BanditSlingWoman', 'RandomDice', 'Broken', 'NotificationJobless', 'NotificationThaw', 'OrderBuild', 'LockClosed', 'LockOpen', 'CancelDemolitionFramed',
 	].map((e) => [`${res}/Town${e}.png`, `public/icons/events/${kebab(e)}.webp`, 192]),
+	[`${res}/TownDeer.png`, 'public/icons/animals/deer.webp', 192],
 	[`${res}/Inventory/TownSatchel.png`, 'public/icons/events/satchel.webp', 192],
 	...['Quarry', 'IronQuarry', 'CrystalQuarry'].map((q) => [`${res}/TownMapTool${q}.png`, `public/icons/quarries/${kebab(q)}.webp`, 192]),
 	// Dessins de la fenêtre « Arbre des bâtiments » du jeu, pour la page du même nom.
@@ -55,12 +56,12 @@ const images = [
 	[`${res}/Tree/TownTreeLock.png`, 'public/ui/tree/lock.webp', 0],
 	// Images du tutoriel du jeu : clavier et souris, pour la page Commandes.
 	...['Keys', 'Mouse', 'LeftClick', 'RightClick'].map((t) => [`${res}/TownTutorial${t}.png`, `public/ui/tutorial-${t.toLowerCase()}.webp`, 256]),
-	...['Builder', 'Carrier', 'Child', 'Farmer', 'Forester', 'Gatherer', 'MarketGardener', 'Miner', 'MineWorker', 'Peddler', 'Ranger', 'Woodcutter'].map((j) => [
+	...['Builder', 'Carrier', 'Child', 'Farmer', 'Forester', 'Gatherer', 'MarketGardener', 'Miner', 'MineWorker', 'Peddler', 'Ranger', 'Woodcutter', 'Guard', 'Fisherman', 'Smelter'].map((j) => [
 		`${res}/Jobs/Town${j}.png`, `public/icons/jobs/${j.toLowerCase()}.webp`, 192,
 	]),
 	...['Discipline', 'Intelligence', 'Agility', 'Strength', 'Dexterity'].map((a) => [`${res}/Abilities/TownAbility${a}.png`, `public/icons/abilities/${a.toLowerCase()}.webp`, 192]),
-	...['Berry', 'Crystals', 'Iron', 'Log', 'Mushroom', 'Potato', 'Stone', 'Stump', 'Wood'].map((i) => [
-		`${items}/Town${i}.png`, `public/icons/items/${i.toLowerCase()}.webp`, 192,
+	...['Berry', 'Crystals', 'Fish', 'Iron', 'IronOre', 'Log', 'Mushroom', 'Potato', 'Stone', 'Stump', 'Wood'].map((i) => [
+		`${items}/Town${i}.png`, `public/icons/items/${kebab(i)}.webp`, 192,
 	]),
 	...[
 		'SimpleHouse', 'BarnBuilding', 'SmallStorageArea', 'PotatoField', 'BerryHut',
@@ -68,6 +69,7 @@ const images = [
 		'Bridge', 'StoneBridge', 'Bench', 'Campfire', 'FlowerBox', 'ZeborStatue', 'LampPost', 'SacrificeSquare',
 		'StoneHouse', 'CityHall', 'StoneMine', 'Square', 'Fountain', 'Flag', 'FlowerBed', 'Hedge', 'Fence',
 		'LibertyStatue', 'ScholarStatue', 'ThumbStatue', 'Decoration', 'Decoration2', 'Sculpture',
+		'Palisade', 'WoodenGate', 'RampartWall', 'StoneGate', 'GuardTower', 'Well', 'FishermanHut', 'BlastFurnace', 'Defense',
 	].map((t) => [`${res}/Tools/Town${t}Tool.png`, `public/icons/buildings/${t}.webp`, 192]),
 ];
 

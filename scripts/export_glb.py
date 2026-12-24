@@ -8,6 +8,9 @@
 import bpy, sys, os, math
 
 
+WATER = (0.12, 0.45, 0.8, 1)  # linear, the blue of the wells and fountains in the game
+
+
 def fetch(name):
     """object of the opened file, or a copy taken from another .blend of its folder ("File/Obj")"""
     file, _, obj = name.rpartition("/")
@@ -54,13 +57,19 @@ for spec in args[1:]:
                 o.scale = [at[6]] * 3
         o.select_set(True)
         if o.type == "MESH":
-            # Force material base colour to white so vertex colours show as-is.
-            for m in o.data.materials:
+            # Force material base colour to white so vertex colours show as-is. Water is plain white in the file, the game
+            # colours it: it gets a material of its own, as it shares the one of the stones.
+            water = o.name.endswith("Water")
+            for slot, m in enumerate(o.data.materials):
                 if m and m.node_tree:
+                    if water:
+                        m = m.copy()
+                        m.name = "Water"
+                        o.data.materials[slot] = m
                     for nd in m.node_tree.nodes:
                         if nd.type == "BSDF_PRINCIPLED":
                             if not nd.inputs["Base Color"].is_linked:
-                                nd.inputs["Base Color"].default_value = (1, 1, 1, 1)
+                                nd.inputs["Base Color"].default_value = WATER if water else (1, 1, 1, 1)
                             nd.inputs["Roughness"].default_value = 1.0
                             nd.inputs["Metallic"].default_value = 0.0
     has_arm = any(o.type == "ARMATURE" for o in chosen)

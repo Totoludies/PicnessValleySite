@@ -9,7 +9,6 @@ import Model3D from '../../../components/Model3D.astro';
 import BuildingTable from '../../../components/BuildingTable.astro';
 import BuildingFacts from '../../../components/BuildingFacts.astro';
 import FireResistance from '../../../components/FireResistance.astro';
-import NextVersion from '../../../components/NextVersion.astro';
 
 Les bâtiments se posent depuis la **barre de constructions**, au milieu du bord gauche de l'écran : passez la souris sur une catégorie pour voir ses bâtiments, ou appuyez sur la **touche** du bâtiment (la même touche range l'outil). Les modèles 3D de cette page sont ceux du jeu : faites-les tourner à la souris.
 
@@ -34,10 +33,8 @@ Dans la colonne **Feu** et sur chaque fiche, c'est le **nombre de coups de feu**
 :::
 
 :::note[Comment lire les points de vie]
-La colonne **PV** donne la solidité du bâtiment, qui dépend de son coût : **50 par bûche et 100 par pierre**. Une maison de pierre (5 bûches et 10 pierres) a donc 1250 PV. Sous la **moitié**, il ne fonctionne plus ; à **0**, il s'effondre : voyez [Points de vie et réparation](#points-de-vie-et-réparation). Pour une haie ou une barrière, c'est la valeur d'**une case**. Un chantier a les PV de son bâtiment fini. Les champs, les routes et les ponts n'ont pas de points de vie : rien ne les abîme.
+La colonne **PV** donne la solidité du bâtiment, qui dépend de son coût : **50 par bûche et 100 par pierre**. Une maison de pierre (5 bûches et 10 pierres) a donc 1250 PV. Sous la **moitié**, il ne fonctionne plus ; à **0**, il s'effondre : voyez [Points de vie et réparation](#points-de-vie-et-réparation). Pour une haie ou une barrière, c'est la valeur d'**une case** ; pour un mur ou une palissade, celle d'**un morceau**. Un chantier a les PV de son bâtiment fini. Les champs, les routes et les ponts n'ont pas de points de vie : rien ne les abîme.
 :::
-
-<NextVersion lang="fr" since="0.2.005" />
 
 ## Du chantier au bâtiment
 Un bâtiment posé devient un **chantier**, qui passe par trois étapes. Sa fiche affiche l'avancement (« Construction : N % ») et une jauge par matériau à apporter. Le fantôme transparent du bâtiment reste visible pendant le défrichage et la livraison, puis disparaît quand la construction commence : on ne voit plus que le bâtiment qui monte.
@@ -50,7 +47,7 @@ Un bâtiment posé devient un **chantier**, qui passe par trois étapes. Sa fich
 
 - Les habitants sans métier se chargent du défrichage et de la livraison ; il faut un **bâtisseur** pour la construction : faites un clic droit sur le chantier avec des habitants sélectionnés.
 - Au survol d'un bouton de construction, l'infobulle détaille le bâtiment : **coût**, **temps de construction**, **taille**, **métier et places**, rayon de travail, puis sa description.
-- Pendant la pose, la **touche R** tourne le bâtiment ; il commence avec sa porte tournée vers la caméra. Chaque pose place **un seul bâtiment**, là où vous relâchez le clic. Gardez **Maj** enfoncée en relâchant le clic pour enchaîner plusieurs poses. Les **haies** et les **barrières** se tracent en glissant, comme une route.
+- Pendant la pose, la **touche R** tourne le bâtiment ; il commence avec sa porte tournée vers la caméra. Chaque pose place **un seul bâtiment**, là où vous relâchez le clic. Gardez **Maj** enfoncée en relâchant le clic pour enchaîner plusieurs poses. Les **haies**, les **barrières**, les **palissades** et les **murs** se tracent en glissant, comme une route.
 - La zone de pose est **verte** là où le bâtiment peut aller ; dès qu'une case est **rouge**, les autres passent en **jaune**. Une **flèche** au sol montre chaque entrée : bleue, ou **verte** quand une route passe devant.
 - Rien ne peut être posé sur une route commandée qui n'est pas encore tracée.
 - La fiche d'un chantier a un bouton **« Annuler la construction »** : le chantier disparaît aussitôt. Même bouton pour une route commandée, qui annule toute la portion reliée.
@@ -58,7 +55,7 @@ Un bâtiment posé devient un **chantier**, qui passe par trois étapes. Sa fich
 
 À la fin d'un chantier, un message « Construction terminée » montre l'icône du bâtiment ; un clic dessus y emmène la caméra. Un second message annonce les bâtiments débloqués.
 
-Les maisons, les cabanes du garde forestier et du maraîcher et l'hôtel de ville ont une **porte qui s'ouvre** devant chaque habitant, avec un léger grincement, puis se referme derrière lui.
+Les maisons, les cabanes du garde forestier, du maraîcher et du pêcheur, la tour de garde et l'hôtel de ville ont une **porte qui s'ouvre** devant chaque habitant, avec un léger grincement, puis se referme derrière lui.
 
 ### Points de vie et réparation
 Les bandits et le feu de Zebor **abîment les bâtiments**. La fiche de chacun montre une barre de points de vie, et la vue **Points de vie** les affiche tous d'un coup (voir [Commandes](/wiki/commandes/#les-vues-de-la-carte)).
@@ -80,7 +77,7 @@ Les bandits et le feu de Zebor **abîment les bâtiments**. La fiche de chacun m
 ### Suspendre, détruire, brûler
 - Chaque bâtiment peut être **suspendu** depuis sa fiche (coche verte ou croix rouge) : ses tâches s'arrêtent et ses habitants perdent leur logement. Un parchemin marqué d'une croix flotte alors au-dessus. Un chantier suspendu reprend là où il en était.
 - Il peut être **détruit** depuis sa fiche, ou en zone avec le bouton **Détruire**, en bas de la barre de constructions. Juste à côté, le bouton **Annuler la destruction** trace une zone **verte** autour de ce que vous voulez garder : même une destruction déjà commencée s'arrête. Des **bâtisseurs** viennent le démolir **pièce par pièce** ; il laisse au sol **la moitié de ses matériaux**, arrondie au-dessus. Son contenu est perdu. Le champ, les chantiers, les routes et les ponts disparaissent d'un coup, sans rien rendre.
-- Un bâtiment en **feu** s'effondre après 25 secondes et ne rend rien (voir [Évènements](/wiki/evenements/#les-incendies)). Il prend feu après autant de coups que sa **résistance au feu**, donnée dans le tableau et sur chaque fiche de cette page ; ceux à 0 ne brûlent jamais.
+- Un bâtiment en **feu** s'effondre après 25 secondes et ne rend rien, sauf si un [puits](#ressources) l'éteint à temps (voir [Évènements](/wiki/evenements/#les-incendies)). Il prend feu après autant de coups que sa **résistance au feu**, donnée dans le tableau et sur chaque fiche de cette page ; ceux à 0 ne brûlent jamais.
 
 ## Voiries
 | | Route | Coût | Temps | Résistance au feu | Effet |
@@ -152,7 +149,7 @@ Le **banc** est dans le menu Voiries ; les autres décorations sont derrière so
 <Model3D title="Barrière" src="fence" />
 <BuildingFacts lang="fr" id="fence" />
 
-- Elle se trace en ligne, comme la haie. **Ni les bandits ni les habitants ne la traversent** : de quoi gagner du temps pendant une [attaque](/wiki/evenements/#lattaque-des-bandits). Mais si elle ferme tout le village, les bandits la **cassent** pour entrer. Laissez un passage à vos habitants.
+- Elle se trace en ligne, comme la haie. **Ni les bandits ni les habitants ne la traversent** : de quoi gagner du temps pendant une [attaque](/wiki/evenements/#lattaque-des-bandits). Mais si elle ferme tout le village, les bandits la **cassent** pour entrer. Laissez un passage à vos habitants, ou construisez une vraie enceinte avec des portes : voyez [Défense](#défense).
 
 ## Habitation
 
@@ -199,13 +196,13 @@ Le **banc** est dans le menu Voiries ; les autres décorations sont derrière so
 <Model3D title="Petite aire de stockage" src="small-storage" />
 <BuildingFacts lang="fr" id="small-storage" />
 
-- Garde **pierre, fer, cristaux, bûches et bois de chauffe** : une pile de 4 objets par case, 9 piles en tout, visibles sur leur case.
+- Garde **pierre, minerai de fer, cristaux, bûches et bois de chauffe** : une pile de 4 objets par case, 9 piles en tout, visibles sur leur case. Les lingots de fer restent au haut fourneau.
 - Les habitants peuvent marcher dedans.
 
 <Model3D title="Petit cellier" src="small-cellar" />
 <BuildingFacts lang="fr" id="small-cellar" />
 
-- Garde **100 nourritures** en tout, baies, champignons et pommes de terre confondus.
+- Garde **100 nourritures** en tout, baies, champignons, pommes de terre et poissons confondus.
 - Un cellier de pierres sous une voûte de planches, avec sa porte sur un petit côté.
 
 ## Bâtiments généraux
@@ -216,7 +213,7 @@ Le **banc** est dans le menu Voiries ; les autres décorations sont derrière so
 - C'est ici qu'on **choisit le maire** : bouton « Choisir un maire » de sa fiche, ou clic droit dessus avec un adulte sélectionné. L'élu y marche, et prend l'écharpe en arrivant (voir [Courants de pensée](/wiki/factions/#le-maire)).
 - Quand le dragon ou des bandits attaquent, le maire court **sonner la cloche**, dix coups.
 - L'**horloge** de sa tour donne l'heure, et son drapeau prend la couleur d'opinion du maire.
-- Il débloque la maison de pierre, les quatre sculptures et la mine. Il est en forme de T : deux petits carrés restent libres de chaque côté de sa porte.
+- Il débloque la maison de pierre, les quatre sculptures, la mine et la palissade. Il est en forme de T : deux petits carrés restent libres de chaque côté de sa porte.
 
 <Model3D title="Place du sacrifice" src="sacrifice-square" caption="Un dragon en mosaïque au sol, entouré de dragons de pierre." />
 <BuildingFacts lang="fr" id="sacrifice-square" />
@@ -233,6 +230,69 @@ Le **banc** est dans le menu Voiries ; les autres décorations sont derrière so
 - Ils font le travail des [porteurs](/wiki/metiers/), mais avec une **brouette**, prise le matin et rapportée le soir : ils marchent **50 % plus vite** et portent **8 kg** au lieu de 2 kg.
 - **Priorités** : la fiche a cinq étiquettes à glisser-déposer dans l'ordre voulu, pour ce centre seulement : livrer les chantiers, ramasser les objets au sol, livrer les ateliers, livrer les maisons en nourriture, livrer les maisons en bois de chauffe.
 - Une place pavée avec une entrée au milieu de chaque côté et un poteau indicateur.
+
+### Défense
+Murs, portes et tour de garde sont derrière le bouton **Défense** du menu Bâtiments généraux. Une enceinte tient les bandits dehors : ni eux ni vos habitants ne traversent un mur. L'hôtel de ville débloque la palissade, qui ouvre la porte de bois et le mur d'enceinte ; le mur débloque la porte de pierre et la tour de garde.
+
+:::caution[Une enceinte détourne, elle n'arrête pas tout]
+Les bandits font le tour pour trouver une entrée. S'il n'y en a aucune, ils **cassent** ce qui leur barre la route. Leurs flèches et leurs pierres passent **par-dessus** les murs : gardez vos habitants à distance.
+:::
+
+<Model3D title="Palissade" src="palisade" caption="Un morceau. Tracés côte à côte, ils ne laissent aucun passage." />
+<BuildingFacts lang="fr" id="palisade" />
+
+- Elle se trace en **ligne droite**, en glissant la souris, et se tourne toute seule dans le sens du tracé. Pour un angle, tracez une deuxième ligne.
+- Rapide et bon marché, mais elle brûle **au premier coup de feu**.
+
+<Model3D title="Mur d'enceinte" src="rampart-wall" caption="Un morceau de mur de pierre." />
+<BuildingFacts lang="fr" id="rampart-wall" />
+
+- Il se trace comme la palissade, avec **deux fois plus** de points de vie, et il faut **4 coups de feu** pour qu'il brûle.
+- Aucun passage en hauteur entre un mur et une palissade : leurs sommets ne sont pas au même niveau.
+
+#### Monter sur les murs
+<Model3D
+	title="Escalier"
+	variants={[
+		{ src: 'wall-stairs', label: "Mur d'enceinte" },
+		{ src: 'palisade-stairs', label: 'Palissade' },
+	]}
+	caption="Une hauteur pour le mur, une autre pour la palissade."
+/>
+
+| | Coût | Temps | Résistance au feu | Points de vie |
+|---|---|---|---|---|
+| **Escalier** | 5 bûches | 15 s | 1 | 250 |
+
+- L'escalier n'est dans aucun menu : cliquez sur un morceau de mur ou de palissade **fini**, puis sur le bouton **« Escalier »** de sa fiche. Il se pose tout seul du premier côté libre.
+- Il lui faut **3 cases libres** d'un côté du mur, dont une devant pour y accéder, et il n'y en a qu'un par morceau. Sinon le bouton est grisé, et son infobulle dit pourquoi.
+- **Envoyer des habitants en haut** : sélectionnez-les, puis clic droit sur un mur relié à un escalier. Chacun prend sa place, un par mètre de mur, et y reste jusqu'à votre prochain ordre ou jusqu'à ce qu'il ait faim, froid ou sommeil.
+- Les murs qui se suivent, portes comprises, forment un seul **chemin de ronde**. Un adulte sans occupation vient parfois s'y promener.
+- Pour l'instant, être en haut ne donne **aucun avantage** au combat ou à la vue.
+
+<Model3D title="Porte de bois" src="wooden-gate" caption="Ses deux battants fermés, entre deux torches." />
+<BuildingFacts lang="fr" id="wooden-gate" />
+
+- Le passage d'une palissade. Ses **deux battants** s'ouvrent devant ceux qui arrivent et se referment derrière eux.
+
+<Model3D title="Porte de pierre" src="stone-gate" caption="Sa herse baissée." />
+<BuildingFacts lang="fr" id="stone-gate" />
+
+- Le passage d'un mur d'enceinte. Sa **herse** se lève, puis redescend.
+
+#### Ouvrir et fermer une porte
+- Une porte neuve est **ouverte** : elle laisse passer tout le monde, **bandits compris**.
+- Le bouton **« Fermer »**, en bas à droite de sa fiche, la verrouille : plus personne ne passe, **vos habitants non plus**. Le même bouton, devenu **« Ouvrir »**, rend le passage.
+- Elle attend que le passage soit vide pour se fermer, **10 secondes** au plus.
+- Fermez toutes les portes à l'arrivée des bandits, et n'oubliez personne dehors.
+
+<Model3D title="Tour de garde" src="guard-tower" />
+<BuildingFacts lang="fr" id="guard-tower" />
+
+- **1 garde** : clic droit dessus avec un habitant sélectionné, ou fenêtre des [métiers](/wiki/metiers/).
+- Il entre par la porte, grimpe à l'échelle, pousse la trappe et surveille d'en haut, en changeant de côté **toutes les 12 à 25 secondes**. Ce travail ne le fatigue pas.
+- Il descend pour manger, se réchauffer, dormir, vous obéir, ou fuir les bandits et le feu.
+- Pour l'instant, il ne se bat pas, ne donne pas l'alarme et ne voit pas plus loin que les autres.
 
 ### Sculptures
 Quatre statues de pierre, derrière le bouton **Sculptures** du menu Bâtiments généraux. Chacune répand un [courant de pensée](/wiki/factions/) : un clic dessus montre son **cercle d'influence**, de **4 cases** de rayon. Un habitant qui y entre gagne **1 point** de ce courant, pris à un autre au hasard ; la même statue ne lui fait plus rien pendant les 5 secondes suivantes. Placez-les au bord des chemins les plus fréquentés.
@@ -274,6 +334,15 @@ Très abîmée, une statue n'influence plus personne et ne donne plus de bonus.
 - Garde **12 baies**, une par panier sur sa terrasse, et à part **20 souches**. Les habitants viennent s'y nourrir.
 - Son bouton **« Planter un buisson »** pose de nouveaux buissons dans son cercle. Chaque buisson posé prend tout de suite une souche du stock (le compteur suit le curseur) ; un maraîcher vient le planter, sans baies.
 
+<Model3D title="Cabane du pêcheur" src="fisherman-hut" caption="Le dos de la cabane et son ponton vont au-dessus de l'eau." />
+<BuildingFacts lang="fr" id="fisherman-hut" />
+
+- Elle se pose **au bord d'une rivière ou d'un lac**, le dos au-dessus de l'eau : près d'une rive, elle se cale toute seule.
+- **1 pêcheur**. Chaque trajet sur le ponton rapporte **1 poisson** ; plus il a d'**Agilité**, moins il attend.
+- Un poisson vaut **100 calories**, autant que deux baies. Le pêcheur en prend environ **4 par jour** : de quoi nourrir 2 à 3 habitants.
+- Elle garde **10 poissons**, et les habitants viennent s'y nourrir. Le pêcheur s'arrête quand elle est pleine.
+- **Pas de pêche en hiver**, ni tant que la glace tient : prévoyez d'autres réserves.
+
 ## Ressources
 
 :::tip[Vos lieux de travail ont un nom et un cadenas]
@@ -284,8 +353,9 @@ Chaque cabane, atelier, mine ou centre logistique porte un nom (« Mine de fer #
 <BuildingFacts lang="fr" id="stone-mine" />
 
 - Elle se pose **seulement sur l'entrée d'une [carrière](/wiki/ressources/#carrières)** de pierre, de fer ou de cristaux, et prend son nom.
-- **2 mineurs** attachés au plus. Ils descendent dans le tunnel, qui s'éclaire tant que quelqu'un est dedans, et en ressortent à chaque trajet avec **1 pierre, 1 fer ou 1 cristal**. Une carrière ne s'épuise jamais. Une route posée devant se prolonge jusqu'à l'entrée.
+- **2 mineurs** attachés au plus. Ils descendent dans le tunnel, qui s'éclaire tant que quelqu'un est dedans, et en ressortent à chaque trajet avec **1 pierre, 1 minerai de fer ou 1 cristal**. Une carrière ne s'épuise jamais. Une route posée devant se prolonge jusqu'à l'entrée.
 - Un mineur descendu finit toujours son trajet, même s'il a faim, froid ou sommeil.
+- La première mine terminée débloque le **haut fourneau**.
 
 <Model3D title="Cabane du garde forestier" src="ranger-cabin" />
 <BuildingFacts lang="fr" id="ranger-cabin" />
@@ -301,6 +371,33 @@ Chaque cabane, atelier, mine ou centre logistique porte un nom (« Mine de fer #
 | 100 et plus (les arbres visés) | aucune : ils coupent librement |
 
 - Chaque plantation va là où il y a **le plus de place** entre les arbres : la forêt reste espacée, et un cercle vide se remplit depuis le milieu.
+
+<Model3D title="Haut fourneau" src="blast-furnace" />
+<BuildingFacts lang="fr" id="blast-furnace" />
+
+- **1 fondeur** y coule **1 bûche et 2 minerais de fer** en **1 lingot de fer**, en environ **31 secondes** ; plus il a de **Force**, plus il va vite.
+- Il garde **20 bûches, 20 minerais et 20 lingots**. Les porteurs et les logisticiens le ravitaillent.
+- Une mine de fer et ses 2 mineurs suffisent à l'occuper.
+- Le fondeur termine son lingot avant d'aller manger ou dormir. Si le haut fourneau est détruit, son stock est perdu.
+- Pour l'instant, **aucun bâtiment disponible ne demande de fer** : faites-en une réserve pour la suite.
+
+<Model3D title="Puits" src="well" caption="Ses deux seaux attendent à côté." />
+<BuildingFacts lang="fr" id="well" />
+
+- **Il éteint les incendies.** Dès qu'un feu prend à moins de **25 cases**, il appelle les adultes disponibles les plus proches, un par seau : il a **2 seaux**. Vous n'avez rien à faire.
+- **Combien de seaux d'eau** : 1 pour un arbre ou un buisson, de 2 à 4 pour un bâtiment selon sa taille (3 pour une maison).
+- **Placez-le tout près de vos maisons.** Mesuré sur une maison simple en feu :
+
+| Distance du puits | Ce qu'il reste de la maison |
+|---|---|
+| 6 m | 56 % de ses points de vie : elle fonctionne encore |
+| 9 m | De 48 à 61 % |
+| 12 m | 49 % : une ruine, à réparer |
+| 20 m | 14 % : presque détruite |
+
+- Un bâtiment sauvé garde les points de vie qui n'ont pas brûlé, et se [répare](#points-de-vie-et-réparation).
+- **Un habitant en feu y saute** pour s'éteindre, si c'est le point d'eau le plus proche. Pas quand il est gelé, en hiver.
+- Plusieurs feux à la fois, ou un feu la nuit quand tout le monde dort, restent dangereux.
 
 ## Artisanat
 

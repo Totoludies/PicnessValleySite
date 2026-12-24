@@ -1,6 +1,6 @@
 ---
 title: Ressources
-description: Bois, pierre, fer, cristaux, nourriture et souches dans Picness Valley, et où les trouver.
+description: Bois, pierre, minerai de fer, fer, cristaux, nourriture et souches dans Picness Valley, et où les trouver.
 sidebar:
   order: 4
 ---
@@ -8,7 +8,7 @@ sidebar:
 import FireResistance from '../../../components/FireResistance.astro';
 import Model3D from '../../../components/Model3D.astro';
 
-Le compteur en haut à gauche de l'écran montre ce que contient le village : pierre, fer, cristaux, bûches, bois de chauffe et une seule case **Nourriture** <img class="pv-res" src="/icons/items/food.webp" alt="" />, qui additionne les calories de tous les aliments stockés (100 calories = 1). Au survol, une petite fenêtre détaille chaque aliment.
+Le compteur en haut à gauche de l'écran montre ce que contient le village : pierre, minerai de fer, fer, cristaux, bûches, bois de chauffe et une seule case **Nourriture** <img class="pv-res" src="/icons/items/food.webp" alt="" />, qui additionne les calories de tous les aliments stockés (100 calories = 1). Au survol, une petite fenêtre détaille chaque aliment. La dernière case compte les **pièces d'or** : rien n'en rapporte encore.
 
 ## Les objets
 | | Ressource | D'où elle vient | À quoi elle sert |
@@ -16,11 +16,13 @@ Le compteur en haut à gauche de l'écran montre ce que contient le village : pi
 | <img class="pv-icon" src="/icons/items/log.webp" alt="" /> | **Bûches** | Arbres abattus par les bûcherons et les gardes forestiers | Construire ; se fendent en bois de chauffe |
 | <img class="pv-icon" src="/icons/items/wood.webp" alt="" /> | **Bois de chauffe** | Atelier de coupe de bois (1 bûche = 2 bois de chauffe) | Chauffer les maisons, alimenter les feux de camp |
 | <img class="pv-icon" src="/icons/items/stone.webp" alt="" /> | **Pierre** | Rochers cassés par les ramasseurs de pierre, mines sur une carrière de pierre | Construire, paver les routes, ponts de pierre, sculptures |
-| <img class="pv-icon" src="/icons/items/iron.webp" alt="" /> | **Fer** | Mines sur une carrière de fer | Rien pour l'instant : mettez-en de côté |
+| <img class="pv-icon" src="/icons/items/iron-ore.webp" alt="" /> | **Minerai de fer** | Mines sur une carrière de fer | Se fond en fer |
+| <img class="pv-icon" src="/icons/items/iron.webp" alt="" /> | **Fer** | [Haut fourneau](/wiki/batiments/#ressources) (1 bûche + 2 minerais = 1 lingot) | Rien pour l'instant : mettez-en de côté |
 | <img class="pv-icon" src="/icons/items/crystals.webp" alt="" /> | **Cristaux** | Mines sur une carrière de cristaux | Rien pour l'instant : mettez-en de côté |
 | <img class="pv-icon" src="/icons/items/berry.webp" alt="" /> | **Baies** | Buissons, cueillis par les cueilleurs et les maraîchers | Nourriture : **50 calories** |
 | <img class="pv-icon" src="/icons/items/mushroom.webp" alt="" /> | **Champignons** | Touffes qui poussent près des arbres en automne | Nourriture : **40 calories** |
 | <img class="pv-icon" src="/icons/items/potato.webp" alt="" /> | **Pommes de terre** | Champs, récoltés toute l'année | Nourriture : **30 calories** |
+| <img class="pv-icon" src="/icons/items/fish.webp" alt="" /> | **Poissons** | [Cabane du pêcheur](/wiki/batiments/#nourriture), sauf en hiver | Nourriture : **100 calories** |
 | <img class="pv-icon" src="/icons/items/stump.webp" alt="" /> | **Souches** | Buissons déracinés par les cueilleurs | Replanter des buissons autour d'une cabane du maraîcher |
 
 Une jauge de faim pleine vaut **100 calories**. Au survol de l'icône d'un aliment, dans une fiche, ses calories s'affichent.
@@ -74,19 +76,20 @@ Chaque récolte donne 1 pierre, et le rocher **rapetisse** à mesure qu'on le ca
 | | Carrière | Sur la carte Classique | Ce qu'elle donne |
 |---|---|---|---|
 | <img class="pv-icon" src="/icons/quarries/quarry.webp" alt="" /> | **Pierre** | 3 | 1 pierre par trajet |
-| <img class="pv-icon" src="/icons/quarries/iron-quarry.webp" alt="" /> | **Fer** | 3 | 1 fer par trajet |
+| <img class="pv-icon" src="/icons/quarries/iron-quarry.webp" alt="" /> | **Fer** | 3 | 1 minerai de fer par trajet |
 | <img class="pv-icon" src="/icons/quarries/crystal-quarry.webp" alt="" /> | **Cristaux** | 2 | 1 cristal par trajet |
 
-Une carrière ne se casse pas à la pioche : il faut y construire une [mine](/wiki/batiments/#ressources), débloquée par l'hôtel de ville, puis y attacher **deux mineurs**. Elle ne s'épuise **jamais**. Le fer et les cristaux se rangent dans la petite aire de stockage ; ils n'ont pas encore d'usage.
+Une carrière ne se casse pas à la pioche : il faut y construire une [mine](/wiki/batiments/#ressources), débloquée par l'hôtel de ville, puis y attacher **deux mineurs**. Elle ne s'épuise **jamais**. Le minerai de fer et les cristaux se rangent dans la petite aire de stockage. Le minerai se fond au [haut fourneau](/wiki/batiments/#ressources) ; les cristaux n'ont pas encore d'usage.
 
 <FireResistance lang="fr" element="quarry" />
 
 La **mine** posée dessus, elle, peut brûler : sa résistance est sur la page [Bâtiments](/wiki/batiments/#ressources).
 
 <Model3D
-	title="Fer et cristaux"
+	title="Minerai, fer et cristaux"
 	variants={[
-		{ src: 'iron', label: 'Fer', icon: '/icons/items/iron.webp' },
+		{ src: 'iron-ore', label: 'Minerai de fer', icon: '/icons/items/iron-ore.webp' },
+		{ src: 'iron', label: 'Lingot de fer', icon: '/icons/items/iron.webp' },
 		{ src: 'crystals', label: 'Cristaux', icon: '/icons/items/crystals.webp' },
 	]}
 />
@@ -125,6 +128,8 @@ Des touffes d'herbe haute décorent la carte. Elles bougent avec le vent et suiv
 <FireResistance lang="fr" element="grass" />
 
 ### Rivières et lacs
-Des rivières et des lacs traversent certaines cartes. On les franchit par des [ponts](/wiki/batiments/#voiries). En plein hiver, une rivière ou un lac entièrement gelé se traverse à pied, jusqu'au [dégel](/wiki/saisons/#la-glace). Un habitant en feu y plonge pour s'éteindre, sauf s'ils sont gelés.
+<Model3D title="Poisson" src="fish" caption="Pêché à la canne, du printemps à l'automne." />
+
+Des rivières et des lacs traversent certaines cartes. On les franchit par des [ponts](/wiki/batiments/#voiries). En plein hiver, une rivière ou un lac entièrement gelé se traverse à pied, jusqu'au [dégel](/wiki/saisons/#la-glace). Un habitant en feu y plonge pour s'éteindre, sauf s'ils sont gelés. Sur leurs rives, une [cabane du pêcheur](/wiki/batiments/#nourriture) en tire du **poisson**, sauf en hiver.
 
 Un clic sur un arbre, un rocher, un buisson ou des champignons ouvre sa fenêtre, avec ce qu'il lui reste. Le clic vise ce qu'on voit : un arbre par son tronc et son feuillage, et un cercle au sol montre ce qui est visé.

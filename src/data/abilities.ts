@@ -43,7 +43,7 @@ export interface Work {
 	ability: AbilityId;
 	/** Seconds at 10, game speed ×1, once on site. */
 	seconds: number;
-	/** Part that does not depend on the ability (a tree falling). */
+	/** Part that does not depend on the ability (a tree falling, the iron running into its mould). */
 	fixed?: number;
 }
 
@@ -51,6 +51,8 @@ export const WORKS: Work[] = [
 	{ name: { fr: 'Abattre et débiter un arbre', en: 'Fell a tree and cut it up' }, ability: 'strength', seconds: 10, fixed: 1 },
 	{ name: { fr: 'Casser un rocher, par pierre', en: 'Break a rock, per stone' }, ability: 'strength', seconds: 9 },
 	{ name: { fr: 'Creuser à la mine, par trajet', en: 'Dig in the mine, per trip' }, ability: 'strength', seconds: 20 },
+	{ name: { fr: 'Couler un lingot de fer', en: 'Cast an iron ingot' }, ability: 'strength', seconds: 9.5, fixed: 22 },
+	{ name: { fr: 'Pêcher un poisson, une fois sur le ponton', en: 'Catch a fish, once on the pier' }, ability: 'agility', seconds: 28.5 },
 	{ name: { fr: 'Cueillir une baie', en: 'Pick a berry' }, ability: 'agility', seconds: 10 },
 	{ name: { fr: 'Ramasser un objet au sol', en: 'Pick up an item from the ground' }, ability: 'agility', seconds: 1 },
 	{ name: { fr: 'Cueillir un champignon', en: 'Pick a mushroom' }, ability: 'intelligence', seconds: 8 },

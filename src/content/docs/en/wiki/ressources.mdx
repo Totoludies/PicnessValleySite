@@ -1,6 +1,6 @@
 ---
 title: Resources
-description: Wood, stone, iron, crystals, food and stumps in Picness Valley, and where to find them.
+description: Wood, stone, iron ore, iron, crystals, food and stumps in Picness Valley, and where to find them.
 sidebar:
   order: 4
 ---
@@ -8,7 +8,7 @@ sidebar:
 import FireResistance from '../../../../components/FireResistance.astro';
 import Model3D from '../../../../components/Model3D.astro';
 
-The counter at the top left of the screen shows what the village holds: stone, iron, crystals, logs, firewood and a single **Food** box <img class="pv-res" src="/icons/items/food.webp" alt="" />, which adds up the calories of all stored food (100 calories = 1). Hover it for a small window listing each food.
+The counter at the top left of the screen shows what the village holds: stone, iron ore, iron, crystals, logs, firewood and a single **Food** box <img class="pv-res" src="/icons/items/food.webp" alt="" />, which adds up the calories of all stored food (100 calories = 1). Hover it for a small window listing each food. The last box counts **gold coins**: nothing earns any yet.
 
 ## Items
 | | Resource | Where it comes from | What it is for |
@@ -16,11 +16,13 @@ The counter at the top left of the screen shows what the village holds: stone, i
 | <img class="pv-icon" src="/icons/items/log.webp" alt="" /> | **Logs** | Trees cut down by lumberjacks and rangers | Building; split into firewood |
 | <img class="pv-icon" src="/icons/items/wood.webp" alt="" /> | **Firewood** | Woodcutting Workshop (1 log = 2 firewood) | Heating houses, feeding campfires |
 | <img class="pv-icon" src="/icons/items/stone.webp" alt="" /> | **Stone** | Rocks broken by stone collectors, mines on a stone quarry | Building, paving roads, stone bridges, sculptures |
-| <img class="pv-icon" src="/icons/items/iron.webp" alt="" /> | **Iron** | Mines on an iron quarry | Nothing yet: put some aside |
+| <img class="pv-icon" src="/icons/items/iron-ore.webp" alt="" /> | **Iron ore** | Mines on an iron quarry | Melts into iron |
+| <img class="pv-icon" src="/icons/items/iron.webp" alt="" /> | **Iron** | [Blast furnace](/en/wiki/batiments/#resources) (1 log + 2 ore = 1 ingot) | Nothing yet: put some aside |
 | <img class="pv-icon" src="/icons/items/crystals.webp" alt="" /> | **Crystals** | Mines on a crystal quarry | Nothing yet: put some aside |
 | <img class="pv-icon" src="/icons/items/berry.webp" alt="" /> | **Berries** | Bushes, picked by gatherers and market gardeners | Food: **50 calories** |
 | <img class="pv-icon" src="/icons/items/mushroom.webp" alt="" /> | **Mushrooms** | Clusters that grow near trees in autumn | Food: **40 calories** |
 | <img class="pv-icon" src="/icons/items/potato.webp" alt="" /> | **Potatoes** | Fields, harvested all year round | Food: **30 calories** |
+| <img class="pv-icon" src="/icons/items/fish.webp" alt="" /> | **Fish** | [Fisherman's Hut](/en/wiki/batiments/#food), except in winter | Food: **100 calories** |
 | <img class="pv-icon" src="/icons/items/stump.webp" alt="" /> | **Stumps** | Bushes dug up by gatherers | Replanting bushes around a Market Gardener's Hut |
 
 A full hunger gauge is worth **100 calories**. Hover a food's icon on a card to see its calories.
@@ -74,19 +76,20 @@ Each harvest gives 1 stone, and the rock **shrinks** as it is broken. It disappe
 | | Quarry | On the Classic map | What it gives |
 |---|---|---|---|
 | <img class="pv-icon" src="/icons/quarries/quarry.webp" alt="" /> | **Stone** | 3 | 1 stone per trip |
-| <img class="pv-icon" src="/icons/quarries/iron-quarry.webp" alt="" /> | **Iron** | 3 | 1 iron per trip |
+| <img class="pv-icon" src="/icons/quarries/iron-quarry.webp" alt="" /> | **Iron** | 3 | 1 iron ore per trip |
 | <img class="pv-icon" src="/icons/quarries/crystal-quarry.webp" alt="" /> | **Crystals** | 2 | 1 crystal per trip |
 
-A quarry cannot be broken with a pickaxe: build a [mine](/en/wiki/batiments/#resources) on it, unlocked by the town hall, then assign **two miners** to it. It **never** runs out. Iron and crystals are stored in the Small Storage Area; they have no use yet.
+A quarry cannot be broken with a pickaxe: build a [mine](/en/wiki/batiments/#resources) on it, unlocked by the town hall, then assign **two miners** to it. It **never** runs out. Iron ore and crystals are stored in the Small Storage Area. Ore is melted at the [blast furnace](/en/wiki/batiments/#resources); crystals have no use yet.
 
 <FireResistance lang="en" element="quarry" />
 
 The **mine** built on it can burn, though: its resistance is on the [Buildings](/en/wiki/batiments/#resources) page.
 
 <Model3D
-	title="Iron and crystals"
+	title="Ore, iron and crystals"
 	variants={[
-		{ src: 'iron', label: 'Iron', icon: '/icons/items/iron.webp' },
+		{ src: 'iron-ore', label: 'Iron ore', icon: '/icons/items/iron-ore.webp' },
+		{ src: 'iron', label: 'Iron ingot', icon: '/icons/items/iron.webp' },
 		{ src: 'crystals', label: 'Crystals', icon: '/icons/items/crystals.webp' },
 	]}
 />
@@ -125,6 +128,8 @@ Clumps of tall grass decorate the map. They sway in the wind and follow the seas
 <FireResistance lang="en" element="grass" />
 
 ### Rivers and lakes
-Rivers and lakes cross some maps. Cross them with [bridges](/en/wiki/batiments/#roads). In deep winter, a fully frozen river or lake can be crossed on foot, until the [thaw](/en/wiki/saisons/#ice). Villagers on fire dive into the water to put themselves out, unless it is frozen.
+<Model3D title="Fish" src="fish" caption="Caught with a rod, from spring to autumn." />
+
+Rivers and lakes cross some maps. Cross them with [bridges](/en/wiki/batiments/#roads). In deep winter, a fully frozen river or lake can be crossed on foot, until the [thaw](/en/wiki/saisons/#ice). Villagers on fire dive into the water to put themselves out, unless it is frozen. On their banks, a [Fisherman's Hut](/en/wiki/batiments/#food) brings in **fish**, except in winter.
 
 Clicking a tree, rock, bush or mushrooms opens its window, with what it has left. Clicks target what you see: a tree by its trunk and leaves, and a circle on the ground shows the target.

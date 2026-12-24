@@ -1,0 +1,66 @@
+---
+title: Game animals
+description: The stags of Picness Valley, where to find them, what scares them away, their health points and what you can do with them.
+sidebar:
+  order: 2
+---
+
+import EventFacts from '../../../../components/EventFacts.astro';
+import FireResistance from '../../../../components/FireResistance.astro';
+import Model3D from '../../../../components/Model3D.astro';
+
+The valley has its wild animals. For now, there is only one species of game: the **stag**.
+
+:::note[No hunting yet]
+Your villagers do not hunt yet: a stag gives **neither meat nor food**. It brings the forests to life while you wait for the rest.
+:::
+
+## The stag
+<Model3D title="Stag" src="deer" caption="A grown stag and its antlers. Pick an animation: it grazes, looks around, walks or runs away." />
+
+<EventFacts
+	tone="calm"
+	icon="/icons/animals/deer.webp"
+	rows={[
+		['Where', 'In the forests, far from humans'],
+		['How many', '3 at most on the map'],
+		['Health points', '150'],
+		['It fears', 'Any human within 30 tiles'],
+		['What it gives', 'Nothing yet'],
+	]}
+/>
+
+### Where and when to see one
+- The first one comes **15 to 60 seconds** after the start of the game, the next ones **1 to 4 minutes** apart, at speed ×1.
+- It needs a real **forest**: at least **9 grown trees** within 16 tiles, and a way to another forest.
+- It always appears **out of your sight**, more than **35 tiles** away from any human.
+- The more you cut the forests far from the village, the **rarer** it gets. A [Ranger's Cabin](/en/wiki/batiments/#resources) replants its own, but its rangers spend the day there: stags prefer woods where nobody goes.
+
+### What it does
+Clicking it opens its **card**, with its portrait, its health points and what it is doing:
+
+| The card says | What is going on |
+|---|---|
+| "It is eating grass." | It grazes on the same spot, for 8 to 26 seconds |
+| "It is walking through the forest." | It walks calmly among the trees (1.1 m/s) |
+| "It is looking around." | It raises its head and watches the surroundings |
+| "It is scared of humans and running away!" | It runs to another forest (7.5 m/s) |
+| "The stag is burning and running away!" | It was hit by Zebor's fire |
+| "The stag is dead." | Its body stays for 25 seconds, then disappears |
+
+### What scares it away
+- A villager outside or a [bandit](/en/wiki/evenements/#the-bandit-raid) within **30 tiles** sends it running. It is faster than a bandit: nobody catches it.
+- It picks a forest **far from every human**, without passing near them, and calms down once they are more than **35 tiles** away.
+- A villager **inside a building or a mine** does not scare it.
+
+:::tip[Watching one]
+Leave your villagers in the village and send the **camera** instead: it does not scare the stag, even from very close.
+:::
+
+### What can hurt it
+Only **Zebor's fire** hurts it, when the dragon breathes right next to it. One breath takes off **60 health points**, then it burns for **6 seconds**: it is left with **60 out of 150**. A second breath kills it. Neither your villagers nor the bandits attack it.
+
+<FireResistance lang="en" element="deer" />
+
+### In your saves
+Stags are **not saved**: when you load a game, the previous ones are gone and others arrive little by little.

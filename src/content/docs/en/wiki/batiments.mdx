@@ -9,7 +9,6 @@ import Model3D from '../../../../components/Model3D.astro';
 import BuildingTable from '../../../../components/BuildingTable.astro';
 import BuildingFacts from '../../../../components/BuildingFacts.astro';
 import FireResistance from '../../../../components/FireResistance.astro';
-import NextVersion from '../../../../components/NextVersion.astro';
 
 Buildings are placed from the **building bar**, in the middle of the left edge of the screen: hover a category to see its buildings, or press the building's **key** (the same key puts the tool away). The 3D models on this page are the game's own: drag them with the mouse to turn them.
 
@@ -34,10 +33,8 @@ In the **Fire** column and on each card, it is the **number of hits** of Zebor's
 :::
 
 :::note[How to read the health points]
-The **HP** column tells how sturdy the building is, which depends on its cost: **50 per log and 100 per stone**. A stone house (5 logs and 10 stones) therefore has 1250 HP. Below **half**, it no longer works; at **0**, it collapses: see [Health and repairs](#health-and-repairs). For a hedge or a fence, it is the value of **one tile**. A building site has the HP of the finished building. Fields, roads and bridges have no health points: nothing damages them.
+The **HP** column tells how sturdy the building is, which depends on its cost: **50 per log and 100 per stone**. A stone house (5 logs and 10 stones) therefore has 1250 HP. Below **half**, it no longer works; at **0**, it collapses: see [Health and repairs](#health-and-repairs). For a hedge or a fence, it is the value of **one tile**; for a wall or a palisade, that of **one piece**. A building site has the HP of the finished building. Fields, roads and bridges have no health points: nothing damages them.
 :::
-
-<NextVersion lang="en" since="0.2.005" />
 
 ## From building site to building
 A placed building becomes a **building site**, which goes through three stages. Its card shows the progress ("Construction: N %") and one gauge per material to bring. The building's transparent ghost stays visible during clearing and delivery, then disappears when construction starts: only the rising building is shown.
@@ -50,7 +47,7 @@ A placed building becomes a **building site**, which goes through three stages. 
 
 - Jobless villagers handle clearing and delivery; construction needs a **carpenter**: right-click the site with villagers selected.
 - Hovering a build button shows a tooltip that details the building: **cost**, **building time**, **size**, **job and places**, work radius, then its description.
-- While placing, the **R key** turns the building; it starts with its door facing the camera. Each placement puts down **a single building**, where you release the click. Hold **Shift** when releasing the click to place several in a row. **Hedges** and **fences** are drawn by dragging, like a road.
+- While placing, the **R key** turns the building; it starts with its door facing the camera. Each placement puts down **a single building**, where you release the click. Hold **Shift** when releasing the click to place several in a row. **Hedges**, **fences**, **palisades** and **walls** are drawn by dragging, like a road.
 - The placement area is **green** where the building can go; as soon as one tile is **red**, the others turn **yellow**. An **arrow** on the ground marks each entrance: blue, or **green** when a road runs in front.
 - Nothing can be placed on an ordered road that has not been laid yet.
 - A building site's card has a **"Cancel construction"** button: the site disappears at once. Same button for an ordered road, which cancels the whole connected stretch.
@@ -58,7 +55,7 @@ A placed building becomes a **building site**, which goes through three stages. 
 
 When a site is finished, a "Construction finished" message shows the building's icon; clicking it takes the camera there. A second message announces the buildings it unlocked.
 
-Houses, the Ranger's Cabin, the Market Gardener's Hut and the town hall have a **door that opens** for each villager, with a faint creak, then closes behind them.
+Houses, the Ranger's Cabin, the Market Gardener's and Fisherman's Huts, the guard tower and the town hall have a **door that opens** for each villager, with a faint creak, then closes behind them.
 
 ### Health and repairs
 Bandits and Zebor's fire **damage buildings**. Each building's card shows a health bar, and the **Health** view shows them all at once (see [Controls](/en/wiki/commandes/#map-views)).
@@ -80,7 +77,7 @@ Bandits and Zebor's fire **damage buildings**. Each building's card shows a heal
 ### Suspend, destroy, burn
 - Each building can be **suspended** from its card (green tick or red cross): its tasks stop and its residents lose their home. A parchment marked with a cross then floats above it. A suspended building site picks up where it left off.
 - It can be **destroyed** from its card, or over an area with the **Destroy** button, at the bottom of the building bar. Right next to it, the **Cancel demolition** button draws a **green** zone around what you want to keep: even a demolition already under way stops. **Carpenters** come to take it down **piece by piece**; it leaves **half of its materials** on the ground, rounded up. Its contents are lost. Fields, building sites, roads and bridges vanish at once and give nothing back.
-- A building on **fire** collapses after 25 seconds and gives nothing back (see [Events](/en/wiki/evenements/#fires)). It catches fire after as many hits as its **fire resistance**, given in the table and on each card of this page; those at 0 never burn.
+- A building on **fire** collapses after 25 seconds and gives nothing back, unless a [well](#resources) puts it out in time (see [Events](/en/wiki/evenements/#fires)). It catches fire after as many hits as its **fire resistance**, given in the table and on each card of this page; those at 0 never burn.
 
 ## Roads
 | | Road | Cost | Time | Fire resistance | Effect |
@@ -152,7 +149,7 @@ The **bench** is in the Roads menu; the other decorations are behind its **Decor
 <Model3D title="Fence" src="fence" />
 <BuildingFacts lang="en" id="fence" />
 
-- It is drawn in a line, like the hedge. **Neither bandits nor villagers can cross it**: a way to buy time during a [raid](/en/wiki/evenements/#the-bandit-raid). But if it closes off the whole village, the bandits **break** it to get in. Leave a gap for your villagers.
+- It is drawn in a line, like the hedge. **Neither bandits nor villagers can cross it**: a way to buy time during a [raid](/en/wiki/evenements/#the-bandit-raid). But if it closes off the whole village, the bandits **break** it to get in. Leave a gap for your villagers, or build a real enclosure with gates: see [Defense](#defense).
 
 ## Housing
 
@@ -199,13 +196,13 @@ The **bench** is in the Roads menu; the other decorations are behind its **Decor
 <Model3D title="Small Storage Area" src="small-storage" />
 <BuildingFacts lang="en" id="small-storage" />
 
-- Holds **stone, iron, crystals, logs and firewood**: one stack of 4 items per tile, 9 stacks in all, visible on their tile.
+- Holds **stone, iron ore, crystals, logs and firewood**: one stack of 4 items per tile, 9 stacks in all, visible on their tile. Iron ingots stay at the blast furnace.
 - Villagers can walk inside.
 
 <Model3D title="Small Cellar" src="small-cellar" />
 <BuildingFacts lang="en" id="small-cellar" />
 
-- Holds **100 food** in total, berries, mushrooms and potatoes alike.
+- Holds **100 food** in total, berries, mushrooms, potatoes and fish alike.
 - A stone cellar under a plank vault, with its door on a short side.
 
 ## General buildings
@@ -216,7 +213,7 @@ The **bench** is in the Roads menu; the other decorations are behind its **Decor
 - This is where you **choose the mayor**: "Choose a mayor" button on its card, or right-click it with an adult selected. The chosen villager walks there and takes the sash on arrival (see [Schools of thought](/en/wiki/factions/#the-mayor)).
 - When the dragon or bandits attack, the mayor runs to **ring the bell**, ten strokes.
 - The **clock** on its tower tells the time, and its flag takes the colour of the mayor's opinion.
-- It unlocks the stone house, the four sculptures and the mine. It is T-shaped: two small squares stay free on either side of its door.
+- It unlocks the stone house, the four sculptures, the mine and the palisade. It is T-shaped: two small squares stay free on either side of its door.
 
 <Model3D title="Sacrifice Square" src="sacrifice-square" caption="A dragon mosaic on the ground, surrounded by stone dragons." />
 <BuildingFacts lang="en" id="sacrifice-square" />
@@ -233,6 +230,69 @@ The **bench** is in the Roads menu; the other decorations are behind its **Decor
 - They do the [carriers'](/en/wiki/metiers/) work, but with a **wheelbarrow**, fetched in the morning and brought back in the evening: they walk **50 % faster** and carry **8 kg** instead of 2 kg.
 - **Priorities**: the card has five labels to drag and drop in the order you want, for this centre only: supply building sites, pick up items on the ground, supply workshops, bring food to houses, bring firewood to houses.
 - A paved square with an entrance in the middle of each side and a signpost.
+
+### Defense
+Walls, gates and the guard tower are behind the **Defense** button of the General Buildings menu. An enclosure keeps bandits out: neither they nor your villagers can cross a wall. The town hall unlocks the palisade, which opens up the wooden gate and the rampart wall; the wall unlocks the stone gate and the guard tower.
+
+:::caution[An enclosure diverts, it does not stop everything]
+Bandits go around to look for a way in. If there is none, they **break** what stands in their way. Their arrows and stones fly **over** the walls: keep your villagers at a distance.
+:::
+
+<Model3D title="Palisade" src="palisade" caption="One piece. Drawn side by side, they leave no gap." />
+<BuildingFacts lang="en" id="palisade" />
+
+- It is drawn in a **straight line**, by dragging the mouse, and turns by itself to follow the line. For a corner, draw a second line.
+- Quick and cheap, but it burns **on the first hit of fire**.
+
+<Model3D title="Rampart Wall" src="rampart-wall" caption="One piece of stone wall." />
+<BuildingFacts lang="en" id="rampart-wall" />
+
+- It is drawn like the palisade, has **twice** the health points, and takes **4 hits of fire** to burn.
+- There is no way across at the top between a wall and a palisade: they are not the same height.
+
+#### Going up on the walls
+<Model3D
+	title="Stairs"
+	variants={[
+		{ src: 'wall-stairs', label: 'Rampart Wall' },
+		{ src: 'palisade-stairs', label: 'Palisade' },
+	]}
+	caption="One height for the wall, another for the palisade."
+/>
+
+| | Cost | Time | Fire resistance | Health points |
+|---|---|---|---|---|
+| **Stairs** | 5 logs | 15 s | 1 | 250 |
+
+- Stairs are not in any menu: click a **finished** piece of wall or palisade, then the **"Stairs"** button on its card. They place themselves on the first free side.
+- They need **3 free tiles** on one side of the wall, one of them in front to reach them, and there is only one flight per piece. Otherwise the button is greyed out, and its tooltip says why.
+- **Sending villagers up**: select them, then right-click a wall connected to stairs. Each of them takes a spot, one per metre of wall, and stays there until your next order or until they are hungry, cold or sleepy.
+- Walls that follow one another, gates included, form a single **wall walk**. An adult with nothing to do sometimes strolls along it.
+- For now, being up there gives **no advantage** in fighting or seeing.
+
+<Model3D title="Wooden Gate" src="wooden-gate" caption="Its two leaves closed, between two torches." />
+<BuildingFacts lang="en" id="wooden-gate" />
+
+- The way through a palisade. Its **two leaves** open for whoever comes near and close behind them.
+
+<Model3D title="Stone Gate" src="stone-gate" caption="Its portcullis down." />
+<BuildingFacts lang="en" id="stone-gate" />
+
+- The way through a rampart wall. Its **portcullis** rises, then comes back down.
+
+#### Opening and closing a gate
+- A new gate is **open**: it lets everyone through, **bandits included**.
+- The **"Close"** button, at the bottom right of its card, locks it: nobody gets through any more, **not even your villagers**. The same button, now **"Open"**, clears the way again.
+- It waits for the way to be empty before closing, **10 seconds** at most.
+- Close every gate when bandits arrive, and do not leave anyone outside.
+
+<Model3D title="Guard Tower" src="guard-tower" />
+<BuildingFacts lang="en" id="guard-tower" />
+
+- **1 guard**: right-click it with a villager selected, or use the [jobs](/en/wiki/metiers/) window.
+- They go in through the door, climb the ladder, push the hatch and keep watch from the top, changing sides **every 12 to 25 seconds**. This work does not tire them.
+- They come down to eat, warm up, sleep, obey you, or flee bandits and fire.
+- For now, they do not fight, raise the alarm or see further than anyone else.
 
 ### Sculptures
 Four stone statues, behind the **Sculptures** button of the General Buildings menu. Each one spreads a [school of thought](/en/wiki/factions/): clicking it shows its **circle of influence**, with a **4-tile** radius. A villager who enters it gains **1 point** of that school, taken from another one at random; the same statue then has no effect on them for 5 seconds. Place them along the busiest paths.
@@ -274,6 +334,15 @@ Badly damaged, a statue no longer influences anyone and no longer gives a bonus.
 - Holds **12 berries**, one per basket on its porch, and separately **20 stumps**. Villagers come here to eat.
 - Its **"Plant a bush"** button places new bushes in its circle. Each placed bush takes one stump from the stock at once (the counter follows the cursor); a market gardener comes to plant it, with no berries.
 
+<Model3D title="Fisherman's Hut" src="fisherman-hut" caption="The back of the hut and its jetty stand over the water." />
+<BuildingFacts lang="en" id="fisherman-hut" />
+
+- It is placed **on the bank of a river or a lake**, with its back over the water: near a bank, it snaps into place by itself.
+- **1 fisherman**. Each trip on the jetty brings back **1 fish**; the more **Agility** they have, the shorter the wait.
+- A fish is worth **100 calories**, as much as two berries. The fisherman catches about **4 a day**: enough to feed 2 to 3 villagers.
+- It holds **10 fish**, and villagers come here to eat. The fisherman stops when it is full.
+- **No fishing in winter**, nor while the ice holds: plan other reserves.
+
 ## Resources
 
 :::tip[Your workplaces have a name and a padlock]
@@ -284,8 +353,9 @@ Each hut, workshop, mine or logistics centre has a name ("Iron Mine #1"…), cha
 <BuildingFacts lang="en" id="stone-mine" />
 
 - It can **only be placed on the entrance of a [quarry](/en/wiki/ressources/#quarries)** of stone, iron or crystals, and takes its name.
-- **2 miners** assigned at most. They go down into the tunnel, which glows while someone is inside, and come out of each trip with **1 stone, 1 iron or 1 crystal**. A quarry never runs out. A road laid in front of it extends up to the entrance.
+- **2 miners** assigned at most. They go down into the tunnel, which glows while someone is inside, and come out of each trip with **1 stone, 1 iron ore or 1 crystal**. A quarry never runs out. A road laid in front of it extends up to the entrance.
 - A miner who has gone down always finishes the trip, even when hungry, cold or sleepy.
+- The first finished mine unlocks the **blast furnace**.
 
 <Model3D title="Ranger's Cabin" src="ranger-cabin" />
 <BuildingFacts lang="en" id="ranger-cabin" />
@@ -301,6 +371,33 @@ Each hut, workshop, mine or logistics centre has a name ("Iron Mine #1"…), cha
 | 100 or more (the target) | none: they cut freely |
 
 - Each planting goes where there is **the most room** between trees: the forest stays well spaced, and an empty circle fills up from the middle.
+
+<Model3D title="Blast Furnace" src="blast-furnace" />
+<BuildingFacts lang="en" id="blast-furnace" />
+
+- **1 smelter** turns **1 log and 2 iron ore** into **1 iron ingot**, in about **31 seconds**; the more **Strength** they have, the faster they go.
+- It holds **20 logs, 20 ore and 20 ingots**. Carriers and logisticians keep it supplied.
+- One iron mine with its 2 miners is enough to keep it busy.
+- The smelter finishes the ingot before going to eat or sleep. If the furnace is destroyed, its stock is lost.
+- For now, **no available building needs iron**: build up a reserve for later.
+
+<Model3D title="Well" src="well" caption="Its two buckets stand ready beside it." />
+<BuildingFacts lang="en" id="well" />
+
+- **It puts out fires.** As soon as a fire starts within **25 tiles**, it calls the closest available adults, one per bucket: it has **2 buckets**. You have nothing to do.
+- **How many buckets of water**: 1 for a tree or a bush, 2 to 4 for a building depending on its size (3 for a house).
+- **Place it right next to your houses.** Measured on a burning simple house:
+
+| Distance to the well | What is left of the house |
+|---|---|
+| 6 m | 56 % of its health points: it still works |
+| 9 m | 48 to 61 % |
+| 12 m | 49 %: a ruin, to be repaired |
+| 20 m | 14 %: almost destroyed |
+
+- A building that is saved keeps the health points that did not burn, and can be [repaired](#health-and-repairs).
+- **A burning villager jumps into it** to put themselves out, if it is the closest water. Not when it is frozen, in winter.
+- Several fires at once, or a fire at night when everyone sleeps, remain dangerous.
 
 ## Crafting
 

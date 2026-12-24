@@ -1,5 +1,5 @@
 // Résistance au feu (ADR 0502 et 0512 du jeu) : nombre de coups de feu avant de s'enflammer, 0 = ne s'enflamme jamais.
-// Celle de chaque bâtiment est dans src/data/buildings.ts (champ `fire`) ; ici, les habitants et les éléments de la vallée.
+// Celle de chaque bâtiment est dans src/data/buildings.ts (champ `fire`) ; ici, les habitants, les animaux et les éléments de la vallée.
 // Dans le jeu : constantes ..._RESISTANCE, RESISTANCE_RESET et ..._BURN de TownFires. Affichage : FireResistance et FireTable.
 import type { Lang } from '../i18n';
 
@@ -22,6 +22,7 @@ const s = (seconds: number): Text => ({ fr: `brûle ${seconds} s, puis disparaî
 export const FIRE_ELEMENTS = {
 	villager: { name: { fr: 'Habitant', en: 'Villager' }, icon: '/icons/bubbles/burning.webp', fire: 1, burn: { fr: "perd 5 PV par seconde jusqu'à l'eau", en: 'loses 5 HP per second until they reach water' } },
 	bandit: { name: { fr: 'Bandit', en: 'Bandit' }, icon: '/icons/bubbles/banditflag.webp', fire: 1, burn: { fr: "perd 5 PV par seconde, jusqu'à la mort", en: 'loses 5 HP per second, until death' } },
+	deer: { name: { fr: 'Cerf', en: 'Stag' }, icon: '/icons/animals/deer.webp', fire: 1, burn: { fr: 'perd 5 PV par seconde pendant 6 s', en: 'loses 5 HP per second for 6 s' } },
 	tree: { name: { fr: 'Arbre adulte', en: 'Grown tree' }, fire: 1, burn: s(10) },
 	'young-tree': { name: { fr: 'Jeune arbre', en: 'Young tree' }, fire: 1, burn: s(6) },
 	bush: { name: { fr: 'Buisson à baies', en: 'Berry bush' }, fire: 1, burn: s(5) },
